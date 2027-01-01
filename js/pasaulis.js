@@ -21,11 +21,11 @@ const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * 
 function aukstis(x, z) {
   let h = Math.sin(x * .11 + 1) * Math.cos(z * .09) * 1.5 + Math.sin(x * .05 - z * .07) * 1.6 + 1.5;
   let lygu = sklandu((Math.hypot(x, z) - 7) / 9);
-  for (const a of pasaulis.aikstes) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - SKAICIAI.arenosDydis) / 8));
+  for (const a of pasaulis.aikstes) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - (a.r || SKAICIAI.arenosDydis)) / 8));
   h = 1 + (h - 1) * lygu;
   return h - sklandu((Math.hypot(x, z) - SKAICIAI.pasaulioDydis + 1) / 9) * 6;
 }
-const arLaisva = (x, z) => Math.hypot(x, z) > 9 && pasaulis.aikstes.every(a => Math.hypot(x - a.x, z - a.z) > SKAICIAI.arenosDydis + 3);
+const arLaisva = (x, z) => Math.hypot(x, z) > 9 && pasaulis.aikstes.every(a => Math.hypot(x - a.x, z - a.z) > (a.r || SKAICIAI.arenosDydis) + 3);
 
 // Pasodina daug vienodų dalykų vienu ypu, kad žaidimas nelėtėtų
 function sodink(vietos, forma, med, y, sx, sy, sz, rx = 0, dx = 0) {
@@ -55,7 +55,7 @@ function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
 
 function kurkPasauli(kar) {
   if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
-  pasaulis.aikstes = [...Object.values(ARENOS), KARALIENES_VIETA, ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
+  pasaulis.aikstes = [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);

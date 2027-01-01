@@ -25,26 +25,26 @@ function kurkDraugus(kar) {
   if (draugai) for (const d of Object.values(draugai)) scena.remove(d.o);
   draugai = null; if (kar !== 'ledas') return;
   const naujas = (o, x, z, rastas) => { const d = { o, x: rastas ? -2.4 : x, z: rastas ? -1.5 : z, r: 0, eina: 0, smugis: 0, slepiasi: 0 }; stumk(d, 1); o.position.set(d.x, aukstis(d.x, d.z), d.z); scena.add(o); return d; };
-  draugai = { kiskis: naujas(kurkKiski(), 3, 21, issaugota.kiskis), zudikas: naujas(kurkZudika(), -13, -9, issaugota.zudikas) };
-  Object.assign(draugai.kiskis, { tikslas: null, ilsisi: 0, stovi: 0, slepiasi: issaugota.kiskis ? 0 : 1 });
-  if (issaugota.zudikas) draugai.zudikas.z -= 2;
+  draugai = { kiskis: naujas(kurkKiski(), 3, 21, pas.kiskis), zudikas: naujas(kurkZudika(), -13, -9, pas.zudikas) };
+  Object.assign(draugai.kiskis, { tikslas: null, ilsisi: 0, stovi: 0, slepiasi: pas.kiskis ? 0 : 1 });
+  if (pas.zudikas) draugai.zudikas.z -= 2;
 }
 function pastatykDraugus(a) { // per kovą draugai laukia už rato
   if (!draugai) return; draugai.kiskis.tikslas = null;
-  if (issaugota.kiskis) Object.assign(draugai.kiskis, { x: a.x + 4, z: a.z - SKAICIAI.arenosDydis - 2.5, r: 0 });
-  if (issaugota.zudikas) Object.assign(draugai.zudikas, { x: a.x - 4, z: a.z - SKAICIAI.arenosDydis - 2.5, r: 0 });
+  if (pas.kiskis) Object.assign(draugai.kiskis, { x: a.x + 4, z: a.z - SKAICIAI.arenosDydis - 2.5, r: 0 });
+  if (pas.zudikas) Object.assign(draugai.zudikas, { x: a.x - 4, z: a.z - SKAICIAI.arenosDydis - 2.5, r: 0 });
 }
 
 // Kiškis užuodžia po sniegu paslėptą ledą ir nubėga prie jo
 function siuskKiski() {
-  const k = draugai && draugai.kiskis; if (!k || !issaugota.kiskis || k.tikslas) return;
+  const k = draugai && draugai.kiskis; if (!k || !pas.kiskis || k.tikslas) return;
   if (k.ilsisi > 0) return zinute('Kiškis ilsisi. Palauk truputį!');
   let t, n = 0; do { const a = Math.random() * 6.283, r = 14 + Math.random() * 10; t = { x: zaidejas.kas.x + Math.sin(a) * r, z: zaidejas.kas.z + Math.cos(a) * r }; }
   while (n++ < 300 && (!arLaisva(t.x, t.z) || Math.hypot(t.x, t.z) > SKAICIAI.pasaulioDydis - 5 || pasaulis.kliutys.some(q => Math.hypot(q.x - t.x, q.z - t.z) < q.r + 1.5)));
   stumk(t, 1); k.tikslas = t; zinute('Kiškis kažką užuodė! Sek paskui jį.'); garsas('paima'); perpiesk();
 }
 function pamaitinkZudika() {
-  const z = draugai && draugai.zudikas, i = issaugota; if (!z || !i.zudikas) return;
+  const z = draugai && draugai.zudikas, i = pas; if (!z || !i.zudikas) return;
   if (i.pilvas >= SKAICIAI.zudikoPilvas) return zinute('Ledo žudikas pilnas ledo ir pasiruošęs kovai!');
   if (!i.maistas) return zinute('Neturi ledo. Surink ledo kristalų 🧊');
   i.maistas--; i.pilvas++; z.smugis = 1; garsas('valgo'); pabirk(z.x, aukstis(z.x, z.z) + 1.2, z.z, 0x8fe0ff, 10);
@@ -53,14 +53,14 @@ function pamaitinkZudika() {
   saugok(); perpiesk();
 }
 function spjaukLedu() {
-  const z = draugai && draugai.zudikas, i = issaugota; if (!kova || !z || !i.pasiruoses || z.smugis > .5) return;
+  const z = draugai && draugai.zudikas, i = pas; if (!kova || !z || !i.pasiruoses || z.smugis > .5) return;
   const p = gyviPriesai().filter(q => q.sustinges <= 0).sort((a, b) => atstumas(a, zaidejas.kas) - atstumas(b, zaidejas.kas))[0]; if (!p) return;
   z.r = Math.atan2(p.x - z.x, p.z - z.z); z.smugis = 1; sauk(z, z.r, true, 0x8fe0ff, 0); Object.assign(suviai[suviai.length - 1], { ledas: p, t: 3 });
   i.pilvas--; if (!i.pilvas) i.pasiruoses = false; garsas('mostas'); saugok(); perpiesk();
 }
 
 function atnaujinkDraugus(dt) {
-  if (!draugai) return; const { kiskis: k, zudikas: z } = draugai, v = zaidejas.kas, i = issaugota, ks = Math.sin(kameraKampas), kc = Math.cos(kameraKampas);
+  if (!draugai) return; const { kiskis: k, zudikas: z } = draugai, v = zaidejas.kas, i = pas, ks = Math.sin(kameraKampas), kc = Math.cos(kameraKampas);
   for (const d of [k, z]) d.smugis = Math.max(0, d.smugis - dt * 2);
   const sone = (n, gale) => ({ x: v.x + kc * n - ks * gale, z: v.z - ks * n - kc * gale });
   if (!i.zudikas) {
@@ -89,7 +89,7 @@ function rodykDraugus() {
   let u = k.o.userData; const s = k.slepiasi, suolis = Math.abs(Math.sin(laikas * 9)) * k.eina; // pasislėpęs atrodo kaip ištiškęs sniegas
   k.o.scale.set(1 + s * 1.1, 1 - s * .84, 1 + s * .7); u.k.position.y = suolis * .55; u.k.rotation.x = k.smugis > 0 ? .35 + Math.sin(laikas * 25) * .12 : -suolis * .2;
   u.ausys.forEach((a, n) => { a.rotation.x = -.15 - k.eina * .6 - s * 1.3; a.rotation.z = (n ? -1 : 1) * (.08 + Math.sin(laikas * 3 + n) * .06); });
-  u = z.o.userData; const pilnas = .85 + .3 * issaugota.pilvas / SKAICIAI.zudikoPilvas, m = Math.sin(z.smugis * Math.PI);
+  u = z.o.userData; const pilnas = .85 + .3 * pas.pilvas / SKAICIAI.zudikoPilvas, m = Math.sin(z.smugis * Math.PI);
   u.pilvas.scale.set(pilnas, pilnas, pilnas); u.burna.scale.set(1 + m * .2, 1 + m * 1.3, 1); u.k.position.y = Math.abs(Math.sin(laikas * 10)) * .14 * z.eina; u.k.rotation.z = Math.sin(laikas * 10) * .1 * z.eina;
   u.rankos.forEach((r, n) => r.rotation.x = Math.sin(laikas * 10 + n * 3.14) * .7 * z.eina - m * 1.5);
 }

@@ -79,6 +79,14 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 Jei karalienės apginti nepavyksta, ji trumpam dingsta. Augalų karalystėje kartu dingsta visi augalai ✅, kol ji sugrįžta.
 Keturi ženklai galėtų praversti sujungiant karalystes.
 
+**Kelionės** 💡
+
+- Kiekvienoje karalystėje stovi treji stebuklingi vartai į kitas tris karalystes.
+- Keliauja lyderis ir jo drakonas. Kiškis, ledo žudikas ir milžiniukas lieka savo namuose.
+- Drakono maistas auga tik jo namuose, todėl prieš kelionę verta prisirinkti atsargų.
+- Kiekviena karalystė prisimena, kas joje padaryta. Širdelės iš visų karalienių tinka visiems lyderiams.
+- Kelionės tikslas: surinkti visų keturių karalienių ženklus 👑.
+
 ---
 
 ## 3. Karalystės
@@ -219,7 +227,8 @@ Ką parinkome patys 💡
 | **V2. Ledo draugai** (padaryta) | Sniego kiškis slepiasi sniege ir užuodžia paslėptą maistą, ledo žudikas prisivalgo ledo ir kovoje sustingdo priešus | išbandyti, 7 |
 | **V2.1. Karalienės ir kareiviai** (padaryta) | Kiekvienoje karalystėje sėdi karalienė su sargais, turi tris prašymus, ją galima apginti | išbandyti, 8, 9 |
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
-| **V4. Kelionės** | Iš vienos karalystės keliauji į kitą, atsiranda vėjo karalystė | 12, 14 |
+| **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
+| **V4.1. Vėjo karalystė** | Atsiranda penkta karalystė | 14 |
 | **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
 
 ---
@@ -277,3 +286,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Devintas įrašas: ką kuriame toliau
 
 > A (karalienes ir jų sargus)
+
+### Dešimtas įrašas: ką kuriame toliau
+
+> A (keliones iš vienos karalystės į kitą)
