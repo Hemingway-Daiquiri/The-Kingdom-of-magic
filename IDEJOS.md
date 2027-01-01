@@ -110,8 +110,8 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Karalystė | Spalvos ir vieta | Karalienė | Kareiviai / sargai | Drakonai | Kiti gyviai |
 |---|---|---|---|---|---|
 | ❄️ Ledo | balta, sniegas ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ledo žudikas, sniego kiškis |
-| 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | 💡 ugnies lapiukas |
-| 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | 💡 burbulų vėžliukas |
+| 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ugnies lapiukas |
+| 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ✅ burbulų vėžliukas |
 | 🌿 Gamtos (augalų) | žalia, sala su daug medžių ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ žemės milžinas |
 | 💨 Vėjo | ❓ | ❓ | ❓ | ❓ | ❓ |
 | ☀️ Gėrio | ❓ | karalius ✅ | vartus saugo gerosios burtininkės ✅ | ❓ | ❓ |
@@ -140,7 +140,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Ugnies drakonas | ✅ Raudonas, ant žvynų tarsi ugnies liežuviai | ❓ |
 | Ugnies karalienė | 💡 Raudona suknia, liepsnų karūna, skeptras, ugnikalnių sostas | ✅ Kaip ledo karalienė |
 | Karalienės sargai | ✅ Kaip ledo kareiviai, tik ugniniai. 💡 Ant skydo – liepsna | ❓ |
-| **Ugnies lapiukas** (draugas) | 💡 Oranžinis, su liepsnų uodega | 💡 Pasislėpęs atrodo kaip lauželis. Šoka per liepsnų ratą ir pralinksmina drakoną, kovoje padega priešams kojas |
+| **Ugnies lapiukas** (draugas) | ✅ Oranžinis, su liepsnų uodega | ✅ Pasislėpęs atrodo kaip lauželis. Šoka per liepsnų ratą ir pralinksmina drakoną, kovoje padega priešams kojas |
 
 ### 🌊 Vandens karalystė
 
@@ -149,7 +149,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Vandens kareiviai | 🔎 Permatomi. ✅ Pusiau žuvys, pusiau drakonai su pelekais, panašūs į ryklius | ✅ Pasislepia vandenyje |
 | Vandens karalienė | ✅ Kaip kareiviai, tik didesnė ir su dantimis | ❓ |
 | Karalienės sargai | ✅ Žuvys su drakono sparnais | ✅ Saugo karalienę |
-| **Burbulų vėžliukas** (draugas) | 💡 Žalias, ant kiauto auga koralai | 💡 Pasislėpęs atrodo kaip akmenėlis. Panėręs parneša 3 žuvis, kovoje apgaubia saugančiu burbulu ir grąžina 2 širdeles |
+| **Burbulų vėžliukas** (draugas) | ✅ Žalias, ant kiauto auga koralai | ✅ Pasislėpęs atrodo kaip akmenėlis. Panėręs parneša 3 žuvis, kovoje apgaubia saugančiu burbulu ir grąžina 2 širdeles |
 
 ### 🌿 Gamtos karalystė
 
@@ -243,7 +243,7 @@ Ką parinkome patys 💡
 |---|---|---|
 | **V1. Lyderis ir drakonas** (padaryta) | 4 karalystės, 4 lyderiai, 4 drakonai, maitinimas, žaidimai, 12 judesių, drakonų ir lyderių kovos | išbandyti |
 | **V2. Ledo draugai** (padaryta) | Sniego kiškis slepiasi sniege ir užuodžia paslėptą maistą, ledo žudikas prisivalgo ledo ir kovoje sustingdo priešus | išbandyti, 7 |
-| **V2.2. Ugnies ir vandens draugai** (padaryta) | Ugnies lapiukas ir burbulų vėžliukas | išbandyti, ar patinka |
+| **V2.2. Ugnies ir vandens draugai** (padaryta) | Ugnies lapiukas ir burbulų vėžliukas | ✅ patinka |
 | **V2.1. Karalienės ir kareiviai** (padaryta) | Kiekvienoje karalystėje sėdi karalienė su sargais, turi tris prašymus, ją galima apginti | išbandyti, 8, 9 |
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
@@ -322,3 +322,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Tryliktas įrašas: ką kuriame toliau
 
 > A (naujus draugus ugnies ir vandens karalystėms)
+
+### Keturioliktas įrašas: ar patinka lapiukas ir vėžliukas
+
+> A (taip, palik juos tokius)
