@@ -31,6 +31,9 @@ const SKAICIAI = {
   natosJega: 0.1,             // kiek jėgos prideda pataikyta nata
   natosBauda: 0.05,           // kiek jėgos atima praleista nata
   natosTikslumas: 0.25,       // kiek sekundžių galima suklysti mušant būgną
+  milziniukoDziaugsmas: 20,   // kiek drakoną pralinksmina milžiniuko muzika (iš 100)
+  milziniukoPoilsis: 25,      // kiek sekundžių milžiniukas ilsisi po grojimo
+  sokioLaikas: 4,             // kiek sekundžių visi šoka, kai jis groja
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };

@@ -134,6 +134,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 4. Tada gali jį smūgiuoti. Jis turi **10 gyvybių**, taigi reikia **10 smūgių**.
 
 5. ✅ Nugalėtas milžinas **subyra, jį pasiima žemė, ir taip pagerėja derlius**.
+6. ✅ Iš žemės išauga **mažas milžiniukas, kuris tampa draugu**. Didysis milžinas nebegrįžta.
 
 Ką parinkome patys 💡
 
@@ -142,7 +143,7 @@ Ką parinkome patys 💡
 - Aplink milžiną šoka 4 užburti gamtos kareiviai. Nugalėjus milžiną, jie laisvi.
 - Po 4 smūgių milžinas atsipeikėja, ir vėl reikia mušti būgnus.
 - Milžino vietoje išdygsta javai, gėlės ir uogų krūmai, o iš kiekvieno uogų krūmelio gauname po 2 uogas.
-- ❓ Ar milžinas kada nors vėl išauga iš žemės? Kol kas ne.
+- Milžiniukas turi mažą gitarą. Jo muzika pralinksmina drakoną, o kovoje priešai kelias sekundes šoka ir negali pulti.
 
 ---
 
@@ -259,3 +260,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Septintas įrašas: kas nutinka nugalėtam milžinui
 
 > milžinas subyra, jį žemė pasiema ir taip būna pagerinamas derlius
+
+### Aštuntas įrašas: ar milžinas sugrįžta
+
+> C (išauga mažas milžiniukas, kuris tampa draugu)

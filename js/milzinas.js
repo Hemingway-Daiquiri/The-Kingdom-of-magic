@@ -58,7 +58,7 @@ function kurkAkmenis() {
 function kurkDerliu() {
   const a = atsitiktinis(91), V = MILZINO_VIETA, jav = medziaga(0xf2c23a), st = medziaga(0x6fae3a), lap = medziaga(0x3f9a3c), uog = medziaga(0xf0264e), zied = [0xff7fb8, 0xffd93b, 0xffffff, 0xb77bff].map(c => medziaga(c));
   return Array.from({ length: 46 }, (_, i) => {
-    const k = i * 2.4, t = 1 + Math.sqrt(i / 46) * 10, x = V.x + Math.sin(k) * t, z = V.z + Math.cos(k) * t, g = new THREE.Group(), r = i % 4;
+    const k = i * 2.4, t = 3.2 + Math.sqrt(i / 46) * 8, x = V.x + Math.sin(k) * t, z = V.z + Math.cos(k) * t, g = new THREE.Group(), r = i % 4;
     if (r < 2) for (let n = 0; n < 4; n++) { const jx = (a() - .5) * .9, jz = (a() - .5) * .9, h = 1.1 + a() * .5; dalis(g, 'cil', st, jx, h / 2, jz, .035, h, .035); dalis(g, 'rut', jav, jx, h + .15, jz, .1, .3, .1); }
     else if (r === 2) for (let n = 0; n < 3; n++) { const jx = (a() - .5), jz = (a() - .5), h = .6 + a() * .5; dalis(g, 'cil', st, jx, h / 2, jz, .04, h, .04); dalis(g, 'rut', zied[(i + n) % 4], jx, h, jz, .24, .13, .24); }
     else { dalis(g, 'rut', lap, 0, .4, 0, .7, .55, .7); for (let n = 0; n < 6; n++) dalis(g, 'rut', uog, Math.sin(n * 1.05) * .58, .45 + (n % 3) * .16, Math.cos(n * 1.05) * .58, .12); }
