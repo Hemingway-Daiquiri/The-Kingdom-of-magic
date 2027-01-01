@@ -11,7 +11,9 @@ if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.m
 
 const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
 const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė augalų karalystėje
-const pasaulis = { aikstes: Object.values(ARENOS), grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
+const KARALIENES_VIETA = { x: 0, z: 43 }; // karalienės sostas
+const kovosVieta = t => t === 'k' ? KARALIENES_VIETA : ARENOS[t];
+const pasaulis = { augmenija: [], aikstes: [...Object.values(ARENOS), KARALIENES_VIETA], grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
 
 function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -32,7 +34,7 @@ function sodink(vietos, forma, med, y, sx, sy, sz, rx = 0, dx = 0) {
     d.position.set(v.x + dx * v.d * Math.cos(v.r), aukstis(v.x, v.z) + y * v.d, v.z - dx * v.d * Math.sin(v.r));
     d.scale.set(sx * v.d, sy * v.d, sz * v.d); d.rotation.set(rx, v.r, 0); d.updateMatrix(); o.setMatrixAt(i, d.matrix);
   });
-  o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; pasaulis.grupe.add(o);
+  o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; pasaulis.grupe.add(o); pasaulis.augmenija.push(o);
 }
 
 function kurkMaista(kar) {
@@ -53,9 +55,9 @@ function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
 
 function kurkPasauli(kar) {
   if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
-  pasaulis.aikstes = [...Object.values(ARENOS), ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
+  pasaulis.aikstes = [...Object.values(ARENOS), KARALIENES_VIETA, ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
-  scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.maistas = []; pasaulis.ratai = {};
+  scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);
 
   const zf = new THREE.PlaneGeometry(R * 2 + 24, R * 2 + 24, 76, 76).toNonIndexed(); zf.rotateX(-Math.PI / 2);

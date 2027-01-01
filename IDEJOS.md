@@ -70,6 +70,15 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 - Sniego kiškis nubėga ten, kur užuodė, ir iškasa 3 ledo kristalus. Paskui ilsisi 20 sekundžių. Kai ilgai stovime, pasislepia sniege.
 - Ledo žudikas turi suvalgyti 5 ledo kristalus. Tada kovoje gali 5 kartus spjauti ledu, ir priešas sustingsta 4 sekundėms.
 
+**Karalienės** 💡 Kiekviena sėdi savo soste ir turi tris prašymus:
+
+1. Atnešti 5 maisto jos sargams. Dovana: viena širdelė daugiau.
+2. Išmokyti drakoną 4 judesių. Dovana: viena širdelė daugiau.
+3. Apginti ją nuo tamsos karių. Sargai kovoja kartu. Dovana: karalystės ženklas 👑 ir dar viena širdelė.
+
+Jei karalienės apginti nepavyksta, ji trumpam dingsta. Augalų karalystėje kartu dingsta visi augalai ✅, kol ji sugrįžta.
+Keturi ženklai galėtų praversti sujungiant karalystes.
+
 ---
 
 ## 3. Karalystės
@@ -93,7 +102,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Veikėjas | Išvaizda | Ką moka |
 |---|---|---|
 | Ledo drakonas | ✅ Baltas, ant jo auga ledo gabalai arba kristalai | ❓ |
-| Ledo karalienė | ❓ | ✅ Visus prižiūri |
+| Ledo karalienė | 💡 Balta suknia, ledo kristalų karūna, skeptras, ledo sostas | ✅ Visus prižiūri |
 | Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
 | **Ledo žudikas** (gyvūnėlis) | ✅ Apvalus, mėlynas, su didele dantyta burna ir ledo ragiukais | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
 | **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, ✅ padeda kaip šuo |
@@ -105,7 +114,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Veikėjas | Išvaizda | Ką moka |
 |---|---|---|
 | Ugnies drakonas | ✅ Raudonas, ant žvynų tarsi ugnies liežuviai | ❓ |
-| Ugnies karalienė | ❓ | ✅ Kaip ledo karalienė |
+| Ugnies karalienė | 💡 Raudona suknia, liepsnų karūna, skeptras, ugnikalnių sostas | ✅ Kaip ledo karalienė |
 | Karalienės sargai | ✅ Kaip ledo kareiviai, tik ugniniai. 💡 Ant skydo – liepsna | ❓ |
 
 ### 🌊 Vandens karalystė
@@ -208,7 +217,7 @@ Ką parinkome patys 💡
 |---|---|---|
 | **V1. Lyderis ir drakonas** (padaryta) | 4 karalystės, 4 lyderiai, 4 drakonai, maitinimas, žaidimai, 12 judesių, drakonų ir lyderių kovos | išbandyti |
 | **V2. Ledo draugai** (padaryta) | Sniego kiškis slepiasi sniege ir užuodžia paslėptą maistą, ledo žudikas prisivalgo ledo ir kovoje sustingdo priešus | išbandyti, 7 |
-| **V2.1. Karalienės ir kareiviai** | Kiekvienoje karalystėje atsiranda karalienė ir jos sargai | 8, 9, 11 |
+| **V2.1. Karalienės ir kareiviai** (padaryta) | Kiekvienoje karalystėje sėdi karalienė su sargais, turi tris prašymus, ją galima apginti | išbandyti, 8, 9 |
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** | Iš vienos karalystės keliauji į kitą, atsiranda vėjo karalystė | 12, 14 |
 | **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
@@ -264,3 +273,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Aštuntas įrašas: ar milžinas sugrįžta
 
 > C (išauga mažas milžiniukas, kuris tampa draugu)
+
+### Devintas įrašas: ką kuriame toliau
+
+> A (karalienes ir jų sargus)

@@ -34,6 +34,12 @@ const SKAICIAI = {
   milziniukoDziaugsmas: 20,   // kiek drakoną pralinksmina milžiniuko muzika (iš 100)
   milziniukoPoilsis: 25,      // kiek sekundžių milžiniukas ilsisi po grojimo
   sokioLaikas: 4,             // kiek sekundžių visi šoka, kai jis groja
+  karalienesGyvybes: 16,      // kiek širdelių turi karalienė, kai ją ginate
+  karalienesPriesai: 4,       // kiek tamsos karių puola karalienę pirmą kartą
+  karalienesNera: 7,          // kiek sekundžių karalienės nėra, jei nepavyko apginti
+  karalieneiMaisto: 5,        // kiek maisto prašo karalienė
+  karalieneiJudesiu: 4,       // kiek judesių turi mokėti drakonas
+  sargoPoilsis: 4,            // kiek sekundžių sargas ilsisi tarp smūgių
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };
