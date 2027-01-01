@@ -1,8 +1,8 @@
 // Stebuklingi vartai: kelionės iš vienos karalystės į kitą.
 // „issaugota“ – mūsų lyderis ir drakonas, „pas“ – karalystė, kurioje dabar esame.
-const VARTU_VIETOS = [{ x: 47, z: -14, r: 4 }, { x: -47, z: -14, r: 4 }, { x: 31, z: -41, r: 4 }, { x: -31, z: -41, r: 4 }];
+const VARTU_VIETOS = [{ x: 47, z: -14, r: 4 }, { x: -47, z: -14, r: 4 }, { x: 31, z: -41, r: 4 }, { x: 52, z: 8, r: 4 }, { x: -31, z: -41, r: 4 }];
 const BLOGIO_ISEJIMAS = { x: 0, z: -44, r: 4 };
-const arAtrakinta = k => k !== 'blogis' || visiZenklai().length === 4;
+const arAtrakinta = k => k !== 'blogis' || visiZenklai().length >= SKAICIAI.zenkluReikia;
 let vartai = [], keliauja = false;
 const svecias = () => pasaulis.kar !== kar;
 const visiZenklai = () => Object.keys(KARALYSTES).filter(k => gauk(k).karNr > 2);
@@ -22,12 +22,12 @@ function kurkVartus(cia) {
 const arPrieVartu = () => vartai.find(v => atstumas(v, zaidejas.kas) < 4.5);
 
 function pastatykKaralyste(k) { // sukuria karalystę su visais jos gyventojais
-  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkKaraliausPasauli(); kurkVartus(k); kurkDraugeli(k);
+  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkKaraliausPasauli(); kurkVartus(k); kurkVejoPasauli(k); kurkDraugeli(k);
 }
 function keliauk(k) {
   if (keliauja || kova || pramoga) return;
-  if (!arAtrakinta(k)) return zinute(`Šie vartai užrakinti. Reikia visų karalienių ženklų: ${visiZenklai().length} iš 4 👑`, 3.5);
-  keliauja = true; saugok(); garsas('kelione'); for (const q in klavisai) klavisai[q] = false; vairuok(0, 0);
+  if (!arAtrakinta(k)) return zinute(`Šie vartai užrakinti. Reikia karalysčių ženklų: ${visiZenklai().length} iš ${SKAICIAI.zenkluReikia} 👑`, 3.5);
+  nulipk(); keliauja = true; saugok(); garsas('kelione'); for (const q in klavisai) klavisai[q] = false; vairuok(0, 0);
   const u = $('uzdanga'); u.style.background = KARALYSTES[k].spalva; u.firstElementChild.textContent = KARALYSTES[k].zenklas; u.classList.add('rodo');
   setTimeout(() => { atvyk(k); u.classList.remove('rodo'); keliauja = false; }, 650);
 }
@@ -39,12 +39,12 @@ function atvyk(k) {
   zinute(svecias() ? `Atvykote į ${KARALYSTES[k].vardas} karalystę! ${KARALYSTES[k].zenklas}` : `Sugrįžote namo! ${KARALYSTES[k].zenklas}`, 3.2); saugok(); perpiesk();
 }
 function keliones() { // kur keliauti toliau
-  if (blogis || pas.karNr < 3) return null; if (visiZenklai().length === 4) return gauk('blogis').taika ? null : vartai.find(v => v.k === 'blogis');
-  return vartai.find(v => gauk(v.k).karNr < 3) || null;
+  if (blogis || pas.karNr < 3) return null; if (arAtrakinta('blogis') && !gauk('blogis').taika) return vartai.find(v => v.k === 'blogis');
+  return vartai.find(v => v.k !== 'blogis' && gauk(v.k).karNr < 3) || null;
 }
 function kelioniuUzduotis() {
-  const n = visiZenklai().length; if (n === 4) return gauk('blogis').taika ? '' : gauk('blogis').atverti ? 'Blogio vartai atviri, ten laukia tamsos karalius 🌑' : 'Turite 4 ženklus 👑👑👑👑! Blogio kelias atrakintas 🌑';
-  const v = keliones(); return v ? `Ženklai: ${n} iš 4 👑 Keliauk pro vartus ${KARALYSTES[v.k].zenklas}` : '';
+  const n = visiZenklai().length; if (n >= SKAICIAI.zenkluReikia && !gauk('blogis').taika) return gauk('blogis').atverti ? 'Blogio vartai atviri, ten laukia tamsos karalius 🌑' : 'Turite keturis ženklus 👑👑👑👑! Blogio kelias atrakintas 🌑';
+  const v = keliones(); return !v ? '' : gauk('blogis').taika ? `Dar neaplankėte visų draugų! Keliauk pro vartus ${KARALYSTES[v.k].zenklas}` : `Ženklai: ${n} iš ${SKAICIAI.zenkluReikia} 👑 Keliauk pro vartus ${KARALYSTES[v.k].zenklas}`;
 }
 function rodykVartus() {
   const b = vartai.find(v => v.k === 'blogis'); if (b && !b.atrakinta && arAtrakinta('blogis')) { b.atrakinta = true; b.sukurys.material.color.set(KARALYSTES.blogis.spalva); for (const o of b.spirale) o.visible = true; b.zn.removeFromParent(); b.zn = zenklas('🌑', 2.4); b.o.add(b.zn); }

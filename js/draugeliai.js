@@ -23,6 +23,7 @@ function kurkVezliuka() {
 }
 
 const DRAUGELIAI = {
+  vejas: { kurk: kurkBoruzele, zenklas: '🐞', taikoje: 'Laimės!', kovoje: 'Pranyk!', uzduotis: 'Netoliese yra lizdas su kiaušiniu. Kas ten? 🥚', radai: 'Kiaušinis juda… Ritasi permatoma boružėlė! 🐞', pavargo: 'Boružėlė ilsisi. Palauk truputį!', spalva: 0xffb3c6 },
   ugnis: { kurk: kurkLapiuka, zenklas: '🦊', taikoje: 'Per ratą!', kovoje: 'Lapiuk, pirmyn!', uzduotis: 'Netoliese rusena keistas lauželis. Kas ten? 🔥', radai: 'Tai ne lauželis, o ugnies lapiukas! Dabar jis tavo draugas. 🦊', pavargo: 'Lapiukas ilsisi. Palauk truputį!', spalva: 0xff8a2a },
   vanduo: { kurk: kurkVezliuka, zenklas: '🐢', taikoje: 'Nerk žuvų!', kovoje: 'Burbulas!', uzduotis: 'Netoliese guli keistas akmenėlis. Kas ten? 🪨', radai: 'Tai ne akmenėlis, o burbulų vėžliukas! Dabar jis tavo draugas. 🐢', pavargo: 'Vėžliukas ilsisi. Palauk truputį!', spalva: 0x8fe6ff }
 };
@@ -44,6 +45,7 @@ function draugelioTriukas() {
   if (kova) {
     if (!gyviPriesai().length) return; d.ilsisi = SKAICIAI.draugelioPoilsis;
     if (d.kar === 'ugnis') { d.taikiniai = gyviPriesai().slice(); d.namo = { x: d.x, z: d.z }; zinute('Lapiukas uždegė priešams kojas! 🔥'); garsas('mostas'); }
+    else if (d.kar === 'vejas') { zaidejas.slepiasi = SKAICIAI.nematomumas; pabirk(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.5, zaidejas.kas.z, d.D.spalva, 30, 6); zinute('Boružėlė padarė tave nematomą! 👻'); garsas('gerai'); }
     else { const v = zaidejas.kas; zaidejas.skydas = SKAICIAI.burbuloLaikas; v.gyv = Math.min(v.maks(), v.gyv + SKAICIAI.burbuloSirdeles); pabirk(v.x, aukstis(v.x, v.z) + 1.5, v.z, d.D.spalva, 30, 6); zinute('Vėžliuko burbulas tave saugo! 🫧'); garsas('gerai'); }
   } else {
     d.ilsisi = SKAICIAI.draugelioPoilsis; d.triukas = d.kar === 'ugnis' ? 1.5 : 2.4; d.ilgis = d.triukas; garsas('mostas');
@@ -57,7 +59,10 @@ function draugelioTriukas() {
 function triukasPavyko(d) {
   baikTriuka();
   if (d.kar === 'ugnis') { issaugota.dziaugsmas = Math.min(100, issaugota.dziaugsmas + SKAICIAI.lapiukoDziaugsmas); if (drakonas.sukasi <= 0) drakonas.sukasi = 1; zinute('Lapiukas peršoko liepsnų ratą! Drakonas džiūgauja! 🔥'); }
-  else { pas.maistas += SKAICIAI.vezliukoZuvys; zinute(`Vėžliukas parnešė ${SKAICIAI.vezliukoZuvys} žuvis! 🐟`); pabirk(d.x, aukstis(d.x, d.z) + .8, d.z, d.D.spalva, 30, 6); }
+  else if (d.kar === 'vejas') { // laimė: kartais saulėgrąžos, kartais linksmybės
+    if (Math.random() < .5) { pas.maistas += SKAICIAI.boruzelesDovana; zinute(`Laimė! Boružėlė rado ${SKAICIAI.boruzelesDovana} saulėgrąžas! 🌻`); } else { issaugota.dziaugsmas = Math.min(100, issaugota.dziaugsmas + SKAICIAI.boruzelesDziaugsmas); if (drakonas.sukasi <= 0) drakonas.sukasi = 1; zinute('Laimė! Boružėlė pralinksmino drakoną! 💛'); }
+    pabirk(d.x, aukstis(d.x, d.z) + 2, d.z, d.D.spalva, 30, 6);
+  } else { pas.maistas += SKAICIAI.vezliukoZuvys; zinute(`Vėžliukas parnešė ${SKAICIAI.vezliukoZuvys} žuvis! 🐟`); pabirk(d.x, aukstis(d.x, d.z) + .8, d.z, d.D.spalva, 30, 6); }
   garsas('pergale'); saugok(); perpiesk();
 }
 
@@ -68,7 +73,7 @@ function atnaujinkDraugeli(dt) {
     if (!kova && !pramoga && atstumas(d, v) < 3.5) { pas.draugelis = 1; zinute(d.D.radai, 4.5); garsas('pergale'); pabirk(d.x, aukstis(d.x, d.z) + 1, d.z, d.D.spalva, 34, 6); saugok(); perpiesk(); }
     return;
   }
-  d.islindo = Math.min(1, d.islindo + dt * 1.6); const ilsejosi = d.ilsisi > 0; d.ilsisi = Math.max(0, d.ilsisi - dt); if (ilsejosi && !d.ilsisi) perpiesk();
+  d.islindo = Math.min(1, d.islindo + dt * (d.kar === 'vejas' ? .45 : 1.6)); const ilsejosi = d.ilsisi > 0; d.ilsisi = Math.max(0, d.ilsisi - dt); if (ilsejosi && !d.ilsisi) perpiesk();
   if (d.islindo < 1) return;
   if (d.triukas > 0 && d.begaIki > 0) { // pirma nubėga prie rato
     const q = atstumas(d, d.nuo); d.begaIki -= dt; if (q < .4 || d.begaIki <= 0) { d.begaIki = 0; d.nuo = { x: d.x, z: d.z }; d.r = Math.atan2(d.iki.x - d.x, d.iki.z - d.z); } else eik(d, (d.nuo.x - d.x) / q, (d.nuo.z - d.z) / q, 11, dt, 0); return;
@@ -76,6 +81,7 @@ function atnaujinkDraugeli(dt) {
   if (d.triukas > 0) {
     d.triukas -= dt; const f = Math.min(1, 1 - d.triukas / d.ilgis);
     if (d.kar === 'ugnis') { d.x = d.nuo.x + (d.iki.x - d.nuo.x) * f; d.z = d.nuo.z + (d.iki.z - d.nuo.z) * f; d.eina = 1; d.aukstai = Math.sin(Math.min(1, Math.max(0, (f - .2) / .6)) * Math.PI) * 1.15; }
+    else if (d.kar === 'vejas') { d.r += dt * 8; d.aukstai = Math.sin(f * Math.PI) * 3; if (Math.random() < dt * 20) pabirk(d.x, aukstis(d.x, d.z) + 1.3 + d.aukstai, d.z, [0xffd93b, 0xff9fb0, 0xffffff][Math.floor(Math.random() * 3)], 2, 2); }
     else { d.r += dt * 9; d.aukstai = -Math.sin(f * Math.PI) * 2.4; d.eina = 0; if (Math.random() < dt * 14) pabirk(d.x, aukstis(d.x, d.z) + .3, d.z, d.D.spalva, 2, 3); }
     if (d.triukas <= 0) triukasPavyko(d); return;
   }
@@ -96,7 +102,10 @@ function rodykDraugeli() {
   const d = draugelis; if (!d) return; const u = d.o.userData, s = sklandu(d.islindo), f = laikas * 13, y = aukstis(d.x, d.z);
   d.zn.visible = !pas.draugelis && !kova && vyksta; d.zn.position.set(d.x, y + 2.8 + Math.sin(laikas * 3) * .2, d.z); d.o.position.set(d.x, y + d.aukstai, d.z); d.o.rotation.y = d.r;
   u.galva.rotation.z = Math.sin(laikas * 2) * .08; u.kojos.forEach((j, i) => { const m = Math.sin(f + (i % 3 ? 3.14 : 0)) * d.eina; if (d.kar === 'ugnis') j.rotation.x = m * .8; else j.rotation.y = m * .5; });
-  if (d.kar === 'ugnis') { // pasislėpęs – tik lauželis, iš kurio kyšo ausys
+  if (d.kar === 'vejas') { // kiaušinis juda, skyla, ir išskrenda boružėlė
+    const isrito = d.islindo >= .6; if (isrito && !d.skilo) { d.skilo = true; if (d.islindo < 1) { d.lx = d.x; d.lz = d.z; pabirk(d.x, y + .8, d.z, 0xf3f0ff, 26, 5); garsas('gerai'); } }
+    u.lizdas.visible = !isrito; u.k.visible = isrito; u.kiausinis.rotation.z = Math.sin(laikas * (pas.draugelis ? 32 : 3)) * (pas.draugelis ? .2 : .06); u.k.scale.setScalar(Math.min(1, .3 + (d.islindo - .6) * 1.75)); u.k.position.y = 1.1 + Math.sin(laikas * 3) * .15; u.sparnai.forEach((q, i) => q.rotation.z = (i ? 1 : -1) * (.3 + Math.sin(laikas * 40) * .6));
+  } else if (d.kar === 'ugnis') { // pasislėpęs – tik lauželis, iš kurio kyšo ausys
     u.k.position.y = -(1 - s) * .85 + Math.abs(Math.sin(f)) * .1 * d.eina; u.slepykla.scale.setScalar(Math.max(.01, 1 - s)); u.slepykla.visible = s < 1;
     u.uodega.rotation.y = Math.sin(laikas * 5) * .35; u.uodega.rotation.x = -d.eina * .5; u.ausys.forEach((a, i) => a.rotation.z = (i ? -1 : 1) * (.12 + Math.sin(laikas * 4 + i) * .08)); u.liepsnos.forEach((l, i) => l.scale.y = (l.userData.h0 = l.userData.h0 || l.scale.y) * (1 + Math.sin(laikas * 12 + i * 2) * .18));
   } else { // pasislėpęs – tik kiautas

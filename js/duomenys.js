@@ -40,6 +40,12 @@ const SKAICIAI = {
   vezliukoZuvys: 3,           // kiek žuvų parneša vėžliukas
   burbuloLaikas: 6,           // kiek sekundžių saugo vėžliuko burbulas
   burbuloSirdeles: 2,         // kiek širdelių grąžina burbulas
+  zenkluReikia: 4,            // kiek karalysčių ženklų atrakina Blogio vartus
+  skridimoAukstis: 5,         // kaip aukštai skrendame ant vėjo paukščio
+  arklioGreitis: 12,          // kaip greitai bėga mėlynas arklys
+  boruzelesDovana: 3,         // kiek saulėgrąžų atneša boružėlė
+  boruzelesDziaugsmas: 20,    // kiek boružėlė pralinksmina paukštį (iš 100)
+  nematomumas: 5,             // kiek sekundžių boružėlė mus paslepia kovoje
   karalienesGyvybes: 16,      // kiek širdelių turi karalienė, kai ją ginate
   karalienesPriesai: 4,       // kiek tamsos karių puola karalienę pirmą kartą
   karalienesNera: 7,          // kiek sekundžių karalienės nėra, jei nepavyko apginti
@@ -83,7 +89,12 @@ const KARALYSTES = {
     budas: 'Augalų drakonas drovus ir moka slėptis. Mėgsta uogas ir slėpynes.',
     zaidimas: 'slepynes', zaidimoZenklas: '🙈', zaidimoVardas: 'Slėpynės', alksta: 6, liudi: 10,
     dangus: 0xbfe6c0, zeme: 0x7cc257, zeme2: 0x4f9a42, jura: 0x3a8fc0,
-    drakonas: { kunas: 0x46a63e, pilvas: 0xd9f0a3, sparnai: 0x2f7d34, puosmena: 0xff8cc6 }, suvis: 0xa6e04a }
+    drakonas: { kunas: 0x46a63e, pilvas: 0xd9f0a3, sparnai: 0x2f7d34, puosmena: 0xff8cc6 }, suvis: 0xa6e04a },
+  vejas: { vardas: 'Vėjo', zenklas: '💨', spalva: '#7a6ff0', maistas: 'Saulėgrąžos', maistoZenklas: '🌻',
+    budas: 'Vėjo paukštis didelis ir laisvas, ant jo galima skraidyti. Mėgsta saulėgrąžas ir vaikytis debesėlius.',
+    zaidimas: 'burbulai', zaidimoZenklas: '☁️', zaidimoVardas: 'Debesėliai', alksta: 9, liudi: 9,
+    dangus: 0xaecbff, zeme: 0xd3f0dc, zeme2: 0x9fd9c6, jura: 0xffffff,
+    drakonas: { kunas: 0xcfe4ff, pilvas: 0xffffff, sparnai: 0x7fa8f5, puosmena: 0xffffff }, suvis: 0xc9dcff }
 };
 
 // Blogio karalystė atskirai: jos negalima pasirinkti pradžioje, todėl ji nematoma karalysčių sąraše (enumerable: false)
@@ -94,17 +105,17 @@ Object.defineProperty(KARALYSTES, 'blogis', { enumerable: false, value: { vardas
 // 12 judesių. Eilė svarbi: drakonas mokosi po vieną.
 // laukia: kiek sekundžių reikia palaukti prieš naudojant vėl
 const JUDESIAI = [
-  { id: 'letena',   zenklas: '🐾', laukia: 0.6, vardas: 'Letenos smūgis', kas: 'Trenkia letena priešui, kuris stovi šalia.' },
-  { id: 'suvis',    zenklas: '💫', laukia: 1.2, vardas: { ledas: 'Ledo spjūvis', ugnis: 'Ugnies kamuolys', vanduo: 'Vandens srovė', augalai: 'Sėklų šūvis' }, kas: 'Pataiko į priešą iš toli.' },
+  { id: 'letena',   zenklas: '🐾', laukia: 0.6, vardas: 'Letenos smūgis', vejas: 'Nagų smūgis', kas: 'Trenkia letena priešui, kuris stovi šalia.' },
+  { id: 'suvis',    zenklas: '💫', laukia: 1.2, vardas: { ledas: 'Ledo spjūvis', ugnis: 'Ugnies kamuolys', vanduo: 'Vandens srovė', augalai: 'Sėklų šūvis', vejas: 'Vėjo gūsis' }, kas: 'Pataiko į priešą iš toli.' },
   { id: 'suolis',   zenklas: '💨', laukia: 2,   vardas: 'Greitas šuolis', kas: 'Staigiai šoka į priekį.' },
   { id: 'uodega',   zenklas: '🌀', laukia: 3,   vardas: 'Uodegos kirtis', kas: 'Apsisuka ir kliudo visus aplink.' },
   { id: 'skydas',   zenklas: '🛡️', laukia: 9,   vardas: 'Skydas', kas: 'Kelias sekundes niekas negali sužeisti.' },
   { id: 'skrydis',  zenklas: '🪽', laukia: 10,  vardas: 'Skrydis', kas: 'Pakyla į orą ir lekia labai greitai.' },
-  { id: 'stabdymas',zenklas: '✋', laukia: 8,   vardas: { ledas: 'Sustingdymas', ugnis: 'Dūmų debesis', vanduo: 'Burbulo spąstai', augalai: 'Šaknų spąstai' }, kas: 'Priešai aplink kurį laiką negali pajudėti.' },
+  { id: 'stabdymas',zenklas: '✋', laukia: 8,   vardas: { ledas: 'Sustingdymas', ugnis: 'Dūmų debesis', vanduo: 'Burbulo spąstai', augalai: 'Šaknų spąstai', vejas: 'Sūkurio spąstai' }, kas: 'Priešai aplink kurį laiką negali pajudėti.' },
   { id: 'slepimasis',zenklas:'👻', laukia: 11,  vardas: 'Slėpimasis', kas: 'Susilieja su aplinka, ir priešai nemato.' },
   { id: 'gydymas',  zenklas: '💚', laukia: 14,  vardas: 'Gydymas', kas: 'Susigrąžina dvi širdeles.' },
   { id: 'trigubas', zenklas: '🎆', laukia: 4,   vardas: 'Trigubas šūvis', kas: 'Šauna tris kartus iš karto.' },
-  { id: 'riaumojimas',zenklas:'📢',laukia: 7,   vardas: 'Riaumojimas', kas: 'Nubloškia priešus tolyn.' },
-  { id: 'audra',    zenklas: '🌟', laukia: 16,  vardas: { ledas: 'Didžioji pūga', ugnis: 'Ugnies lietus', vanduo: 'Milžiniška banga', augalai: 'Gamtos audra' }, kas: 'Stipriausias judesys: kliudo visus priešus.' }
+  { id: 'riaumojimas',zenklas:'📢',laukia: 7,   vardas: 'Riaumojimas', vejas: 'Klyksmas', kas: 'Nubloškia priešus tolyn.' },
+  { id: 'audra',    zenklas: '🌟', laukia: 16,  vardas: { ledas: 'Didžioji pūga', ugnis: 'Ugnies lietus', vanduo: 'Milžiniška banga', augalai: 'Gamtos audra', vejas: 'Didysis viesulas' }, kas: 'Stipriausias judesys: kliudo visus priešus.' }
 ];
-const judesioVardas = (j, kar) => typeof j.vardas === 'string' ? j.vardas : j.vardas[kar];
+const judesioVardas = (j, kar) => kar === 'vejas' && j.vejas ? j.vejas : typeof j.vardas === 'string' ? j.vardas : j.vardas[kar];

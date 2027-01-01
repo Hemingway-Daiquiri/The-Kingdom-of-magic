@@ -31,7 +31,7 @@ function kurkKaraliausPasauli() {
   o.scale.setScalar(1.75); g.add(o, zn, zyme); pasaulis.kliutys.push(klt); tamsosKaralius = { o, zn, zyme, klt, x: V.x, z: V.z, r: Math.PI, svente: pas.taika ? 6 : 0, fejerverkas: 0, sveciai: [] };
   if (!pas.taika) return;
   Object.keys(KARALYSTES).forEach((k, i) => { // į šventę susirinko karalienės ir lyderiai
-    const [x, z] = [[-13, 17], [-9, 22.5], [9, 22.5], [13, 17]][i]; const q = kurkKaraliene(k); g.add(q); pasaulis.kliutys.push({ x, z, r: 1.4 }); tamsosKaralius.sveciai.push({ o: q, x, z, k, i });
+    const [x, z] = [[-13, 17], [-9, 22.5], [9, 22.5], [13, 17], [-14.5, 10.5]][i]; const q = kurkKaraliene(k); g.add(q); pasaulis.kliutys.push({ x, z, r: 1.4 }); tamsosKaralius.sveciai.push({ o: q, x, z, k, i });
     if (k !== kar) { const l = kurkLyderi(k), lx = x * 1.17, lz = z - 3.2; g.add(l); pasaulis.kliutys.push({ x: lx, z: lz, r: .5 }); tamsosKaralius.sveciai.push({ o: l, x: lx, z: lz, i, l: true }); }
   });
 }

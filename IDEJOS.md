@@ -113,7 +113,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ugnies lapiukas |
 | 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ✅ burbulų vėžliukas |
 | 🌿 Gamtos (augalų) | žalia, sala su daug medžių ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ žemės milžinas |
-| 💨 Vėjo | ❓ | ❓ | ❓ | ❓ | ❓ |
+| 💨 Vėjo | 💡 sala virš debesų, vėjo malūnai | ✅ karalius iš debesų | ✅ debesys, ant kurių sėdi vėjo žiogai | ✅ vietoj drakonų – dideli vėjo paukščiai | ✅ permatoma boružėlė, mėlynas arklys |
 | ☀️ Gėrio | ❓ | karalius ✅ | vartus saugo gerosios burtininkės ✅ | ❓ | ❓ |
 | 🌑 Blogio | ❓ | tamsos karalius ✅ | vartus saugo piktosios raganos ✅ | ❓ | ❓ |
 
@@ -160,6 +160,17 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Gamtos drakonas | ✅ Žalias, ant kai kurių žvynų žydi žiedai | ✅ Pasislepia gamtoje |
 | **Žemės milžinas** | ✅ Iš žemių ir akmenų, pirštai iš šaknų | ❓ |
 | **Milžinas su gitara** (toks vienas) | ✅ Dar turi ilgus plaukus ir gitarą | ✅ Groja ir užhipnotizuoja: kas klauso, tas jam paklūsta |
+
+### 💨 Vėjo karalystė
+
+| Veikėjas | Išvaizda | Ką moka |
+|---|---|---|
+| Vėjo lyderė (mergaitė) | ✅ Balta dailininko kepurė, debesų šarvai, labai ilgi plaukai. 💡 Rudi plaukai, vietoj kardo – didelis teptukas | ✅ Skraido ant paukščio |
+| Vėjo paukštis | ✅ Didelis, padarytas iš vėjo | ✅ Ant jo galima skraidyti. 💡 Mėgsta saulėgrąžas, mokosi 12 judesių kaip drakonai |
+| Debesų karalius | ✅ Vietoj karalienės, padarytas iš debesų | 💡 Turi tris prašymus, kaip karalienės |
+| Karaliaus sargai | ✅ Debesys, ant kurių sėdi vėjo žiogai | ✅ Saugo karalių |
+| **Boružėlė** (gyvūnėlis) | ✅ Permatoma | ✅ Išsirita iš kiaušinio. 💡 Atneša laimės, kovoje padaro mus nematomus |
+| **Arklys** | ✅ Mėlynas, žydrais plaukais | ✅ Neišsirita iš kiaušinio. 💡 Ganosi pievoje, susidraugavus galima joti |
 
 #### Kaip nugalėti milžiną su gitara ✅
 
@@ -226,10 +237,10 @@ Ką parinkome patys 💡
 | Nr. | Klausimas | A | B | C | Atsakymas |
 |---|---|---|---|---|---|
 | 10 | Kas nutinka nugalėtam priešui? | Dingsta | Pabėga | Tampa draugu | |
-| 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | |
+| 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | **A** vėjo karalystėje ✅ |
 | 12 | Kaip sujungiame karalystes? | Padedame karalienei | Laimime kovą | Surenkame stebuklingus daiktus | |
 | 13 | ✅ Kaip pasirenkame taiką ar karą? | Atsakyta: pirma siūlome draugauti, o jei nesutinka, kovojame | | | |
-| 14 | Kas gyvena vėjo karalystėje? | Debesų drakonai | Paukščiai | Sugalvosime patys | |
+| 14 | Kas gyvena vėjo karalystėje? | Debesų drakonai | Paukščiai | Sugalvosime patys | **Sugalvojo patys** ✅ |
 | 15 | Kaip žaidžiame? | Po vieną | Dviese prie vieno kompiuterio | | |
 | 16 | Kuo ypatingas ledo drakonas? | Skraido | Pučia šaltį | Abu | |
 
@@ -247,7 +258,7 @@ Ką parinkome patys 💡
 | **V2.1. Karalienės ir kareiviai** (padaryta) | Kiekvienoje karalystėje sėdi karalienė su sargais, turi tris prašymus, ją galima apginti | išbandyti, 8, 9 |
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
-| **V4.1. Vėjo karalystė** | Atsiranda penkta karalystė | 14 |
+| **V4.1. Vėjo karalystė** (padaryta) | Penkta karalystė: lyderė, vėjo paukštis, debesų karalius su žiogais, boružėlė, arklys. Blogio vartams vis tiek užtenka bet kurių keturių ženklų | išbandyti |
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 
@@ -326,3 +337,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Keturioliktas įrašas: ar patinka lapiukas ir vėžliukas
 
 > A (taip, palik juos tokius)
+
+### Penkioliktas įrašas: vėjo karalystė
+
+> ten gyvens. Mergaitė lyderė, ji bus su balta dailininko kepure. ji bus su debesų šarvais. su labai ilgais plaukais. Ten bus dideli paukščiai, ant kurio galima skraidyti. Paukšis padarytas iš vėjo. Gyvunėlius galima rasti kiaušiniuose. Jo gyvunėlis bus boružėlė, kur bus permatoma. Dar bus arklys, bet jis neišsiris iš kiaušinio, jis mėlynas ir žydrais plaukais. Vietoj karalienės bus karalius padarytas iš debesų. Jį saugo debesys and kurių sėdi vėjo žiogai.
