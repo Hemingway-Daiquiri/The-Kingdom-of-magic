@@ -1,24 +1,24 @@
 // Jojami gyvūnai: kiekvienoje karalystėje gyvena po vieną. Mėlynas arklys aprašytas js/vejas.js.
-function griauciai(kojuVietos, galvosVieta, uodegosVieta) { // bendri kaulai: kūnas, galva, uodega, kojos
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), galva = sanaris(k, ...galvosVieta), uodega = sanaris(k, ...uodegosVieta), kojos = kojuVietos.map(v => sanaris(k, ...v)); return { g, k, galva, uodega, kojos, K: [k, galva, uodega, ...kojos] };
+function griauciai(kojuVietos, galvosVieta, uodegosVieta, keliuVietos = []) { // bendri kaulai: kūnas, galva, uodega, kojos, keliai
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), galva = sanaris(k, ...galvosVieta), uodega = sanaris(k, ...uodegosVieta), kojos = kojuVietos.map(v => sanaris(k, ...v)), keliai = keliuVietos.map((v, i) => sanaris(kojos[i], ...v.map((q, n) => q - kojuVietos[i][n]))); return { g, k, galva, uodega, kojos, keliai, K: [k, galva, uodega, ...kojos, ...keliai] };
 }
 const dazyta = (kita = {}) => svelni(0xffffff, { vertexColors: true, roughness: .6, ...kita });
 function akytes(galva, x, y, z, r) { const m = svelni(0x1a1310, { roughness: .08, envMapIntensity: 1.2 }), b = new THREE.MeshBasicMaterial({ color: 0xffffff }); for (const p of [-1, 1]) { const o = new THREE.Mesh(rutulys, m); o.position.set(x * p, y, z); o.scale.setScalar(r); galva.add(o); const t = new THREE.Mesh(rutulys, b); t.position.set(x * p * 1.12, y + r * .45, z + r * .75); t.scale.setScalar(r * .24); galva.add(t); } }
 
 // Ugnies karalystė: deganti alpaka
 function kurkAlpaka() {
-  const V = [[-.28, 1, .5], [.28, 1, .5], [-.28, 1, -.55], [.28, 1, -.55]], { g, k, galva, uodega, kojos, K } = griauciai(V, [0, 2.45, .95], [0, 1.6, -.95]), B = 0xd98a4a, W = 0xf0c48c, T = 0x5a2414, N = 0x2b1712, V2 = (x, y, z, r) => elips(0, x, y, z, r, r, r, B, .07), vilna = [];
+  const V = [[-.28, 1, .5], [.28, 1, .5], [-.28, 1, -.55], [.28, 1, -.55]], { g, k, galva, uodega, kojos, keliai, K } = griauciai(V, [0, 2.45, .95], [0, 1.6, -.95], V.map(([x, y, z]) => [x, .52, z])), B = 0xd98a4a, W = 0xf0c48c, T = 0x5a2414, N = 0x2b1712, V2 = (x, y, z, r) => elips(0, x, y, z, r, r, r, B, .07), vilna = [];
   for (let i = 0; i < 26; i++) { const a = i * 2.4, z = -.8 + i / 25 * 1.55; vilna.push(V2(Math.sin(a) * .36, 1.35 + Math.cos(a) * .32, z, .2)); }
   const geo = nulipdyk('alpaka', () => lipdyk([elips(0, 0, 1.35, 0, .48, .46, .9, B, .12), ...vilna, kaps(0, [0, 1.55, .65], [0, 2.35, .92], .3, .22, B, .12), ...[0, 1, 2, 3].flatMap(i => [-1, 1].map(p => V2(.17 * p, 1.7 + i * .2, .78 + i * .06, .15))),
     elips(1, 0, 2.55, 1, .27, .27, .27, B, .08), ...[-.14, 0, .14].map(x => elips(1, x, 2.78, .98, .14, .13, .15, B, .06)), kaps(1, [0, 2.48, 1.15], [0, 2.43, 1.42], .17, .13, W, .06), elips(1, 0, 2.49, 1.54, .07, .05, .04, N, .03), ...[-1, 1].map(p => kaps(1, [.17 * p, 2.72, .92], [.27 * p, 3.02, .9], .08, .03, W, .05)), elips(2, 0, 1.58, -.98, .18, .2, .18, B, .08),
-    ...V.flatMap(([x, y, z], i) => [elips(3 + i, x, 1, z, .22, .34, .25, B, .1), kaps(3 + i, [x, .75, z], [x, .2, z], .15, .1, W, .08), elips(3 + i, x, .09, z + .05, .12, .09, .15, T, .03)])], K, .055, [[0, 1.4, -.1, .8, 0xe8501c, .5], [0, 2.1, .8, .4, 0xe8501c, .45]]));
+    ...V.flatMap(([x, y, z], i) => [elips(3 + i, x, 1, z, .22, .34, .25, B, .1), kaps(3 + i, [x, .75, z], [x, .5, z], .15, .125, W, .08), kaps(7 + i, [x, .5, z], [x, .2, z], .125, .1, W, .06), elips(7 + i, x, .09, z + .05, .12, .09, .15, T, .03)])], K, .055, [[0, 1.4, -.1, .8, 0xe8501c, .5], [0, 2.1, .8, .4, 0xe8501c, .45]]));
   apvilk(g, K, [[geo, dazyta({ kr: 0xff6a1a, ks: .8, roughness: .9, envMapIntensity: .25 })]]); akytes(galva, .2, .13, .24, .06);
   const lie = nulipdyk('liepsnele', () => { const c = new THREE.ConeGeometry(1, 1, 12, 4); c.translate(0, .5, 0); const p = c.attributes.position, s = []; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 + Math.sin(y * 3.1) * .5) + Math.sin(y * 3) * .25); SP.set(0xe8350a).lerp(SP3.set(0xffe36a), y); s.push(SP.r, SP.g, SP.b); } c.setAttribute('color', new THREE.Float32BufferAttribute(s, 3)); c.computeVertexNormals(); return c; }), lm = dazyta({ emissive: 0xff3c00, emissiveIntensity: .35, roughness: .5, transparent: true, opacity: .92 }), liepsnos = [];
   const L = (t, x, y, z, r, h, rx = 0, rz = 0) => { const o = new THREE.Mesh(lie, lm); o.position.set(x, y, z); o.scale.set(r, h, r); o.rotation.set(rx, 0, rz); t.add(o); liepsnos.push(o); };
   for (let i = 0; i < 7; i++) L(galva, (i - 3) * .07, .36 - Math.abs(i - 3) * .03, .02 - i % 2 * .1, .1, .42 + i % 3 * .1, -.25, -(i - 3) * .14); // liepsnojanti šukuosena
   for (let i = 0; i < 6; i++) { L(k, 0, 1.75 + i * .13, .5 + i * .035, .13, .5, -1, 0); for (const p of [-1, 1]) L(k, .2 * p, 1.7 + i * .12, .6 + i * .045, .1, .38, -.7, -.7 * p); }
-  for (let i = 0; i < 12; i++) for (const p of [-1, 1]) if (i % 6 < 5) L(k, .42 * p, 1.35 + (i % 2) * .22, -.75 + i % 6 * .24, .12, .42, -.5, -.75 * p); for (let i = 0; i < 5; i++) L(uodega, (i - 2) * .06, 0, -.1, .11, .5 + i % 2 * .15, -.9, -(i - 2) * .3); kojos.forEach((j, i) => { for (const p of [-1, 1]) L(j, .11 * p, -.55, -.02, .06, .24, -.3, -.5 * p); });
-  g.userData = { k, galva, uodega, kojos, liepsnos }; return g;
+  for (let i = 0; i < 12; i++) for (const p of [-1, 1]) if (i % 6 < 5) L(k, .42 * p, 1.35 + (i % 2) * .22, -.75 + i % 6 * .24, .12, .42, -.5, -.75 * p); for (let i = 0; i < 5; i++) L(uodega, (i - 2) * .06, 0, -.1, .11, .5 + i % 2 * .15, -.9, -(i - 2) * .3); keliai.forEach(j => { for (const p of [-1, 1]) L(j, .11 * p, -.07, -.02, .06, .24, -.3, -.5 * p); });
+  g.userData = { k, galva, uodega, kojos, keliai, liepsnos }; return g;
 }
 // Vandens karalystė: ryklys
 function kurkRykli() {
@@ -60,10 +60,10 @@ const zirgoUzduotis = () => arklysLaukia() && (pasaulis.kar === 'vejas' || issau
 const arOre = () => zaidejas.joja === 'p' || zaidejas.joja === 'a' && arklys && arklys.D.skrenda > 0;
 const jojimoGreitis = () => zaidejas.joja === 'p' ? (kar === 'vejas' ? SKAICIAI.skrydzioGreitis : SKAICIAI.drakonoSkrydis) : arklys.D.greitis;
 function rodykZirga() {
-  const a = arklys; if (!a) return; const w = a.o.userData, D = a.D, joja = zaidejas.joja === 'a', f = laikas * (joja ? 13 : 10), y = aukstis(a.x, a.z); a.aukstai += ((joja ? D.skrenda : 0) - a.aukstai) * .08;
-  a.o.position.set(a.x, y + a.aukstai + (D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : Math.abs(Math.sin(laikas * 9)) * .25 * a.eina), a.z); a.o.rotation.y = a.r; w.kojos.forEach((n, i) => n.rotation.x = Math.sin(f + (i % 3 ? 3.14 : 0)) * .75 * a.eina);
+  const a = arklys; if (!a) return; const w = a.o.userData, D = a.D, joja = zaidejas.joja === 'a', y = aukstis(a.x, a.z); a.aukstai += ((joja ? D.skrenda : 0) - a.aukstai) * .08;
+  a.o.position.set(a.x, y + a.aukstai + (D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : 0), a.z); a.o.rotation.y = a.r; if (w.kojos.length === 4) eisena(w, laikas, a.eina);
   if (w.plaukia) { const p = laikas * (2.5 + a.eina * 5); w.uodega.rotation.y = Math.sin(p) * .4; w.k.rotation.y = Math.sin(p + 1.2) * .07; w.galva.rotation.y = Math.sin(p + 2.2) * .12; if (joja && a.eina > .3 && Math.random() < .12) pabirk(a.x, y + a.aukstai + 1, a.z, 0xbdf3ff, 1, 1.5); }
-  else { w.galva.rotation.x = pas.arklys || D.skrenda ? Math.sin(laikas * 1.5) * .07 : .4 + Math.sin(laikas * 2) * .1; w.uodega.rotation.z = D.skrenda ? 0 : Math.sin(laikas * 2.5) * .25; w.uodega.rotation.x = D.skrenda ? Math.sin(laikas * 3) * .08 : .15 + a.eina * .5; }
+  else { w.galva.rotation.x = pas.arklys || D.skrenda ? Math.sin(laikas * 1.5) * .07 : .4 + Math.sin(laikas * 2) * .1; w.galva.rotation.x -= (w.polinkis || 0) * .8; w.uodega.rotation.z = D.skrenda ? 0 : Math.sin(laikas * 2.5) * .25; w.uodega.rotation.x = D.skrenda ? Math.sin(laikas * 3) * .08 : .15 + a.eina * .5; }
   if (w.sparnai) { const s = .2 + Math.sin(laikas * 34) * .65; w.sparnai.forEach((n, i) => n.rotation.z = i ? s : -s); }
   if (w.liepsnos) w.liepsnos.forEach((l, i) => l.scale.y = (l.userData.h0 = l.userData.h0 || l.scale.y) * (1 + Math.sin(laikas * 11 + i * 2.3) * .2));
   if (w.liepsnos && Math.random() < .22) pabirk(a.x, y + 1.9 + Math.random() * .8, a.z, Math.random() < .5 ? 0xffb52e : 0xff5a14, 1, 1.6); // žiežirbos

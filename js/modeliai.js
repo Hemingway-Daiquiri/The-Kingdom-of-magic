@@ -38,7 +38,7 @@ function kurkDrakona(kar, tamsus) {
     dalis(galva, 'kug', puos, .24 * p, .55, -.14, .1, .5, .1, -.4, 0, -.2 * p);
   }
   const kojos = [[-.42, .5], [.42, .5], [-.42, -.5], [.42, -.5]].map(([x, z]) => {
-    const j = sanaris(k, x, .75, z); dalis(j, 'cil', kunas, 0, -.35, 0, .19, .7, .21); dalis(j, 'rut', pilvas, 0, -.64, .1, .22, .12, .28); return j;
+    const j = sanaris(k, x, .75, z); dalis(j, 'cil', kunas, 0, -.17, 0, .2, .36, .22); dalis(j, 'rut', kunas, 0, -.36, 0, .19, .17, .2); dalis(j, 'cil', kunas, 0, -.53, 0, .17, .32, .18); dalis(j, 'rut', pilvas, 0, -.64, .1, .22, .12, .28); return j;
   });
   const sparnai = [-1, 1].map(p => { const j = sanaris(k, .4 * p, 1.5, 0); dalis(j, sparnoForma(p), spar, 0, 0, 0, 1); return j; });
   const uodega = []; let t = sanaris(k, 0, 1, -.85);
@@ -59,7 +59,7 @@ function kurkDrakona(kar, tamsus) {
   if (kar === 'vanduo') dalis(t, 'kug', puos, 0, 0, -.05, .09, .5, .55, -1.57);
   else if (kar === 'augalai') dalis(t, 'rut', puos, 0, 0, -.05, .18, .06, .26);
   else dalis(t, kar === 'ledas' ? 'kri' : 'kug', puos, 0, 0, -.1, .16, .4, .16, -1.57);
-  g.userData = { rusis: 'd', k, galva, kojos, sparnai, uodega };
+  g.userData = { rusis: 'd', k, galva, kojos, keliai: sulenk(kojos, -.37), sparnai, uodega };
   return g;
 }
 
@@ -111,11 +111,12 @@ function judink(o, laikas, ejimas, smugis, ore) {
   u.k.position.y = Math.abs(Math.sin(f)) * .09 * ejimas + Math.sin(laikas * 2.2) * .02;
   u.galva.rotation.y = Math.sin(laikas * .9) * .15 * (1 - ejimas);
   if (u.rusis === 'd') {
-    u.kojos.forEach((n, i) => n.rotation.x = ore ? .9 : (i % 3 ? -s : s));
+    const ketur = u.kojos.length === 4; if (ketur && !ore) eisena(u, laikas, ejimas); else { u.kojos.forEach((n, i) => n.rotation.x = ore ? .9 : (i % 3 ? -s : s)); u.polinkis = 0; if (u.keliai) u.keliai.forEach(n => n.rotation.x = .6); }
+    u.galva.rotation.x = -u.polinkis * .8;
     const pl = ore ? Math.sin(laikas * 15) * .75 : .35 + Math.sin(laikas * (3 + ejimas * 5)) * .15;
     u.sparnai[0].rotation.z = -pl; u.sparnai[1].rotation.z = pl;
     u.uodega.forEach((n, i) => n.rotation.y = Math.sin(laikas * (2.5 + ejimas * 4) - i * .6) * .22);
-    u.k.rotation.x = smugis > 0 ? -Math.sin(smugis * Math.PI) * .45 : 0;
+    u.k.rotation.x = u.polinkis + (smugis > 0 ? -Math.sin(smugis * Math.PI) * .45 : 0);
   } else {
     u.kojos[0].rotation.x = s; u.kojos[1].rotation.x = -s;
     u.rankos[0].rotation.x = smugis > 0 ? -2.5 * Math.sin(smugis * Math.PI) : -s * .8 - .15; u.rankos[1].rotation.x = s * .6 - .25;

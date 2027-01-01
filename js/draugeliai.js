@@ -9,7 +9,7 @@ function kurkLapiuka() {
   const kojos = [[-.19, .36], [.19, .36], [-.19, -.34], [.19, -.34]].map(([x, z]) => { const j = sanaris(k, x, .45, z); dalis(j, 'cil', or, 0, -.13, 0, .085, .3, .085); dalis(j, 'rut', t, 0, -.34, .03, .1, .1, .13); return j; });
   const uodega = sanaris(k, 0, .75, -.55), liepsnos = []; for (const [x, y, z, r, h, c] of [[0, .25, -.18, .3, .75, 0], [0, .62, -.3, .26, .8, 1], [0, .95, -.3, .16, .6, 2], [.17, .55, -.2, .13, .5, 0], [-.17, .55, -.2, .13, .5, 1]]) liepsnos.push(dalis(uodega, 'kug', l[c], x, y, z, r, h, r, -.25));
   const lauzas = sanaris(g, 0, 0, 0), med = medziaga(0x5b3626); for (let i = 0; i < 5; i++) { const a = i * 1.257; dalis(lauzas, 'cil', med, Math.sin(a) * .5, .16, Math.cos(a) * .5, .12, 1.1, .12, 1.25, a); liepsnos.push(dalis(lauzas, 'kug', l[i % 3], Math.sin(a) * .42, .5, Math.cos(a) * .42, .2, .8, .2)); }
-  g.userData = { k, galva, ausys, kojos, uodega, liepsnos, slepykla: lauzas }; return g;
+  g.userData = { k, galva, ausys, kojos, keliai: sulenk(kojos, -.2), uodega, liepsnos, slepykla: lauzas }; return g;
 }
 function kurkVezliuka() {
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), kia = medziaga(0x1f8f86), dem = medziaga(0x74d6b0), kr = medziaga(0xf2dca0), oda = medziaga(0x8fd46a), ak = medziaga(0x14202c), b = medziaga(0xffffff), kor = medziaga(0xff7f8e);
@@ -101,12 +101,12 @@ function atnaujinkDraugeli(dt) {
 function rodykDraugeli() {
   const d = draugelis; if (!d) return; const u = d.o.userData, s = sklandu(d.islindo), f = laikas * 13, y = aukstis(d.x, d.z);
   d.zn.visible = !pas.draugelis && !kova && vyksta; d.zn.position.set(d.x, y + 2.8 + Math.sin(laikas * 3) * .2, d.z); d.o.position.set(d.x, y + d.aukstai, d.z); d.o.rotation.y = d.r;
-  u.galva.rotation.z = Math.sin(laikas * 2) * .08; u.kojos.forEach((j, i) => { const m = Math.sin(f + (i % 3 ? 3.14 : 0)) * d.eina; if (d.kar === 'ugnis') j.rotation.x = m * .8; else j.rotation.y = m * .5; });
+  u.galva.rotation.z = Math.sin(laikas * 2) * .08; if (d.kar === 'ugnis') eisena(u, laikas, d.eina, .5); else u.kojos.forEach((j, i) => j.rotation.y = Math.sin(f + (i % 3 ? 3.14 : 0)) * d.eina * .5);
   if (d.kar === 'vejas') { // kiaušinis juda, skyla, ir išskrenda boružėlė
     const isrito = d.islindo >= .6; if (isrito && !d.skilo) { d.skilo = true; if (d.islindo < 1) { d.lx = d.x; d.lz = d.z; pabirk(d.x, y + .8, d.z, 0xf3f0ff, 26, 5); garsas('gerai'); } }
     u.lizdas.visible = !isrito; u.k.visible = isrito; u.kiausinis.rotation.z = Math.sin(laikas * (pas.draugelis ? 32 : 3)) * (pas.draugelis ? .2 : .06); u.k.scale.setScalar(Math.min(1, .3 + (d.islindo - .6) * 1.75)); u.k.position.y = 1.1 + Math.sin(laikas * 3) * .15; u.sparnai.forEach((q, i) => q.rotation.z = (i ? 1 : -1) * (.3 + Math.sin(laikas * 40) * .6));
   } else if (d.kar === 'ugnis') { // pasislėpęs – tik lauželis, iš kurio kyšo ausys
-    u.k.position.y = -(1 - s) * .85 + Math.abs(Math.sin(f)) * .1 * d.eina; u.slepykla.scale.setScalar(Math.max(.01, 1 - s)); u.slepykla.visible = s < 1;
+    u.k.position.y -= (1 - s) * .85; u.slepykla.scale.setScalar(Math.max(.01, 1 - s)); u.slepykla.visible = s < 1;
     u.uodega.rotation.y = Math.sin(laikas * 5) * .35; u.uodega.rotation.x = -d.eina * .5; u.ausys.forEach((a, i) => a.rotation.z = (i ? -1 : 1) * (.12 + Math.sin(laikas * 4 + i) * .08)); u.liepsnos.forEach((l, i) => l.scale.y = (l.userData.h0 = l.userData.h0 || l.scale.y) * (1 + Math.sin(laikas * 12 + i * 2) * .18));
   } else { // pasislėpęs – tik kiautas
     const m = Math.max(.01, s); u.galva.scale.setScalar(m); u.uodega.scale.setScalar(m); u.kojos.forEach(j => j.scale.setScalar(m)); u.k.position.y = -(1 - s) * .28 + Math.abs(Math.sin(f * .7)) * .07 * d.eina; u.galva.rotation.x = Math.sin(laikas * 1.7) * .1;

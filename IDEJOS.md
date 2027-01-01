@@ -416,3 +416,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > jeigu noriu tęsti ir žaidimas jau pereitas tai man turi leisti pro gėrio vartus išeiti ir vaikščioti po visas karalystes ir daryti sidequestus. Dabar esu strigęs ir uždarytas gerio karalystė kieme ir nieko negaliu daryti
 
 (Padaryta: ✅ po pabaigos Gėrio vartai atviri, galima keliauti po visas karalystes ir daryti užduotėles. 💡 Kokios užduotėlės, parinko Claude: pamesti daiktai, pasiklydęs mažylis, stebuklingi žiedai; iš viso 15 žvaigždžių.)
+
+### Dvidešimt ketvirtas įrašas: kaip bėga keturkojai
+
+> keturkojai gyvųnai bėga kaip du sujungti dvikojai. Kaip kad žmogus eitu.
+
+(Padaryta: ✅ keturkojai lėtai eina žingsniu, greitai bėga šuoliais ir lenkia kelius.)
