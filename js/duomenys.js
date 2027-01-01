@@ -21,6 +21,15 @@ const SKAICIAI = {
   ledoSustingdymas: 4,        // kiek sekundžių priešas būna sustingęs
   kiskioRadinys: 3,           // kiek ledo kristalų iškasa sniego kiškis
   kiskioPoilsis: 20,          // kiek sekundžių kiškis ilsisi po paieškų
+  milzinoGyvybes: 10,         // milžinas turi 10 gyvybių, reikia 10 smūgių
+  smugiuPerKarta: 4,          // po tiek smūgių milžinas atsipeikėja ir vėl reikia groti
+  milzinasUzburtas: 8,        // kiek sekundžių milžinas būna užburtas
+  milzinasGrizta: 60,         // po kiek sekundžių milžinas vėl atsistoja
+  bugnamsReikia: 3,           // kiek rąstų ir kiek lapų reikia būgnams
+  muzikosPradzia: 0.5,        // kiek muzikos jėgos turime pradžioje (1 = laimėjome)
+  natosJega: 0.1,             // kiek jėgos prideda pataikyta nata
+  natosBauda: 0.05,           // kiek jėgos atima praleista nata
+  natosTikslumas: 0.25,       // kiek sekundžių galima suklysti mušant būgną
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };

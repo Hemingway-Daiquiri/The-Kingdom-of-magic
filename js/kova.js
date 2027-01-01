@@ -40,9 +40,9 @@ function pradekKova(tipas) {
 function baikKova(laimeta) {
   for (const p of kova.priesai) scena.remove(p.o);
   for (const s of suviai.splice(0)) scena.remove(s.o);
-  const tipas = kova.tipas; kova = null;
+  const tipas = kova.tipas; kova = null; slepkMuzika();
   for (const v of [lyderis, drakonas]) v.gyv = v.maks();
-  if (laimeta) { issaugota.lygis[tipas]++; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
+  if (laimeta) { issaugota.lygis[tipas] = (issaugota.lygis[tipas] || 0) + 1; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
   else if (laimeta === false) { zinute('Šį kartą nepavyko. Pailsėk ir bandyk dar!'); garsas('ne'); Object.assign(lyderis, { x: 0, z: 0 }); Object.assign(drakonas, { x: 2, z: 1 }); }
   saugok(); perpiesk();
 }
@@ -61,6 +61,7 @@ const gyviPriesai = () => kova ? kova.priesai.filter(p => p.gyv > 0) : [];
 function artimiausias(nuo, riba) { return gyviPriesai().filter(p => atstumas(p, nuo) < riba).sort((a, b) => atstumas(a, nuo) - atstumas(b, nuo))[0]; }
 
 function lyderioSmugis() {
+  if (kova && kova.tipas === 'm') return smukMilzinui();
   if (lyderis.smugis > 0) return;
   lyderis.smugis = 1; const p = artimiausias(lyderis, 3.3); garsas('mostas');
   if (p) { lyderis.r = Math.atan2(p.x - lyderis.x, p.z - lyderis.z); zeiskPriesa(p, SKAICIAI.smugioStiprumas); nustumk(p, lyderis, .9); }
@@ -107,7 +108,8 @@ function atnaujinkKova(dt, laikas) {
     if (d.t <= 0) { scena.remove(d.o); dulkes.splice(i, 1); }
   }
   if (!kova) return;
-  const mes = zaidejas.kas; kova.t += dt; laikykRate(mes);
+  const mes = zaidejas.kas; kova.t += dt; if (kova.tipas === 'm') return atnaujinkMuzika(dt);
+  laikykRate(mes);
   for (const p of gyviPriesai()) {
     let eina = 0; const d = atstumas(p, mes);
     p.zalojamas = Math.max(0, p.zalojamas - dt); p.smugis = Math.max(0, p.smugis - dt * 2.6);

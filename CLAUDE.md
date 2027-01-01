@@ -18,7 +18,7 @@ Naršyklinis šeimos žaidimas. Vaikai yra dizaineriai, suaugęs rašo žinutes.
 
 - Tik HTML, CSS ir JavaScript. Be karkasų, build žingsnio ir serverio.
 - Išimtis: 3D vaizdui naudojama viena biblioteka, `assets/three.min.js` (Three.js 0.159, paskutinė versija, veikianti be modulių, todėl `index.html` galima atidaryti tiesiog iš aplanko).
-- Failai: `index.html`, `style.css`, `game.js` (valdymas, priežiūra, treniruotės), `js/duomenys.js` (visi skaičiai, karalystės, judesiai), `js/modeliai.js` (figūros), `js/pasaulis.js` (žemė, maistas, ratai), `js/kova.js` (kovos), `js/draugai.js` (sniego kiškis ir ledo žudikas).
+- Failai: `index.html`, `style.css`, `game.js` (valdymas, priežiūra, treniruotės), `js/duomenys.js` (visi skaičiai, karalystės, judesiai), `js/modeliai.js` (figūros), `js/pasaulis.js` (žemė, maistas, ratai), `js/kova.js` (kovos), `js/draugai.js` (sniego kiškis ir ledo žudikas), `js/milzinas.js` (milžinas, būgnai, muzikos dvikova).
 - Turi veikti kompiuteryje (klaviatūra, pelė) ir telefone (lietimas).
 - Svarbūs skaičiai – `js/duomenys.js` viršuje, su lietuviškais komentarais.
 - Rekordai – tik `localStorage`.

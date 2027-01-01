@@ -133,6 +133,14 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 3. Kai jis groja, groji ir tu. Jis nebegirdi savo muzikos ir užsihipnotizuoja tavąja.
 4. Tada gali jį smūgiuoti. Jis turi **10 gyvybių**, taigi reikia **10 smūgių**.
 
+Ką parinkome patys 💡
+
+- Būgnams reikia 3 rąstų ir 3 lapų.
+- Be būgnų milžino muzika trumpam užburia ir mus.
+- Aplink milžiną šoka 4 užburti gamtos kareiviai. Nugalėjus milžiną, jie laisvi.
+- Po 4 smūgių milžinas atsipeikėja, ir vėl reikia mušti būgnus.
+- Nugalėtas milžinas subyra į žemes ir akmenis, o po minutės vėl atsistoja.
+
 ---
 
 ## 5. Taisyklės
@@ -197,7 +205,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | **V1. Lyderis ir drakonas** (padaryta) | 4 karalystės, 4 lyderiai, 4 drakonai, maitinimas, žaidimai, 12 judesių, drakonų ir lyderių kovos | išbandyti |
 | **V2. Ledo draugai** (padaryta) | Sniego kiškis slepiasi sniege ir užuodžia paslėptą maistą, ledo žudikas prisivalgo ledo ir kovoje sustingdo priešus | išbandyti, 7 |
 | **V2.1. Karalienės ir kareiviai** | Kiekvienoje karalystėje atsiranda karalienė ir jos sargai | 8, 9, 11 |
-| **V3. Milžinas su gitara** | Pasidarai būgnus, groji, 10 smūgių | 10 |
+| **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** | Iš vienos karalystės keliauji į kitą, atsiranda vėjo karalystė | 12, 14 |
 | **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
 
@@ -240,3 +248,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Penktas įrašas: kaip atrodo ledo žudikas
 
 > A (kaip dabar: apvalus, mėlynas, su didele dantyta burna)
+
+### Šeštas įrašas: ką kuriame toliau
+
+> A (milžiną su gitara, kurį reikia nugalėti būgnais)

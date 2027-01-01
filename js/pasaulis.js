@@ -10,7 +10,8 @@ scena.add(dangausSviesa, saule, saule.target);
 if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.min(devicePixelRatio, 2)); }
 
 const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
-const pasaulis = { grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
+const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė augalų karalystėje
+const pasaulis = { aikstes: Object.values(ARENOS), grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
 
 function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -18,11 +19,11 @@ const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * 
 function aukstis(x, z) {
   let h = Math.sin(x * .11 + 1) * Math.cos(z * .09) * 1.5 + Math.sin(x * .05 - z * .07) * 1.6 + 1.5;
   let lygu = sklandu((Math.hypot(x, z) - 7) / 9);
-  for (const a of Object.values(ARENOS)) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - SKAICIAI.arenosDydis) / 8));
+  for (const a of pasaulis.aikstes) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - SKAICIAI.arenosDydis) / 8));
   h = 1 + (h - 1) * lygu;
   return h - sklandu((Math.hypot(x, z) - SKAICIAI.pasaulioDydis + 1) / 9) * 6;
 }
-const arLaisva = (x, z) => Math.hypot(x, z) > 9 && Object.values(ARENOS).every(a => Math.hypot(x - a.x, z - a.z) > SKAICIAI.arenosDydis + 3);
+const arLaisva = (x, z) => Math.hypot(x, z) > 9 && pasaulis.aikstes.every(a => Math.hypot(x - a.x, z - a.z) > SKAICIAI.arenosDydis + 3);
 
 // Pasodina daug vienodų dalykų vienu ypu, kad žaidimas nelėtėtų
 function sodink(vietos, forma, med, y, sx, sy, sz, rx = 0, dx = 0) {
@@ -42,14 +43,15 @@ function kurkMaista(kar) {
   if (kar === 'augalai') { const m = medziaga(0xf0264e, { emissive: 0x5a0012 }); for (const [x, y] of [[-.2, 0], [.2, 0], [0, .3]]) dalis(v, 'rut', m, x, y, 0, .24); dalis(v, 'rut', medziaga(0x37a837), 0, .56, 0, .24, .07, .24); }
   g.userData.v = v; return g;
 }
-function padekMaista(m) {
-  let x, z; do { const r = 8 + Math.random() * (SKAICIAI.pasaulioDydis - 14), k = Math.random() * 6.283; x = Math.cos(k) * r; z = Math.sin(k) * r; }
+function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
+  let x, z; do { const r = 8 + Math.random() * (toli - 8), k = Math.random() * 6.283; x = Math.cos(k) * r; z = Math.sin(k) * r; }
   while (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + 1));
   m.x = x; m.z = z; m.laukia = 0; m.o.visible = true; m.o.position.set(x, aukstis(x, z), z);
 }
 
 function kurkPasauli(kar) {
   if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  pasaulis.aikstes = [...Object.values(ARENOS), ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);
@@ -69,6 +71,7 @@ function kurkPasauli(kar) {
   const a = atsitiktinis({ ledas: 11, ugnis: 23, vanduo: 37, augalai: 51 }[kar]);
   const vietos = (n, r) => { const v = []; let b = 0; while (v.length < n && b++ < 3000) {
     const k = a() * 6.283, d = Math.sqrt(a()) * (R - 3), x = Math.cos(k) * d, z = Math.sin(k) * d;
+    if (kar === 'augalai' && Math.abs(x) < 9 && z < 0) continue; // takas pas milžiną
     if (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + r + 1.6)) continue;
     const t = { x, z, d: .8 + a() * .6, r: a() * 6.283 }; v.push(t); if (r) pasaulis.kliutys.push({ x, z, r: r * t.d }); } return v; };
 
