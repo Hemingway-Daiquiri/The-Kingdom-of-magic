@@ -72,7 +72,7 @@ function kurkKaralienesPasauli(kar) {
   const V = KARALIENES_VIETA, y = aukstis(V.x, V.z), sostas = new THREE.Group(); sostas.position.set(V.x, y, V.z); sostas.rotation.y = Math.PI; kurkSosta(kar, sostas); pasaulis.grupe.add(sostas);
   const o = kurkKaraliene(kar); o.position.set(V.x, y + .55, V.z); pasaulis.grupe.add(o); pasaulis.kliutys.push({ x: V.x, z: V.z, r: 2.6 });
   const sargai = [-1.25, -.55, .55, 1.25].map((a, i) => {
-    const s = kar === 'vanduo' ? (i % 3 ? kurkZuvi() : kurkVandensKareivi()) : kar === 'vejas' ? kurkZioga() : kurkLyderi(kar), x = V.x + Math.sin(a) * 5, z = V.z - Math.cos(a) * 5;
+    const s = kar === 'vanduo' ? (i % 3 ? kurkZuvi() : kurkVandensKareivi()) : kar === 'vejas' ? kurkZioga() : kurkLyderi(kar, false, true), x = V.x + Math.sin(a) * 5, z = V.z - Math.cos(a) * 5;
     if (kar === 'ledas' || kar === 'ugnis') s.scale.set(1.08, 1.5, 1.08); // jie labai aukšti
     pasaulis.grupe.add(s); pasaulis.kliutys.push({ x, z, r: .5 }); return { o: s, x, z, r: Math.PI, nx: x, nz: z, smugis: 0, eina: 0, laukia: i };
   });

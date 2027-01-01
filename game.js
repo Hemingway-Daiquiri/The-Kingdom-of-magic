@@ -280,14 +280,18 @@ function kameros(dt, is) {
   if (!vyksta) { x = 1.3; z = 0; y = siauras ? 1.6 : 1.9; y += .3; k = Math.PI + Math.sin(laikas * .3) * .22; p = .14; t = (siauras ? 11.5 : 8.5) * (.75 + drakonoDydis() * .4); }
   const T = new THREE.Vector3(x - Math.sin(k) * Math.cos(p) * t, y + Math.sin(p) * t, z - Math.cos(k) * Math.cos(p) * t), g = is ? 1 : Math.min(1, dt * 9);
   T.y = Math.max(T.y, aukstis(T.x, T.z) + 1); kamera.position.lerp(T, g); kameros.zi = kameros.zi || new THREE.Vector3(); kameros.zi.lerp(new THREE.Vector3(x, y - (vyksta ? 0 : siauras ? .2 : .9), z), g); kamera.lookAt(kameros.zi);
-  saule.position.set(x + 22, 42, z - 16); saule.target.position.set(x, 0, z);
+  if (grazu(pasaulis.kar)) saule.position.set(x + 26, 34, z - 22); else saule.position.set(x + 22, 42, z - 16); saule.target.position.set(x, 0, z);
 }
 
-let pries = 0;
+let pries = 0, leti = 0, matuota = 0;
+function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
+  if (document.hidden || dt <= 0) return; matuota += dt; leti++; if (matuota < 3) return;
+  const g = leti / matuota, r = piesejas.getPixelRatio(); matuota = leti = 0; if (g < SKAICIAI.lygintiGreiti && r > .75) { piesejas.setPixelRatio(Math.max(.75, r * .8)); dydis(); }
+}
 function kadras(t) {
   requestAnimationFrame(kadras); const dt = Math.min(.05, (t - pries) / 1000 || 0); pries = t;
   if (vyksta) { zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else laikas += dt;
-  rodykVeikejus(dt); rodykKelia(); kameros(dt); piesejas.render(scena, kamera);
+  rodykVeikejus(dt); rodykKelia(); kameros(dt); piesejas.render(scena, kamera); saugokGreiti(dt);
 }
 
 // ----- Klaviatūra, pelė ir lietimas -----

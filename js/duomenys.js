@@ -1,5 +1,7 @@
 // ===== SVARBŪS SKAIČIAI: keisk čia =====
 const SKAICIAI = {
+  lygintiGreiti: 30,          // jei per sekundę nupiešiama mažiau vaizdų, paveikslas supaprastėja, kad žaidimas nelėtėtų
+  naujaGrafika: true,         // true – nauja, pasakiška išvaizda; false – senoji, iš figūrėlių
   lyderioGreitis: 7,          // kaip greitai eina lyderis
   drakonoGreitis: 9,          // kaip greitai bėga drakonas
   skrydzioGreitis: 15,        // kaip greitai drakonas skrenda
