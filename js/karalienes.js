@@ -68,7 +68,7 @@ function kurkSosta(kar, g) {
 }
 
 function kurkKaralienesPasauli(kar) {
-  karaliene = null; if (kar === 'blogis') return;
+  karaliene = null; if (!arKaralyste(kar)) return;
   const V = KARALIENES_VIETA, y = aukstis(V.x, V.z), sostas = new THREE.Group(); sostas.position.set(V.x, y, V.z); sostas.rotation.y = Math.PI; kurkSosta(kar, sostas); pasaulis.grupe.add(sostas);
   const o = kurkKaraliene(kar); o.position.set(V.x, y + .55, V.z); pasaulis.grupe.add(o); pasaulis.kliutys.push({ x: V.x, z: V.z, r: 2.6 });
   const sargai = [-1.25, -.55, .55, 1.25].map((a, i) => {

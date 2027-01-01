@@ -1,6 +1,6 @@
 // Stebuklingi vartai: kelionės iš vienos karalystės į kitą.
 // „issaugota“ – mūsų lyderis ir drakonas, „pas“ – karalystė, kurioje dabar esame.
-const VARTU_VIETOS = [{ x: 47, z: -14, r: 4 }, { x: -47, z: -14, r: 4 }, { x: 31, z: -41, r: 4 }, { x: 52, z: 8, r: 4 }, { x: -31, z: -41, r: 4 }];
+const VARTU_VIETOS = [{ x: 47, z: -14, r: 4 }, { x: -47, z: -14, r: 4 }, { x: 31, z: -41, r: 4 }, { x: 52, z: 8, r: 4 }, { x: -31, z: -41, r: 4 }, { x: -52, z: 8, r: 4 }];
 const BLOGIO_ISEJIMAS = { x: 0, z: -44, r: 4 };
 const arAtrakinta = k => k !== 'blogis' || visiZenklai().length >= SKAICIAI.zenkluReikia;
 let vartai = [], keliauja = false;
@@ -8,8 +8,8 @@ const svecias = () => pasaulis.kar !== kar;
 const visiZenklai = () => Object.keys(KARALYSTES).filter(k => gauk(k).karNr > 2);
 
 function kurkVartus(cia) {
-  vartai = (cia === 'blogis' ? [kar] : [...Object.keys(KARALYSTES).filter(k => k !== cia), 'blogis']).map((k, i) => {
-    const V = cia === 'blogis' ? BLOGIO_ISEJIMAS : VARTU_VIETOS[i], s = KARALYSTES[k], g = new THREE.Group(), akm = medziaga(0x6f6a7c), sp = medziaga(s.spalva, { emissive: s.spalva, emissiveIntensity: .5 });
+  vartai = (cia === 'blogis' ? [kar] : cia === 'geris' ? Object.keys(KARALYSTES) : [...Object.keys(KARALYSTES).filter(k => k !== cia), 'blogis', 'geris']).map((k, i) => {
+    const V = cia === 'blogis' ? BLOGIO_ISEJIMAS : cia === 'geris' ? GERIO_VARTAI[i] : VARTU_VIETOS[i], s = KARALYSTES[k], g = new THREE.Group(), akm = medziaga(0x6f6a7c), sp = medziaga(s.spalva, { emissive: s.spalva, emissiveIntensity: .5 });
     for (let n = 0; n < 11; n++) { const a = -.35 + n * .384; dalis(g, 'rut', n % 2 ? akm : sp, Math.cos(a) * 2.3, 2.3 + Math.sin(a) * 2.3, 0, .55, .5, .5); }
     dalis(g, 'cil', akm, 0, .1, 0, 3, .25, 2);
     const sukurys = new THREE.Mesh(new THREE.CircleGeometry(2.05, 24), new THREE.MeshBasicMaterial({ color: s.spalva, transparent: true, opacity: .6, side: THREE.DoubleSide })); sukurys.position.y = 2.3; g.add(sukurys);
@@ -22,7 +22,7 @@ function kurkVartus(cia) {
 const arPrieVartu = () => vartai.find(v => atstumas(v, zaidejas.kas) < 4.5);
 
 function pastatykKaralyste(k) { // sukuria karalystę su visais jos gyventojais
-  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkKaraliausPasauli(); kurkVartus(k); kurkVejoPasauli(k); kurkDraugeli(k);
+  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkGeri(k); kurkKaraliausPasauli(); kurkVartus(k); kurkVejoPasauli(k); kurkDraugeli(k);
 }
 function keliauk(k) {
   if (keliauja || kova || pramoga) return;
@@ -39,8 +39,8 @@ function atvyk(k) {
   zinute(svecias() ? `Atvykote į ${KARALYSTES[k].vardas} karalystę! ${KARALYSTES[k].zenklas}` : `Sugrįžote namo! ${KARALYSTES[k].zenklas}`, 3.2); saugok(); perpiesk();
 }
 function keliones() { // kur keliauti toliau
-  if (blogis || pas.karNr < 3) return null; if (arAtrakinta('blogis') && !gauk('blogis').taika) return vartai.find(v => v.k === 'blogis');
-  return vartai.find(v => v.k !== 'blogis' && gauk(v.k).karNr < 3) || null;
+  if (blogis || geris || pas.karNr < 3) return null; if (arAtrakinta('blogis') && !gauk('blogis').taika) return vartai.find(v => v.k === 'blogis');
+  return vartai.find(v => arKaralyste(v.k) && gauk(v.k).karNr < 3) || null;
 }
 function kelioniuUzduotis() {
   const n = visiZenklai().length; if (n >= SKAICIAI.zenkluReikia && !gauk('blogis').taika) return gauk('blogis').atverti ? 'Blogio vartai atviri, ten laukia tamsos karalius 🌑' : 'Turite keturis ženklus 👑👑👑👑! Blogio kelias atrakintas 🌑';

@@ -87,6 +87,14 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - Kiekviena karalystė prisimena, kas joje padaryta. Širdelės iš visų karalienių tinka visiems lyderiams.
 - Kelionės tikslas: surinkti visų keturių karalienių ženklus 👑.
 
+### Gėrio karalystė: žaidimo pradžia (padaryta)
+
+- ✅ Žaidimas prasideda Gėrio karalystėje.
+- 💡 Karalius papasakoja pasaką ir paprašo sutaikyti karalystes.
+- ✅ Vartus saugo gerosios burtininkės. 💡 Jos leidžia pasirinkti vieną dovaną: drąsos širdelę, maisto krepšį arba juoko dulkes.
+- 💡 Pro vartus patenki prie penkių stebuklingų vartų, vieni veda į pasirinkto lyderio karalystę.
+- 💡 Kiekvienas lyderis čia prasideda vieną kartą. Vėliau žaidimas tęsiasi namuose, o į Gėrio karalystę galima grįžti pro vartus.
+
 ### Blogio vartai (padaryta)
 
 - ✅ Kelias į Blogio karalystę atsirakina surinkus keturis ženklus 👑.
@@ -114,7 +122,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ✅ burbulų vėžliukas |
 | 🌿 Gamtos (augalų) | žalia, sala su daug medžių ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ žemės milžinas |
 | 💨 Vėjo | 💡 sala virš debesų, vėjo malūnai | ✅ karalius iš debesų | ✅ debesys, ant kurių sėdi vėjo žiogai | ✅ vietoj drakonų – dideli vėjo paukščiai | ✅ permatoma boružėlė, mėlynas arklys |
-| ☀️ Gėrio | ❓ | karalius ✅ | vartus saugo gerosios burtininkės ✅ | ❓ | ❓ |
+| ☀️ Gėrio | 💡 žydintis sodas, šviesi pilis, vaivorykštė. ✅ Čia prasideda žaidimas | karalius ✅ | vartus saugo gerosios burtininkės ✅ | 💡 čia gyvena visų karalysčių drakonai | ❓ |
 | 🌑 Blogio | ❓ | tamsos karalius ✅ | vartus saugo piktosios raganos ✅ | ❓ | ❓ |
 
 ---
@@ -259,6 +267,7 @@ Ką parinkome patys 💡
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
 | **V4.1. Vėjo karalystė** (padaryta) | Penkta karalystė: lyderė, vėjo paukštis, debesų karalius su žiogais, boružėlė, arklys. Blogio vartams vis tiek užtenka bet kurių keturių ženklų | išbandyti |
+| **V4.2. Gėrio karalystė** (padaryta) | Žaidimo pradžia: karalius, gerosios burtininkės, dovana ir vartai | išbandyti |
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 
@@ -345,3 +354,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Šešioliktas įrašas: ar kiaušinių bus ir kitose karalystėse
 
 > B (ne, kiaušiniai yra tik vėjo karalystėje)
+
+### Septynioliktas įrašas: nuo ko prasideda žaidimas
+
+> čia aš žaidžiu ir pradedu nuo gėrio karalystės
+
+### Aštuonioliktas įrašas: grafika
+
+> kada bus galima prieiti prie grafikos? nes dabar veikėjai ir aplinka iš figūrėlių sudėti

@@ -40,6 +40,7 @@ const SKAICIAI = {
   vezliukoZuvys: 3,           // kiek žuvų parneša vėžliukas
   burbuloLaikas: 6,           // kiek sekundžių saugo vėžliuko burbulas
   burbuloSirdeles: 2,         // kiek širdelių grąžina burbulas
+  dovanuMaistas: 5,           // kiek maisto yra gerųjų burtininkių krepšyje
   zenkluReikia: 4,            // kiek karalysčių ženklų atrakina Blogio vartus
   skridimoAukstis: 5,         // kaip aukštai skrendame ant vėjo paukščio
   arklioGreitis: 12,          // kaip greitai bėga mėlynas arklys
@@ -101,6 +102,9 @@ const KARALYSTES = {
 Object.defineProperty(KARALYSTES, 'blogis', { enumerable: false, value: { vardas: 'Blogio', zenklas: '🌑', spalva: '#5b2a86', suvis: 0xb05cff,
   // sudarius taiką Blogio karalystė nušvinta
   get dangus() { return gauk('blogis').taika ? 0xffc9dc : 0x3a2a5c; }, get zeme() { return gauk('blogis').taika ? 0x9fd67a : 0x574a70; }, get zeme2() { return gauk('blogis').taika ? 0x6fb86a : 0x40355a; }, get jura() { return gauk('blogis').taika ? 0x4aa8e0 : 0x6a2aa8; } } });
+
+// Gėrio karalystė, nuo kurios prasideda žaidimas: jos lyderio irgi nėra, todėl ji taip pat nematoma sąraše
+Object.defineProperty(KARALYSTES, 'geris', { enumerable: false, value: { vardas: 'Gėrio', zenklas: '☀️', spalva: '#e0a21c', dangus: 0xbfe6ff, zeme: 0xa9dc7c, zeme2: 0x7fc267, jura: 0x5ab8ea, suvis: 0xffe27a } });
 
 // 12 judesių. Eilė svarbi: drakonas mokosi po vieną.
 // laukia: kiek sekundžių reikia palaukti prieš naudojant vėl
