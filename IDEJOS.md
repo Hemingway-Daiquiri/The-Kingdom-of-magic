@@ -237,7 +237,7 @@ Ką parinkome patys 💡
 | Nr. | Klausimas | A | B | C | Atsakymas |
 |---|---|---|---|---|---|
 | 10 | Kas nutinka nugalėtam priešui? | Dingsta | Pabėga | Tampa draugu | |
-| 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | **A** vėjo karalystėje ✅ |
+| 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | **A**, bet kiaušiniai yra tik vėjo karalystėje ✅ |
 | 12 | Kaip sujungiame karalystes? | Padedame karalienei | Laimime kovą | Surenkame stebuklingus daiktus | |
 | 13 | ✅ Kaip pasirenkame taiką ar karą? | Atsakyta: pirma siūlome draugauti, o jei nesutinka, kovojame | | | |
 | 14 | Kas gyvena vėjo karalystėje? | Debesų drakonai | Paukščiai | Sugalvosime patys | **Sugalvojo patys** ✅ |
@@ -341,3 +341,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Penkioliktas įrašas: vėjo karalystė
 
 > ten gyvens. Mergaitė lyderė, ji bus su balta dailininko kepure. ji bus su debesų šarvais. su labai ilgais plaukais. Ten bus dideli paukščiai, ant kurio galima skraidyti. Paukšis padarytas iš vėjo. Gyvunėlius galima rasti kiaušiniuose. Jo gyvunėlis bus boružėlė, kur bus permatoma. Dar bus arklys, bet jis neišsiris iš kiaušinio, jis mėlynas ir žydrais plaukais. Vietoj karalienės bus karalius padarytas iš debesų. Jį saugo debesys and kurių sėdi vėjo žiogai.
+
+### Šešioliktas įrašas: ar kiaušinių bus ir kitose karalystėse
+
+> B (ne, kiaušiniai yra tik vėjo karalystėje)
