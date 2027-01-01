@@ -1,0 +1,194 @@
+# The Kingdom of magic: žaidimo idėjos
+
+Idėjų autoriai – vaikai. Šis failas yra pagrindinis žaidimo sąsiuvinis.
+
+**Ženklai**
+
+- ✅ taip pasakė vaikai
+- 🔎 įraše neaiškiai girdėjosi, spėjame, reikia patvirtinti
+- ❓ dar nenuspręsta (žr. „Klausimai“)
+- 💡 pasiūlymas, kurio vaikai nesakė
+
+**Turinys:** [1. Pasaka](#1-pasaka) · [2. Ką veikia žaidėjas](#2-ką-veikia-žaidėjas) · [3. Karalystės](#3-karalystės) · [4. Veikėjai](#4-veikėjai) · [5. Taisyklės](#5-taisyklės) · [6. Klausimai](#6-klausimai) · [7. Planas](#7-planas) · [8. Įrašai](#8-įrašai)
+
+---
+
+## 1. Pasaka
+
+1. ✅ Seniai seniai buvo dvi karalystės: **Gėrio** ir **Blogio**. Jose gyveno tokie patys gyviai, tik vieni buvo geri, kiti blogi.
+2. ✅ Abi karalystės turėjo savo karalius, ir jie visada sutardavo.
+3. ✅ Vieną dieną **tamsos valdovas** panoro daugiau valdžios ir nusprendė kautis su Gėrio karalyste.
+4. ✅ Jis suprato, kad Gėrio karalystė per gerai pasiruošusi ir turi per daug karių.
+5. ✅ Tada visi išsiskyrė ir atsirado atskiros karalystės: ledo, vėjo, ugnies, vandens ir kitos. ❓ Kas tiksliai išsiskyrė: Gėrio karalystė, Blogio ar abi?
+6. ✅ Kažkas nugirdo, kad tamsos karalius **vėl** nori užkariauti Gėrio karalystę.
+7. ✅ Karalysčių **lyderiai** leidžiasi į neįmanomą misiją: vėl sujungti karalystes, kad jos draugautų ir nebesipyktų.
+
+### Kaip gali baigtis
+
+| Pabaiga | Kas nutinka |
+|---|---|
+| ✅ Taika | Blogio karalystė sutinka, visos karalystės vėl draugauja |
+| ✅ Karas | Blogio karalystė nesutinka, tenka kariauti arba ją visai sunaikinti |
+
+---
+
+## 2. Ką veikia žaidėjas
+
+✅ Užaugina mistinius gyvūnus, jais rūpinasi, paruošia juos kovai su tamsiąja puse ir bando sujungti karalystes.
+
+```
+Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Susijungia karalystės
+      ↑                                                     |
+      └─────────────── nauja karalystė, naujas gyvūnas ─────┘
+```
+
+---
+
+## 3. Karalystės
+
+| Karalystė | Spalvos ir vieta | Karalienė | Kareiviai / sargai | Drakonai | Kiti gyviai |
+|---|---|---|---|---|---|
+| ❄️ Ledo | balta, sniegas ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ledo žudikas, sniego kiškis |
+| 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | ❓ |
+| 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ❓ |
+| 🌿 Gamtos (augalų) | žalia, sala su daug medžių ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ žemės milžinas |
+| 💨 Vėjo | ❓ | ❓ | ❓ | ❓ | ❓ |
+| ☀️ Gėrio | ❓ | karalius ✅ | vartus saugo gerosios burtininkės ✅ | ❓ | ❓ |
+| 🌑 Blogio | ❓ | tamsos karalius ✅ | vartus saugo piktosios raganos ✅ | ❓ | ❓ |
+
+---
+
+## 4. Veikėjai
+
+### ❄️ Ledo karalystė
+
+| Veikėjas | Išvaizda | Ką moka |
+|---|---|---|
+| Ledo drakonas | ✅ Baltas, ant jo auga ledo gabalai arba kristalai | ❓ |
+| Ledo karalienė | ❓ | ✅ Visus prižiūri |
+| Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
+| **Ledo žudikas** (gyvūnėlis) | ❓ | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
+| **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, 🔎 todėl padeda kaip šuo |
+
+### 🔥 Ugnies karalystė
+
+✅ Viskas kaip ledo karalystėje, tik su ugnimi ir raudona spalva.
+
+| Veikėjas | Išvaizda | Ką moka |
+|---|---|---|
+| Ugnies drakonas | ✅ Raudonas, ant žvynų tarsi ugnies liežuviai | ❓ |
+| Ugnies karalienė | ❓ | ✅ Kaip ledo karalienė |
+| Karalienės sargai | ✅ Kaip ledo kareiviai, tik ugniniai. 💡 Ant skydo – liepsna | ❓ |
+
+### 🌊 Vandens karalystė
+
+| Veikėjas | Išvaizda | Ką moka |
+|---|---|---|
+| Vandens kareiviai | 🔎 Permatomi. ✅ Pusiau žuvys, pusiau drakonai su pelekais, panašūs į ryklius | ✅ Pasislepia vandenyje |
+| Vandens karalienė | ✅ Kaip kareiviai, tik didesnė ir su dantimis | ❓ |
+| Karalienės sargai | ✅ Žuvys su drakono sparnais | ✅ Saugo karalienę |
+
+### 🌿 Gamtos karalystė
+
+| Veikėjas | Išvaizda | Ką moka |
+|---|---|---|
+| Gamtos karalienė | ✅ Tarsi pati žemė, sudaryta iš augalų | ✅ Jei jos nebelieka, **dingsta visi augalai** |
+| Kareiviai | 🔎 Rudaplaukiai, su kepurėmis, padedančiomis slėptis krūmuose. ✅ Labai dideli kirviai žaliomis rankenomis | ✅ Slepiasi medžiuose, labai saugo karalienę |
+| Gamtos drakonas | ✅ Žalias, ant kai kurių žvynų žydi žiedai | ✅ Pasislepia gamtoje |
+| **Žemės milžinas** | ✅ Iš žemių ir akmenų, pirštai iš šaknų | ❓ |
+| **Milžinas su gitara** (toks vienas) | ✅ Dar turi ilgus plaukus ir gitarą | ✅ Groja ir užhipnotizuoja: kas klauso, tas jam paklūsta |
+
+#### Kaip nugalėti milžiną su gitara ✅
+
+1. Jis groja, ir jo muzika užburia visus, kas klauso.
+2. Gamtoje pasidarai savo instrumentą. Geriausia – **būgnus**.
+3. Kai jis groja, groji ir tu. Jis nebegirdi savo muzikos ir užsihipnotizuoja tavąja.
+4. Tada gali jį smūgiuoti. Jis turi **10 gyvybių**, taigi reikia **10 smūgių**.
+
+---
+
+## 5. Taisyklės
+
+- ✅ **Slėpimasis.** Visi mistiniai gyvūnai panašūs į savo aplinką. Priešai jų nemato, o jie gali prisėlinti.
+- ✅ **Smūgiai.** Kiekvienas veikėjas turi savo smūgį.
+- ✅ **Vartai.** Gėrio vartus saugo gerosios burtininkės, Blogio – piktosios raganos.
+- ✅ **Maistas duoda galią.** Ledo žudikas: daug ledo → spjaudosi ledu → priešai sustingsta.
+
+### Skaičiai
+
+| Kas | Kiek |
+|---|---|
+| Milžino su gitara gyvybės | 10 ✅ |
+| Vienas smūgis atima | 1 gyvybę ✅ |
+| Visa kita | ❓ parinksime kurdami |
+
+---
+
+## 6. Klausimai
+
+### Svarbiausi: be jų negalime pradėti
+
+| Nr. | Klausimas | A | B | C | Atsakymas |
+|---|---|---|---|---|---|
+| 1 | Kaip matome žaidimą? | Iš viršaus, vaikštome po pasaulį | Iš šono, bėgame ir šokinėjame | | |
+| 2 | Kuo žaidžiame? | Karalystės lyderiu | Drakonu | Pasirenkame patys | |
+| 3 | Nuo kurios karalystės pradedame? | Ledo | Ugnies | Gamtos | |
+| 4 | Kaip auginame gyvūną? | Maitiname | Maitiname ir žaidžiame | Maitiname, žaidžiame ir treniruojame | |
+| 5 | Kas kovoja? | Mes patys | Mūsų gyvūnai | Visi kartu | |
+
+### Ar teisingai išgirdome?
+
+| Nr. | Įraše | Mes supratome | Atsakymas |
+|---|---|---|---|
+| 6 | „galėsite nužudyti kaip šunį“ (kiškis) | „**naudoti** kaip šunį“: jis užuodžia ir padeda ieškoti | |
+| 7 | „pjaudosi ledu“ (ledo žudikas) | „**spjaudosi** ledu“ | |
+| 8 | „rudaplūdžiai“ (gamtos kareiviai) | „**rudaplaukiai**“ | |
+| 9 | „persimantantys“ (vandens kareiviai) | „**permatomi**“ | |
+
+### Vėlesni
+
+| Nr. | Klausimas | A | B | C | Atsakymas |
+|---|---|---|---|---|---|
+| 10 | Kas nutinka nugalėtam priešui? | Dingsta | Pabėga | Tampa draugu | |
+| 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | |
+| 12 | Kaip sujungiame karalystes? | Padedame karalienei | Laimime kovą | Surenkame stebuklingus daiktus | |
+| 13 | Kaip pasirenkame taiką ar karą? | Nusprendžiame pabaigoje | Priklauso nuo mūsų darbų | | |
+| 14 | Kas gyvena vėjo karalystėje? | Debesų drakonai | Paukščiai | Sugalvosime patys | |
+| 15 | Kaip žaidžiame? | Po vieną | Dviese prie vieno kompiuterio | | |
+| 16 | Kuo ypatingas ledo drakonas? | Skraido | Pučia šaltį | Abu | |
+
+---
+
+## 7. Planas
+
+💡 Tai pasiūlymas. Jis gali keistis pagal atsakymus. Čia parašyta, jei pradėtume nuo ledo.
+
+| Versija | Ką jau galima daryti | Ko reikia iš vaikų |
+|---|---|---|
+| **V1. Ledo žudikas** | Vaikštai po sniegą, renki ledą, maitini gyvūnėlį, jis išmoksta spjaudytis ledu ir sustingdo priešus | 1–5 klausimai |
+| **V2. Ledo karalystė** | Atsiranda karalienė, kareiviai, ledo drakonas ir sniego kiškis, kuris slepiasi | 6, 7, 11, 16 |
+| **V3. Gamtos sala** | Kova su milžinu, kuris groja gitara: pasidarai būgnus, groji, 10 smūgių | 8, 10 |
+| **V4. Ugnis, vanduo, vėjas** | Trys naujos karalystės su savo drakonais | 9, 14 |
+| **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 12, 13 |
+
+---
+
+## 8. Įrašai
+
+Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
+
+### Pirmas įrašas: pasaka
+
+> Kartą seniai seniai buvo dvi karalystės Blogio ir Gėrio. Jos abi turėjo tuos pačius gyvius, tačiau jie skyrėsi. Vieni gyviai buvo Blogio, kiti buvo Gėrio. Taigi šios karalystės turėjo savo karalius. Jos jie visuomet sutaria, tačiau vieną dieną tamsos valdovas nusprendė, kad jis nori daugiau valdžios ir nusprendė susikauti su Gėrio karalyste. Tačiau jis suprato, kad Gėrio karalystė yra per daug pasirengusi mūšiui ir turi per daug karių. Tai tada jie nusprendė išsiskirti, padaryti savas karalystes. Buvo ledo karalystė, vėjo karalystė, ugnies, vandens ir taip toliau ir panašiai. Tačiau atėjo metas kai kai mūsų lyderiai turėjo išgelbėti karalystę. Todėl, nes kažkas nugirdo, kad karalius tamsos karalius vėl nori užkariauti Gėrio karalystę. Ir jie tada pasirengė įvykdyti neįmanomą misiją. Žaidėjai žaisdami šį žaidimą turi užauginti užauginti ir rūpintis visais mistiniais gyvūnais ir po to juos parengti karui su juodąja puse. Taigi Tai pusė nu tie tie lyderiai jie turės tas karalystes vėl sujungti. Kad jos galėtų draugauti ir nebesipykti. Bet jeigu Blogio karalystė nepriims šito sprendimo, jie turės kariauti arba išvis sunaikinti Blogio karalystę. Taip pat abi karalystės turi vartus. Blogio karalystės vartus saugo piktosios raganos, o Gėrio geruosius burtininkės.
+
+### Antras įrašas: veikėjai
+
+> Antras skyrius. Veikėjai. Ledo veikėjai atrodys, nu, apėvardinsiu. Bus balti drakonai su tokiais kaip ledo, nu, kaip gabalais arba kaip kristalais iš ledo. Ant jų taip ten auga jie. Yra dar ledo karalienė, kuri juos visus prižiūri. Yra, nu, karalienės kareiviai. Jie turėtų atrodyt maždaug taip. Jie turės tokias keistas kepures. Am, bus susidėė paltus žieminius. Turės skydus, ant kurių bus pavaizduota snaigė. Ir jų batai bus tokie, nu, ilgi ir ir aukšti. Ir jie bus patys aukšti. Tada ugnies, a Gerai, gerai. Vis dar ledo. Tai ledo bus dar vienas toks gyvūnėlis, kuris vadinsis ledo žudikas. Jisai jisai valgys ledą ir su juo reikės daryti va taip. Jisai jūs gaunate tą gyvūnėlį ir je, nu, jis galėsim suvalgyt daug ledo. Ir jeigu jis suvalgo daug ledo, tada jis pjaudosi ledu ir gali sustingdinti priešus. Dar vienas gyvūnas. Jis vadinasi kiškis, pagamintas iš ledo. Ne, iš sniego. Tai jis bus iš sniego ir galės visada užsimaskuoti sniege. Nu, tipo kaip sniegas ištiškęs ant žemės. Ir jisai galės daug užuosti, tai jūs jį galėsite nužudyti kaip šunį. Nu, taip panašiai. Viskas ledo baigėm. Gal dar bus daugiau, o dabar ugnies.
+>
+> Tai ugnies drakonai bus raudoni su tokiais tarsi ugnies liežuviais ant žvynų. Ir jie lygiai taip pat kaip ir ledo turės karalienę ir karalienės sargus. Tai bus lygiai tas pats viskas kaip ledo, tik kad susiję su ugnimi ir raudona.
+>
+> Tai tada bus vandens kareiviai, kurie bus tokie jie tokie bus persimantantys, kad galėtų užsimaskuoti vandenyje. Ir tai bus tokios pusiau žuvis, pusiau drakonai. Nu, drakonai su pelekais ir panašiai. Panašūs visai į ryklius ir jie taip pat turės savo karalienę, kuri a kuri bus tokia pat kaip jie, tiktai didesnė ir turės dantis. O jos sargai bus žuvis su su drakono sparnais.
+>
+> Dar gamtiniai augalų bus. Augalų atrodys taip. Karalienė bus taip kaip tokia žemė. Nu, ir jinai bus iš augalų. Jeigu jos nebėra, tai reiškia, kad augalai dingsta. Tai jie turi labai saugoti savo karalienę kareiviai. Kareiviai bus rudaplūdžiai, nes jie gyvena tokioj kaip saloj. Kur daug medžių ir jie turi užsimaskuoti medžiuose. Jo. Ir jie turės tokias kepures, kurios atrodys kaip tipo, kad galėtų pasislėpti krūmuose. Ir jų ginklai bus tokie labai dideli kirviai, kurie bus su žaliai žaliai žaliomis rankenomis. Tu pradėsi su augalais. Ką? E, tada jų drakonai bus žali su tokiais kaip žiedais ant kai kurių žvynų. Kad galėtų taip pat užsimaskuoti gamtoje. Visi visi gyvūnai mistiniai turi būti panašūs į aplinką dėl to, kad galėtų užsimaskuoti, kad jų priešai ne nepamatytų. Bet patys galėtų prisėlinti.
+>
+> O dar vienas. Gamtos dar bus toksai iš žemės milžinas. Jisai bus iš žemių. Akmenų. Jo, ir akmenų ir jo jis jo pirštai tenais visokie bus iš šaknų. Kai kurie bus su tokiais, nu, yra vienas toks milžinas ir jis turės taip tokius ilgus plaukus ir turės gitarą. Ir jeigu jisai groja, jie nu tie, kurie jos klausosi tos muzikos, jie kaip užsinuodija tą muziką. Ir užsihipnotizuoja ir tampa tarsi jo įpėdiniai ir jam paklūsta, ką jis sako. Taip. Bet kaip nu galėtų tą milžiną? Tiesiog reikia, nu, tu, jeigu tu ten esi, tau reikia visada gamtoje sukurti savo instrumentą. Geriausia būtų būgnai. Ir kai jis groja, tu groji jam. Jis nebegirdi savo muzikos ir tada jis užsihipnotizuoja nu tavo muzika ir tada tu gali jį nužudyti. Am, kai nu kaip jį nužudyt? Tai visi veikėjai turės savo smūgiavimą, tai tiesiog su smūgiavimu jį reikia nužudyti. Jis turi 10 gyvybių, tai 10 kartų reikia jį smūgiuoti. Tai tiek apie stichijas. Bye bye.
