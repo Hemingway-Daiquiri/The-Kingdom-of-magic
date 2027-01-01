@@ -13,7 +13,7 @@ function kurkVejoLydere() {
   const kojos = [-1, 1].map(p => { const j = sanaris(k, .18 * p, .7, 0); dalis(j, 'cil', oda, 0, -.15, 0, .105, .32, .105); dalis(j, 'rut', oda, 0, -.31, 0, .105); dalis(j, 'cil', oda, 0, -.46, 0, .095, .28, .095); dalis(j, 'rut', deb, 0, -.6, .06, .17, .13, .22); return j; });
   const rankos = [-1, 1].map(p => { const j = sanaris(k, .4 * p, 1.55, 0); dalis(j, 'rut', deb, .02 * p, .03, 0, .2, .17, .2); dalis(j, 'cil', rub, 0, -.28, 0, .1, .56, .1); dalis(j, 'rut', oda, 0, -.6, 0, .11); return j; });
   const d = sanaris(rankos[0], 0, -.6, .1); dalis(d, 'cil', medziaga(0xc98a4a), 0, 0, .4, .05, 1.5, .05, 1.5); dalis(d, 'cil', medziaga(0xffd34d), 0, .05, 1.15, .08, .16, .08, 1.5); dalis(d, 'kug', medziaga(0x7fb4ff, { emissive: 0x1a4a9a }), 0, .07, 1.45, .12, .5, .12, 1.5); // didelis teptukas
-  g.userData = { rusis: 'l', k, galva, kojos, rankos, plaukai, keliai: sulenk(kojos, -.32) }; return g;
+  g.userData = { rusis: 'l', k, galva, kojos, rankos, plaukai, kardas: d, keliai: sulenk(kojos, -.32) }; return g;
 }
 
 // Didelis paukštis, padarytas iš vėjo

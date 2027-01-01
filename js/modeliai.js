@@ -102,7 +102,7 @@ function kurkLyderi(kar, tamsus, toli) {
     if (kar === 'ledas') for (let i = 0; i < 3; i++) dalis(sk, 'kub', det, 0, 0, .1, .07, .6, .04, 0, 0, i * 1.047);
     else dalis(sk, kar === 'ugnis' ? 'kug' : 'kri', det, 0, .02, .1, .16, kar === 'ugnis' ? .45 : .25, .05);
   }
-  g.userData = { rusis: 'l', k, galva, kojos, rankos, keliai: sulenk(kojos, -.35), alkunes: sulenk(rankos, -.31) };
+  g.userData = { rusis: 'l', k, galva, kojos, rankos, kardas: d, keliai: sulenk(kojos, -.35), alkunes: sulenk(rankos, -.31) };
   return g;
 }
 

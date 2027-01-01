@@ -480,3 +480,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > mini map blogas. aš turiu būti jo centre ir kai judu tada juda ir mini map. kad matyčiau kas aplink mane. Dabar jis yra keistai suspaustas ir fixuotai matosi tik karalienės ir kovų žiedai
 
 (Padaryta: ✅ mažame žemėlapyje mes visada viduryje, o aplinka slenka ir sukasi kartu. 💡 Kiek aplink matome ir kad tolimas tikslas rodomas prie krašto, parinko Claude. Visa karalystė matoma tik padidinus.)
+
+### Trisdešimt antras įrašas: kovos judesiai
+
+> padayk, kad kovos judesiai būtų realistiškesni ir su daugiau įvairovės
+
+(Padaryta: ✅ kovos judesiai tikroviškesni ir įvairesni. 💡 Kokius smūgius moka lyderis, drakonas, gyvūnai ir priešai, parinko Claude. Lyderis smogia deriniais: kirtis iš viršaus, įstrižas, atgalinis, dūris, apsisukimas, smūgis skydu, spyris, kirtis iš šuolio. Gavę smūgį visi susvirduliuoja, nugalėti priešai nukrenta ir virsta dūmeliu. Kiek smūgis atima gyvybių, nepakeista.)

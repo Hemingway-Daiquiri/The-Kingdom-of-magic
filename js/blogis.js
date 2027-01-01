@@ -83,7 +83,7 @@ function rodykBlogi() {
   blogis.akys.forEach(k => k.scale.y = Math.sin(laikas * .7) > .97 ? .05 : .42);
   const ramu = !pas.atverti && !(kova && kova.tipas === 'r'); blogis.zn.visible = ramu; const svencia = !!pas.taika && !kova; blogis.zn.position.set(0, 9 + Math.sin(laikas * 2) * .3, RAGANU_VIETA.z + 7);
   blogis.raganos.forEach((o, i) => { o.visible = ramu || svencia; const k = laikas * .6 + i * 2.1; if (ramu) animuokRagana(o, i, Math.sin(k) * 7, 4 + i * .7, RAGANU_VIETA.z + 7 + Math.cos(k) * 3.5, k + 1.57, 0, ''); else if (svencia) animuokRagana(o, i, Math.sin(k) * 9, 9 + i * .8, RAGANU_VIETA.z + 9 + Math.cos(k) * 5, k + 1.57, 0, ''); });
-  if (kova && kova.tipas === 'r') for (const p of gyviPriesai()) { p.luitas.visible = p.sustinges > 0 && !p.soka; animuokRagana(p.o, p.i, p.x, aukstis(p.x, p.z) + p.aukstai, p.z, p.r, p.smugis, p.zemai > 0 ? 'zemai' : p.ruosiasi > 0 ? 'ruosiasi' : ''); p.o.scale.setScalar(1.1 * (1 + p.zalojamas * .5 + (p.ruosiasi > 0 ? Math.sin(laikas * 28) * .05 : 0))); }
+  if (kova && kova.tipas === 'r') for (const p of gyviPriesai()) { p.luitas.visible = p.sustinges > 0 && !p.soka; animuokRagana(p.o, p.i, p.x, aukstis(p.x, p.z) + p.aukstai, p.z, p.r, p.smugis, p.zemai > 0 ? 'zemai' : p.ruosiasi > 0 ? 'ruosiasi' : ''); p.o.scale.setScalar(1.1 * (1 + p.zalojamas * .15 + (p.ruosiasi > 0 ? Math.sin(laikas * 28) * .05 : 0))); }
 }
 function blogioUzduotis() {
   if (kova && kova.tipas === 't') return pas.taika ? 'Draugiška kova su karaliumi! 💛' : 'Nugalėk tamsos karalių! Saugokis raudono rato!';

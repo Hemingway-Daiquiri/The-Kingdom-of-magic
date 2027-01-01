@@ -47,7 +47,7 @@ function uzsiima(v, kas, dt) {
 
 // Kūno judesiai pridedami prie įprastų, o kitą akimirką nuimami, kad niekas neužstrigtų
 function nuimkPozas() { for (const [o, t] of NARIAI) { const [x, y, z, a, b, c] = t; o.rotation.x -= x; o.rotation.y -= y; o.rotation.z -= z; o.position.x -= a; o.position.y -= b; o.position.z -= c; } NARIAI.clear(); }
-function pridek(o, rx = 0, ry = 0, rz = 0, py = 0) { if (!o) return; const t = NARIAI.get(o) || [0, 0, 0, 0, 0, 0]; t[0] += rx; t[1] += ry; t[2] += rz; t[4] += py; NARIAI.set(o, t); o.rotation.x += rx; o.rotation.y += ry; o.rotation.z += rz; o.position.y += py; }
+function pridek(o, rx = 0, ry = 0, rz = 0, py = 0, px = 0, pz = 0) { if (!o) return; const t = NARIAI.get(o) || [0, 0, 0, 0, 0, 0]; t[0] += rx; t[1] += ry; t[2] += rz; t[3] += px; t[4] += py; t[5] += pz; NARIAI.set(o, t); o.rotation.x += rx; o.rotation.y += ry; o.rotation.z += rz; o.position.x += px; o.position.y += py; o.position.z += pz; }
 function rodykVeiklas() {
   for (const v of palyda) {
     const w = v.veikla; if (!w || !v.o || v === zaidejas.kas || v === arklys && zaidejas.joja === 'a') continue;

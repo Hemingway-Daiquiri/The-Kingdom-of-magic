@@ -21,7 +21,7 @@ function kurkKaraliu(geras) {
   const rankos = [-1, 1].map(p => { const j = sanaris(k, .68 * p, 1.95, 0); dalis(j, 'cil', sar, 0, -.35, 0, .16, .75, .16); dalis(j, 'rut', oda, 0, -.78, 0, .16); return j; });
   const d = sanaris(rankos[0], 0, -.78, .1); if (geras) { for (let i = 0; i < 5; i++) { const a = i * 1.257; dalis(d, 'rut', medziaga([0xff7fb8, 0xffd93b, 0xffffff][i % 3]), Math.cos(a) * .16, .3 + Math.sin(a) * .16, .4, .13); } dalis(d, 'cil', medziaga(0x3b9440), 0, 0, .25, .05, .7, .05, .9); } // gėlės vietoj kardo
   else { dalis(d, 'cil', auk, 0, 0, .1, .07, .5, .07, 1.57); dalis(d, 'kub', auk, 0, 0, .38, .6, .1, .1); dalis(d, 'kug', met, 0, 0, 1.3, .17, 1.9, .07, 1.57); }
-  g.userData = { rusis: 'l', k, galva, kojos, rankos }; return g;
+  g.userData = { rusis: 'l', k, galva, kojos, rankos, kardas: d }; return g;
 }
 
 function kurkKaraliausPasauli() {
@@ -106,7 +106,7 @@ function karaliausZingsnis(p, dt) {
   }
   p.eina += (eina - p.eina) * Math.min(1, dt * 8); if (p.suolis <= 0) laikykRate(p);
   p.o.position.set(p.x, aukstis(p.x, p.z) + p.aukstai, p.z); p.o.rotation.y = p.r; p.luitas.visible = p.sustinges > 0 && !p.soka;
-  p.o.scale.setScalar(1.75 * (1 + p.zalojamas * .3 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .04 + .04 : 0))); if (p.sustinges <= 0) judink(p.o, laikas, p.eina, p.smugis, false);
+  p.o.scale.setScalar(1.75 * (1 + p.zalojamas * .08 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .04 + .04 : 0))); if (p.sustinges <= 0) judink(p.o, laikas, p.eina, p.smugis, false);
   const u = p.o.userData; u.k.rotation.x = p.pavarges > 0 ? .3 : 0; u.galva.rotation.z = p.pavarges > 0 ? Math.sin(laikas * 7) * .3 : 0; if (p.ruosiasi > 0 || p.suolis > 0) u.rankos[0].rotation.x = -2.6;
   const z = tamsosKaralius.zyme; z.visible = p.suolis > 0; if (z.visible) { z.position.set(p.tikslas.x, aukstis(p.tikslas.x, p.tikslas.z) + .15, p.tikslas.z); z.material.opacity = .55 + Math.sin(laikas * 20) * .35; }
 }

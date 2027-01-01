@@ -145,7 +145,7 @@ const laisva = () => vyksta && !treniruote && !pokalbis && !keliauja, veiksmai =
     if (!i.maistas && svecias()) return zinute(`Drakonas čia savo maisto neranda. ${s.maistas} ${s.maistoZenklas} auga namuose.`, 3.5);
     if (!i.maistas) return zinute(`Neturi maisto. Ieškok: ${s.maistas.toLowerCase()} ${s.maistoZenklas}`);
     if (i.sotumas >= 99) return zinute('Drakonas jau sotus!');
-    i.maistas--; i.maitinta++; i.sotumas = Math.min(100, i.sotumas + SKAICIAI.maistoSotumas); drakonas.smugis = 1; garsas('valgo');
+    i.maistas--; i.maitinta++; i.sotumas = Math.min(100, i.sotumas + SKAICIAI.maistoSotumas); drakonas.smugis = 1; drakonas.kitas = 'valgo'; garsas('valgo');
     pabirk(drakonas.x, aukstis(drakonas.x, drakonas.z) + 2, drakonas.z, 0xff6fa5, 10); zinute('Niam niam! 😋', 1.3); saugok(); perpiesk();
   },
   zaisti() {
@@ -186,7 +186,7 @@ function pradekPramoga(k) {
 }
 function meskGniuzte() {
   const a = kameraKampas + (Math.random() - .5) * 1.4, v = { x: lyderis.x + Math.sin(a) * 11, z: lyderis.z + Math.cos(a) * 11, nx: lyderis.x, nz: lyderis.z, t: 0 }; stumk(v, 1); laikykPuseje(v);
-  v.o = new THREE.Mesh(FORMOS.rut, medziaga(0xffffff)); v.o.scale.setScalar(.4); v.o.castShadow = true; scena.add(v.o); pramoga.daiktai = [v]; lyderis.smugis = 1; lyderis.r = a; garsas('mostas');
+  v.o = new THREE.Mesh(FORMOS.rut, medziaga(0xffffff)); v.o.scale.setScalar(.4); v.o.castShadow = true; scena.add(v.o); pramoga.daiktai = [v]; lyderis.smugis = 1; lyderis.kitas = 'meta'; lyderis.r = a; garsas('mostas');
 }
 function baikPramoga(pavyko) {
   for (const d of pramoga.daiktai) scena.remove(d.o); pramoga = null;
@@ -224,7 +224,7 @@ function eik(v, x, z, greitis, dt, r) { // pasuka ir žengia
 const kvieskPaskui = (v, kur, dt, arti, greitis) => atstumas(v, kur) > arti ? juda(v, kur, greitis, dt, { ...BUDAI.drakonas, pagreitis: 30, posukis: 7 }) : juda(v, v, 0, dt, BUDAI.drakonas); // drakonas žaidžia: gaudo arba bėga
 
 function zingsnis(dt) {
-  laikas += dt; const i = issaugota, s = KARALYSTES[kar], v = zaidejas.kas, kitas = v === lyderis ? drakonas : lyderis;
+  nuimkPozas(); laikas += dt; const i = issaugota, s = KARALYSTES[kar], v = zaidejas.kas, kitas = v === lyderis ? drakonas : lyderis;
   for (const k of ['ore', 'skydas', 'slepiasi', 'uzburtas', 'varle']) zaidejas[k] = Math.max(0, zaidejas[k] - dt);
   for (const o of [lyderis, drakonas]) { o.smugis = Math.max(0, o.smugis - dt * 2.8); o.zalojamas = Math.max(0, o.zalojamas - dt); }
   drakonas.laukia.forEach((l, n) => drakonas.laukia[n] = Math.max(0, l - dt)); drakonas.sukasi = Math.max(0, drakonas.sukasi - dt * 2.2);
@@ -257,11 +257,11 @@ function rodykVeikejus(dt) {
   drakonas.aukstai = (drakonas.aukstai || 0) + ((zaidejas.joja === 'p' ? SKAICIAI.skridimoAukstis : zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 ? 3.4 : 0) - (drakonas.aukstai || 0)) * Math.min(1, dt * 4);
   for (const v of [lyderis, drakonas]) {
     const d = v === drakonas, ore = d && (zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 || zaidejas.joja === 'p'); v.o.position.set(v.x, aukstis(v.x, v.z) + (d ? drakonas.aukstai : 0), v.z); v.o.rotation.y = v.r + (d ? drakonas.sukasi * 6.283 : 0);
-    v.o.scale.setScalar((d ? dyd : 1) * (1 + v.zalojamas * .5)); judink(v.o, laikas, v.eina, v.smugis, ore);
+    v.o.scale.setScalar((d ? dyd : 1) * (1 + v.zalojamas * .12)); judink(v.o, laikas, v.eina, v.smugis, ore);
     v.o.visible = !(v === zaidejas.kas && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
   rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
-  rodykVeiklas(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
+  rodykVeiklas(); rodykSmugius(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
 function rodykKelia() { // geltona rodyklė veda ten, kur reikia
@@ -292,7 +292,7 @@ function kameros(dt, is) {
   if (tamsosKaralius && tamsosKaralius.svente > 0 && !kova) { p = Math.min(p, .36); t *= 1.25; } // šventėje matome visus svečius
   if (!vyksta) { x = 1.3; z = 0; y = siauras ? 1.6 : 1.9; y += .3; k = Math.PI + Math.sin(laikas * .3) * .22; p = .14; t = (siauras ? 11.5 : 8.5) * (.75 + drakonoDydis() * .4); }
   const T = new THREE.Vector3(x - Math.sin(k) * Math.cos(p) * t, y + Math.sin(p) * t, z - Math.cos(k) * Math.cos(p) * t), g = is ? 1 : Math.min(1, dt * 9);
-  T.y = Math.max(T.y, aukstis(T.x, T.z) + 1); kamera.position.lerp(T, g); kameros.zi = kameros.zi || new THREE.Vector3(); kameros.zi.lerp(new THREE.Vector3(x, y - (vyksta ? 0 : siauras ? .2 : .9), z), g); kamera.lookAt(kameros.zi);
+  T.y = Math.max(T.y, aukstis(T.x, T.z) + 1); kamera.position.lerp(T, g); kameros.zi = kameros.zi || new THREE.Vector3(); kameros.zi.lerp(new THREE.Vector3(x, y - (vyksta ? 0 : siauras ? .2 : .9), z), g); if (drebulys > 0) { drebulys -= dt; kamera.position.y += Math.sin(laikas * 90) * drebulys * .4; } kamera.lookAt(kameros.zi);
   if (grazu(pasaulis.kar)) saule.position.set(x + 26, 34, z - 22); else saule.position.set(x + 22, 42, z - 16); saule.target.position.set(x, 0, z);
 }
 
@@ -302,7 +302,7 @@ function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
   const g = leti / matuota, r = piesejas.getPixelRatio(); matuota = leti = 0; if (g < SKAICIAI.lygintiGreiti && r > .75) { piesejas.setPixelRatio(Math.max(.75, r * .8)); dydis(); }
 }
 function kadras(t) {
-  requestAnimationFrame(kadras); const dt = Math.min(.05, (t - pries) / 1000 || 0); pries = t;
+  requestAnimationFrame(kadras); const dt0 = Math.min(.05, (t - pries) / 1000 || 0); pries = t; let dt = dt0; if (sustojo > 0) { sustojo -= dt0; dt *= .12; }
   if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else { laikas += dt; atnaujinkDulkes(dt); }
   rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykZemelapi(dt); rodykGyvybes(); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
 }

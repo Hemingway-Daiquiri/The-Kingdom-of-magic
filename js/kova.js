@@ -39,7 +39,7 @@ function pradekKova(tipas) {
 }
 
 function baikKova(laimeta) {
-  for (const p of kova.priesai) scena.remove(p.o);
+  for (const p of kova.priesai) if (!p.krenta) scena.remove(p.o);
   for (const s of suviai.splice(0)) scena.remove(s.o);
   const tipas = kova.tipas; kova = null; slepkMuzika();
   for (const v of [lyderis, drakonas]) v.gyv = v.maks();
@@ -52,13 +52,13 @@ function baikKova(laimeta) {
 
 function zeiskPriesa(p, zala) {
   if (p.gyv <= 0) return;
-  p.gyv -= zala; p.zalojamas = .25; pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, KARALYSTES[kar].suvis, 8); garsas('smugis');
-  if (p.gyv <= 0) { pabirk(p.x, aukstis(p.x, p.z) + 1, p.z, 0x8a4bd0, 26, 6); scena.remove(p.o); }
+  p.gyv -= zala; p.zalojamas = .25; suduzgina(p); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, KARALYSTES[kar].suvis, 8); garsas('smugis');
+  if (p.gyv <= 0) { pabirk(p.x, aukstis(p.x, p.z) + 1, p.z, 0x8a4bd0, 14, 5); p.karalius ? scena.remove(p.o) : krisk(p); }
 }
 function zeiskMus() {
   const v = zaidejas.kas;
   if (zaidejas.skydas > 0) { pabirk(v.x, aukstis(v.x, v.z) + 1.5, v.z, 0xffffff, 6); return; }
-  v.gyv -= 1; v.zalojamas = .3; garsas('oi');
+  v.gyv -= 1; v.zalojamas = .3; atsitrenke(v, artimiausias(v, 30)); garsas('oi');
 }
 const gyviPriesai = () => kova ? kova.priesai.filter(p => p.gyv > 0) : [];
 function artimiausias(nuo, riba) { return gyviPriesai().filter(p => atstumas(p, nuo) < riba).sort((a, b) => atstumas(a, nuo) - atstumas(b, nuo))[0]; }
@@ -67,7 +67,7 @@ function lyderioSmugis() {
   if (kova && kova.tipas === 'm') return smukMilzinui();
   if (lyderis.smugis > 0 || zaidejas.varle > 0) return;
   lyderis.smugis = 1; const r = kova && kova.tipas === 'r', p = r ? zemosRaganos().find(p => atstumas(p, lyderis) < 3.6) : artimiausias(lyderis, 3.3) || gyviPriesai().find(p => p.karalius && p.suolis <= 0 && atstumas(p, lyderis) < 4.4); garsas('mostas'); if (r && !p && artimiausias(lyderis, 4)) zinute('Ragana per aukštai! Palauk, kol nusileis.', 1.5);
-  if (p) { lyderis.r = Math.atan2(p.x - lyderis.x, p.z - lyderis.z); zeiskPriesa(p, SKAICIAI.smugioStiprumas); nustumk(p, lyderis, .9); }
+  if (p) { lyderis.r = Math.atan2(p.x - lyderis.x, p.z - lyderis.z); veliau(SMUGIAI.kliudo, () => { if (p.gyv > 0) { zeiskPriesa(p, SKAICIAI.smugioStiprumas); nustumk(p, lyderis, .9); } }); }
 }
 function nustumk(p, nuo, kiek) { const d = atstumas(p, nuo) || 1; p.x += (p.x - nuo.x) / d * kiek; p.z += (p.z - nuo.z) / d * kiek; if (kova) laikykRate(p); }
 function laikykRate(v) { const a = kovosVieta(kova.tipas), d = atstumas(v, a), R = SKAICIAI.arenosDydis - 1.2; if (d > R) { v.x = a.x + (v.x - a.x) / d * R; v.z = a.z + (v.z - a.z) / d * R; } }
@@ -76,15 +76,15 @@ function laikykRate(v) { const a = kovosVieta(kova.tipas), d = atstumas(v, a), R
 function darykJudesi(i, pats) { // pats – drakonas kovoja savarankiškai ir padeda mums
   const j = JUDESIAI[i], d = drakonas, s = SKAICIAI.smugioStiprumas, sp = KARALYSTES[kar].suvis, jega = KARALYSTES[kar].suvioJega || 1, y = aukstis(d.x, d.z) + 1.3;
   if (!pats && (zaidejas.kas !== d || zaidejas.varle > 0) || !mokaJudesi(i) || d.laukia[i] > 0) return;
-  d.laukia[i] = j.laukia; d.smugis = 1;
+  d.laukia[i] = j.laukia; d.smugis = 1; d.kitas = ikiJudesio[j.id];
   const taikinys = artimiausias(d, 20); if (taikinys && j.id !== 'suolis') d.r = Math.atan2(taikinys.x - d.x, taikinys.z - d.z);
   const aplink = (r, f) => gyviPriesai().filter(p => atstumas(p, d) < r).forEach(f);
   garsas('mostas');
   switch (j.id) {
-    case 'letena': { const p = artimiausias(d, 3.8); if (p) { zeiskPriesa(p, s); nustumk(p, d, .8); } break; }
+    case 'letena': { const p = artimiausias(d, 3.8); if (p) veliau(SMUGIAI.kliudo, () => { if (p.gyv > 0) { zeiskPriesa(p, s); nustumk(p, d, .8); } }); break; }
     case 'suvis': spjauk(d, [0], sp, s * jega); break;
     case 'trigubas': spjauk(d, [-.25, 0, .25], sp, s * jega); break;
-    case 'suolis': d.suolis = .28; pabirk(d.x, y, d.z, 0xffffff, 8); break;
+    case 'suolis': d.kitas = 'suolis'; d.suolis = .28; pabirk(d.x, y, d.z, 0xffffff, 8); break;
     case 'uodega': d.sukasi = 1; aplink(5, p => { zeiskPriesa(p, s); nustumk(p, d, 1.5); }); break;
     case 'skydas': zaidejas.skydas = 4; break;
     case 'skrydis': if (pats) d.pakiles = 4; else zaidejas.ore = 6; break;
@@ -114,7 +114,7 @@ function atnaujinkKova(dt, laikas) {
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
   atnaujinkDulkes(dt);
-  if (!kova) return;
+  atnaujinkVelesnius(); if (!kova) return;
   const mes = zaidejas.kas, gydo = KARALYSTES[kar].gydo; kova.t += dt;
   if (gydo && Math.floor(kova.t / gydo) > Math.floor((kova.t - dt) / gydo) && mes.gyv > 0 && mes.gyv < mes.maks()) { mes.gyv++; pabirk(mes.x, aukstis(mes.x, mes.z) + 2, mes.z, 0x8fe6ff, 14); } // vanduo gydo
   if (kova.tipas === 'm') return atnaujinkMuzika(dt); if (kova.tipas === 'r') { laikykRate(mes); return atnaujinkRaganas(dt); }
@@ -132,12 +132,13 @@ function atnaujinkKova(dt, laikas) {
     } else {
       p.r = Math.atan2(auka.x - p.x, auka.z - p.z); p.laukia -= dt;
       if (d > toli) { eina = 1; p.x += Math.sin(p.r) * SKAICIAI.priesoGreitis * dt; p.z += Math.cos(p.r) * SKAICIAI.priesoGreitis * dt; }
+      else if (auka === mes && p.laukia > .2) { if (!p.sonas || Math.random() < dt * .5) p.sonas = Math.random() < .5 ? -1 : 1; eina = .4; const g = SMUGIAI.ratuGreitis * dt, at = d < 1.9 ? .8 : 0; p.x += (Math.cos(p.r) * p.sonas - Math.sin(p.r) * at) * g; p.z += (-Math.sin(p.r) * p.sonas - Math.cos(p.r) * at) * g; } // tarp smūgių eina ratu aplink mus
       if (p.laukia <= 0) { if (d < toli + .5) { p.ruosiasi = .6; p.toli = false; } else if (kova.tipas === 'd' && d < 15) { p.ruosiasi = .8; p.toli = true; } }
     }
     for (const q of gyviPriesai()) if (q !== p && atstumas(p, q) < 2.2) nustumk(p, q, dt * 3);
     laikykRate(p);
     p.o.position.set(p.x, aukstis(p.x, p.z), p.z); const soka = p.soka && p.sustinges > 0; p.o.rotation.y = p.r + (soka ? Math.sin(laikas * 6) * 1.4 : 0); p.luitas.visible = p.sustinges > 0 && !soka;
-    const dyd = (kova.tipas === 'd' ? 1.05 : 1.1) * (1 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .06 + .08 : 0) + p.zalojamas * .5); p.o.scale.setScalar(dyd);
+    const dyd = (kova.tipas === 'd' ? 1.05 : 1.1) * (1 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .03 + .03 : 0) + p.zalojamas * .12); p.o.scale.setScalar(dyd);
     if (p.sustinges <= 0 || soka) judink(p.o, laikas + p.maks, soka ? .8 : eina, p.smugis, false);
   }
   const ginam = kova.tipas === 'k', karalius = kova.tipas === 't'; if (mes.gyv <= 0 || ginam && karaliene.gyv <= 0) baikKova(false); else if (!gyviPriesai().length) { baikKova(true); if (ginam) karalieneApginta(); if (karalius) karaliusNugaletas(); }

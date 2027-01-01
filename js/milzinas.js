@@ -86,7 +86,7 @@ function pradekMuzika() { Object.assign(milzinas, { faze: 'muzika', jega: SKAICI
 function slepkMuzika() { $('muzika').hidden = true; if (milzinas) { milzinas.faze = null; milzinas.zvaigzdes.visible = false; } }
 
 function muskBugna() {
-  const m = milzinas; lyderis.smugis = 1; garsas('bugnas');
+  const m = milzinas; lyderis.smugis = 1; lyderis.kitas = 'bugnas'; garsas('bugnas');
   const n = m.natosEina.find(n => !n.baigta && Math.abs(n.t - kova.t) < SKAICIAI.natosTikslumas);
   if (n) { n.baigta = true; n.e.className = 'gerai'; m.jega += SKAICIAI.natosJega; $('taikinys').className = 'gerai'; pabirk(lyderis.x, aukstis(lyderis.x, lyderis.z) + 1.8, lyderis.z, 0xffd93b, 5, 3); }
   else { m.jega -= .02; $('taikinys').className = 'blogai'; }
