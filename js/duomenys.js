@@ -63,6 +63,8 @@ const SKAICIAI = {
   karalieneiMaisto: 5,        // kiek maisto prašo karalienė
   karalieneiJudesiu: 4,       // kiek judesių turi mokėti drakonas
   sargoPoilsis: 4,            // kiek sekundžių sargas ilsisi tarp smūgių
+  naujoNuotykioJega: 1,       // kiek gyvybių priešams prideda kiekvienas naujas nuotykis (raganoms – 2, karaliui – 8 kartus tiek)
+  karalieneiPergaliu: 2,      // kiek kovų karalienė prašo laimėti naujame nuotykyje
   raganosGyvybes: 4,          // kiek gyvybių turi ragana (stipresniam drakonui – daugiau)
   raganosGreitis: 5,          // kaip greitai ragana skraido
   raganosPoilsis: 2.8,        // kiek sekundžių ragana ilsisi tarp burtų

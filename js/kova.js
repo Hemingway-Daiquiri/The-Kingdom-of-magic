@@ -26,7 +26,7 @@ function pradekKova(tipas) {
   const priesai = [];
   for (let i = 0; i < n; i++) {
     const o = (tipas === 'd' ? kurkDrakona : kurkLyderi)(kiti[(lygis + i) % 4], true); o.scale.setScalar(tipas === 'd' ? 1.05 : 1.1); scena.add(o);
-    const gyv = SKAICIAI.priesoGyvybes + Math.floor(lygis / 2) + (tipas === 'd' ? Math.floor(issaugota.moka / 2) : tipas === 'k' ? 3 : 2);
+    const gyv = SKAICIAI.priesoGyvybes + Math.floor(lygis / 2) + nuotykioJega() + (tipas === 'd' ? Math.floor(issaugota.moka / 2) : tipas === 'k' ? 3 : 2);
     priesai.push({ o, x: tipas === 'k' ? a.x + (i % 2 ? 1 : -1) * [11, 8, 5][i >> 1] : a.x + (i - (n - 1) / 2) * 4.5, z: tipas === 'k' ? a.z + [-2, -8, -11][i >> 1] : a.z + 7, r: Math.PI, gyv, maks: gyv, laukia: 1.5 + i * .7, ruosiasi: 0, sustinges: 0, smugis: 0, zalojamas: 0 });
   }
   for (const p of priesai) { // ledo luitas, matomas kai priešas sustingsta
@@ -44,7 +44,7 @@ function baikKova(laimeta) {
   for (const v of [lyderis, drakonas]) v.gyv = v.maks();
   if (tipas === 'k' && laimeta === false && karaliene.gyv <= 0) { Object.assign(lyderis, { x: 0, z: 22, r: 0 }); Object.assign(drakonas, { x: 3, z: 21 }); kameraKampas = 0; garsas('ne'); karalieneDingo(); }
   else if (laimeta) { const kur = 'mkrt'.includes(tipas) ? pas : issaugota; const buvo = kur.lygis[tipas] || 0, S = KARALYSTES[kar]; kur.lygis[tipas] = buvo + 1;
-    if ('dl'.includes(tipas)) { const n = SKAICIAI.pergalesMaistas + S.sunkumas + Math.min(3, Math.floor(buvo / 2)); issaugota.maistas += n; zinute(`Pergalė! 🏆 Laimėjote maisto: ${n} ${S.maistoZenklas}`, 3.2); } else zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
+    if ('dl'.includes(tipas)) { pas.pergales++; const n = SKAICIAI.pergalesMaistas + S.sunkumas + Math.min(3, Math.floor(buvo / 2)); issaugota.maistas += n; zinute(`Pergalė! 🏆 Laimėjote maisto: ${n} ${S.maistoZenklas}`, 3.2); } else zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
   else if (laimeta === false) { zinute('Šį kartą nepavyko. Pailsėk ir bandyk dar!'); garsas('ne'); Object.assign(lyderis, { x: 0, z: 0 }); Object.assign(drakonas, { x: 2, z: 1 }); }
   saugok(); perpiesk();
 }

@@ -85,17 +85,20 @@ const KARALIENES_PRASYMAI = [
   { gali: i => i.maistas >= SKAICIAI.karalieneiMaisto, kiek: i => `${Math.min(i.maistas, SKAICIAI.karalieneiMaisto)}/${SKAICIAI.karalieneiMaisto}`, prasymas: s => `Mano sargai išalko. Atneškite ${SKAICIAI.karalieneiMaisto} ${s.maistoZenklas}!`, uzduotis: (s, i) => `Atnešk karalienei ${s.maistoZenklas} ${Math.min(i.maistas, SKAICIAI.karalieneiMaisto)}/${SKAICIAI.karalieneiMaisto}`, aciu: 'Ačiū, sargai sotūs!' },
   { gali: i => issaugota.moka >= SKAICIAI.karalieneiJudesiu, prasymas: () => `Tamsos kariai jau netoli. Išmokykite drakoną bent ${SKAICIAI.karalieneiJudesiu} judesių!`, uzduotis: (s, i) => `Karalienė prašo: drakonas turi mokėti ${SKAICIAI.karalieneiJudesiu} judesius (${issaugota.moka}/${SKAICIAI.karalieneiJudesiu})`, aciu: 'Koks šaunus drakonas!' }
 ];
+// Naujame nuotykyje drakonas judesius jau moka, todėl karalienė prašo laimėti kovas
+const PERGALIU_PRASYMAS = { gali: i => i.pergales >= SKAICIAI.karalieneiPergaliu, prasymas: () => `Tamsos kariai sugrįžo stipresni! Laimėkite kovų: ${SKAICIAI.karalieneiPergaliu}. Kovos ratai laukia!`, uzduotis: (s, i) => `Karalienė prašo laimėti kovas ratuose: ${i.pergales}/${SKAICIAI.karalieneiPergaliu} ⚔️`, aciu: 'Kokie stiprūs kovotojai!' };
+const prasymasDabar = i => i.karNr === 1 && gauk('blogis').ratas ? PERGALIU_PRASYMAS : KARALIENES_PRASYMAI[i.karNr];
 function karalienesUzduotis() {
   const i = pas; if (!karaliene || i.karNr > 2) return '';
   if (!i.karMatyta) return 'Karalienė nori susipažinti. Aplankyk ją! 👑'; if (i.karNr === 2) return 'Karalienei reikia apsaugos! Eik pas ją 👑';
-  const p = KARALIENES_PRASYMAI[i.karNr]; return p.gali(i) ? 'Padaryta! Grįžk pas karalienę 👑' : p.uzduotis(KARALYSTES[pasaulis.kar], i);
+  const p = prasymasDabar(i); return p.gali(i) ? 'Padaryta! Grįžk pas karalienę 👑' : p.uzduotis(KARALYSTES[pasaulis.kar], i);
 }
-const karalieneLaukia = () => { const i = pas; return karaliene && i.karNr < 3 && (!i.karMatyta || i.karNr === 2 || KARALIENES_PRASYMAI[i.karNr].gali(i)); };
+const karalieneLaukia = () => { const i = pas; return karaliene && i.karNr < 3 && (!i.karMatyta || i.karNr === 2 || prasymasDabar(i).gali(i)); };
 function kalbekis() {
   if (!arPrieKaralienes()) return; const i = pas, s = KARALYSTES[pasaulis.kar], K = KARALIENES[pasaulis.kar]; let t = '', dovana = '', ginti = false;
   if (!i.karMatyta) { i.karMatyta = 1; t = K.sveikina + ' '; }
-  if (i.karNr < 2 && KARALIENES_PRASYMAI[i.karNr].gali(i)) { if (!i.karNr) i.maistas -= SKAICIAI.karalieneiMaisto; t += KARALIENES_PRASYMAI[i.karNr].aciu + ' '; i.karNr++; lyderis.gyv = lyderis.maks(); dovana = 'Dovana: viena širdelė daugiau! ❤️'; garsas('pergale'); pabirk(lyderis.x, aukstis(lyderis.x, lyderis.z) + 2, lyderis.z, 0xff6fa5, 24, 6); }
-  if (i.karNr < 2) t += KARALIENES_PRASYMAI[i.karNr].prasymas(s); else if (i.karNr === 2) { t += 'Artėja tamsos kariai! Ar padėsite sargams mane apginti?'; ginti = true; } else { t += 'Jūs tikri karalystės draugai! Ar dar kartą pasitreniruosite su mano sargais?'; ginti = true; }
+  if (i.karNr < 2 && prasymasDabar(i).gali(i)) { if (!i.karNr) i.maistas -= SKAICIAI.karalieneiMaisto; t += prasymasDabar(i).aciu + ' '; i.karNr++; lyderis.gyv = lyderis.maks(); dovana = 'Dovana: viena širdelė daugiau! ❤️'; garsas('pergale'); pabirk(lyderis.x, aukstis(lyderis.x, lyderis.z) + 2, lyderis.z, 0xff6fa5, 24, 6); }
+  if (i.karNr < 2) t += prasymasDabar(i).prasymas(s); else if (i.karNr === 2) { t += 'Artėja tamsos kariai! Ar padėsite sargams mane apginti?'; ginti = true; } else { t += 'Jūs tikri karalystės draugai! Ar dar kartą pasitreniruosite su mano sargais?'; ginti = true; }
   $('kVardas').textContent = `👑 ${K.vardas}`; $('kTekstas').textContent = kn(t); $('kGinti').textContent = kn('Ginti karalienę!'); $('kDovana').textContent = dovana; $('kDovana').hidden = !dovana; $('kGinti').hidden = !ginti; $('kGerai').textContent = ginti ? 'Vėliau' : 'Gerai!'; $('kGerai').className = ginti ? 'tylus' : 'didelis';
   $('karaliene').hidden = false; pokalbis = true; for (const k in klavisai) klavisai[k] = false; garsas('gerai'); saugok(); perpiesk();
 }

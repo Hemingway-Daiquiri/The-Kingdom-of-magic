@@ -404,3 +404,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > A
 
 (A – ledo karalystę.)
+
+### Dvidešimt antras įrašas: kai žaidimas jau praeitas
+
+> reikia padaryti, kad galėčiau žaisti iš naujo, arba tęsti žaidimą, dabar nieko nebegaliu padaryti, nes žaidimas jau praeitas
+
+(Padaryta: ✅ galima žaisti iš naujo arba tęsti. 💡 Kaip tęsiama, parinko Claude: drakonas, judesiai, draugai ir širdelės lieka, ženklus reikia surinkti iš naujo, priešai stipresni, karalienės prašo laimėti kovas.)

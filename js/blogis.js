@@ -44,7 +44,7 @@ function pradekRaganas() {
   const V = RAGANU_VIETA; zaidejas.ore = zaidejas.skydas = zaidejas.slepiasi = zaidejas.varle = 0; for (const v of [lyderis, drakonas]) v.gyv = v.maks();
   const priesai = [0, 1, 2].map(i => {
     const o = kurkRagana(i); scena.add(o); const luitas = new THREE.Mesh(FORMOS.kub, new THREE.MeshLambertMaterial({ color: KARALYSTES[kar].suvis, transparent: true, opacity: .45 })); luitas.position.y = 1.3; luitas.scale.set(1.8, 3, 3.4); luitas.visible = false; o.add(luitas);
-    const gyv = SKAICIAI.raganosGyvybes + Math.floor(issaugota.moka / 4); return { o, luitas, x: V.x + (i - 1) * 6, z: V.z + 9, r: Math.PI, kampas: i * 2.1, gyv, maks: gyv, laukia: 2 + i * 1.1, ruosiasi: 0, sustinges: 0, smugis: 0, zalojamas: 0, burtu: 0, zemai: 0, aukstai: 3.2, i };
+    const gyv = SKAICIAI.raganosGyvybes + nuotykioJega() * 2 + Math.floor(issaugota.moka / 4); return { o, luitas, x: V.x + (i - 1) * 6, z: V.z + 9, r: Math.PI, kampas: i * 2.1, gyv, maks: gyv, laukia: 2 + i * 1.1, ruosiasi: 0, sustinges: 0, smugis: 0, zalojamas: 0, burtu: 0, zemai: 0, aukstai: 3.2, i };
   });
   Object.assign(zaidejas.kas, { x: V.x, z: V.z - 8, r: 0 }); kova = { tipas: 'r', priesai, t: 0 }; kameraKampas = 0; zinute('Raganos moka paversti varle! Saugokis burtų! 🐸', 3.5); garsas('kova'); perpiesk();
 }

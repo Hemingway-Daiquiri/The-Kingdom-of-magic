@@ -72,7 +72,7 @@ function sudarykTaika(kaip) {
   setTimeout(() => {
     for (const s of suviai.splice(0)) scena.remove(s.o); pastatykKaralyste('blogis'); Object.assign(lyderis, { x: 0, z: 12, r: 0, eina: 0 }); Object.assign(drakonas, { x: -3.2, z: 12, r: 0, eina: 0 }); valdyk('l'); kameraKampas = 0; kameros(0, true);
     tamsosKaralius.svente = SKAICIAI.sventesLaikas; u.classList.remove('rodo'); keliauja = false; garsas('pergale');
-    zinute('Karalystės vėl kartu! Visi švenčia taiką! 🎉', 5); setTimeout(() => { if (vyksta && blogis && !kova && !pokalbis && !keliauja) rodykPokalbi('💛 Pasakos pabaiga', `${kaip === 1 ? 'Gražiais žodžiais' : 'Drąsa ir gerumu'} sutaikėte visas karalystes. Jos vėl susijungė, ir visi gyviai draugauja. Jūs – tikri didvyriai!`, [['Švęsti toliau! 🎉', baikKaraliausPokalbi, 1]]); }, 5500);
+    zinute('Karalystės vėl kartu! Visi švenčia taiką! 🎉', 5); setTimeout(() => { if (vyksta && blogis && !kova && !pokalbis && !keliauja) rodykPokalbi('💛 Pasakos pabaiga', `${kaip === 1 ? 'Gražiais žodžiais' : 'Drąsa ir gerumu'} sutaikėte visas karalystes. Jos vėl susijungė, ir visi gyviai draugauja. Jūs – tikri didvyriai!`, [['Kas toliau? 💛', kasToliau, 1], ['Švęsti! 🎉', baikKaraliausPokalbi]]); }, 5500);
   }, 800);
 }
 
@@ -83,7 +83,7 @@ function kovosPriesas(o, x, z, gyv, aukstis) {
 }
 function pradekKaraliu() {
   if (kova || !tamsosKaralius) return; baikKaraliausPokalbi(); const V = RAGANU_VIETA; Object.assign(zaidejas, { ore: 0, skydas: 0, slepiasi: 0, varle: 0 }); for (const v of [lyderis, drakonas]) v.gyv = v.maks();
-  const p = Object.assign(kovosPriesas(kurkKaraliu(pas.taika), V.x, V.z + 7, SKAICIAI.karaliausGyvybes + issaugota.moka, 3.6), { karalius: true, veiksmas: 0, suolis: 0, pavarges: 0, eina: 0, aukstai: 0, kviete: false });
+  const p = Object.assign(kovosPriesas(kurkKaraliu(pas.taika), V.x, V.z + 7, SKAICIAI.karaliausGyvybes + nuotykioJega() * 8 + issaugota.moka, 3.6), { karalius: true, veiksmas: 0, suolis: 0, pavarges: 0, eina: 0, aukstai: 0, kviete: false });
   Object.assign(zaidejas.kas, { x: V.x, z: V.z - 8, r: 0 }); kova = { tipas: 't', priesai: [p], t: 0 }; tamsosKaralius.klt.r = .01; tamsosKaralius.svente = 0; kameraKampas = 0;
   zinute(pas.taika ? 'Draugiška kova! 💛' : 'Kai karalius pašoka, bėk iš raudono rato!', 3.5); garsas('kova'); perpiesk();
 }
