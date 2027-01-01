@@ -21,7 +21,7 @@ function sparnoForma(puse) {
 }
 
 function kurkDrakona(kar, tamsus) {
-  if (kar === 'vejas') return kurkVejoPauksti(); if (!tamsus && grazu(kar)) return kurkGrazuDrakona();
+  if (kar === 'vejas') return kurkVejoPauksti(); if (tamsus ? grazu(pasaulis.kar) : grazu(kar)) return kurkTikraDrakona(tamsus, tamsus);
   const s = KARALYSTES[kar].drakonas, g = new THREE.Group(), k = sanaris(g, 0, 0, 0);
   const kunas = medziaga(tamsus ? 0x37294d : s.kunas), pilvas = medziaga(tamsus ? 0x57427a : s.pilvas),
     puos = medziaga(tamsus ? 0x8a4bd0 : s.puosmena, { emissive: tamsus ? 0x2a0f45 : kar === 'ugnis' ? 0x8a2a00 : 0 }),
@@ -64,7 +64,7 @@ function kurkDrakona(kar, tamsus) {
 }
 
 function kurkLyderi(kar, tamsus, toli) {
-  if (kar === 'vejas') return kurkVejoLydere(); if (!tamsus && grazu(kar)) return kurkGrazuLyderi(toli);
+  if (kar === 'vejas') return kurkVejoLydere(); if (tamsus ? grazu(pasaulis.kar) : grazu(kar)) return kurkTikraLyderi(toli || tamsus, tamsus);
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0);
   const S = { ledas: [0xf6fbff, 0x2c8fd6, 0xffdcc2, 0x6b4a33], ugnis: [0xb92a1c, 0xffa51f, 0xe8b08c, 0x2a1a18],
     vanduo: [0x1c93a4, 0xa5f0ea, 0xbfeee9, 0x0f6a80], augalai: [0x4b8f3a, 0x8a5a34, 0xd9a47c, 0x6a3f22] }[kar];

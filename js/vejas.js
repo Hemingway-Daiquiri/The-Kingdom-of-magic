@@ -106,7 +106,7 @@ const balnas = () => zaidejas.joja === 'p' ? drakonas.aukstai + (kar === 'vejas'
 function rodykVeja() {
   const u = lyderis.o && lyderis.o.userData; if (!u) return; const j = zaidejas.joja;
   if (kar !== 'vejas') drakonas.o.userData.k.children.forEach(n => { if (n.isMesh && Math.abs(n.position.x) < .05 && n.position.y > 1.45 && n.position.z > -.3 && n.position.z < .8) n.visible = j !== 'p'; }); // atlaisvina vietą balnui
-  if (j) { lyderis.o.position.y += balnas() + (j !== 'a' ? 0 : arklys.D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : Math.abs(Math.sin(laikas * 9)) * .25 * lyderis.eina); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = -.9); } else u.kojos.forEach(n => n.rotation.z = 0);
+  if (j) { lyderis.o.position.y += balnas() - ((u.klubas || .72) - .72) + (j !== 'a' ? 0 : arklys.D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : Math.abs(Math.sin(laikas * 9)) * .25 * lyderis.eina); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = -.9); } else u.kojos.forEach(n => n.rotation.z = 0);
   if (u.plaukai) u.plaukai.forEach((p, i) => { p.rotation.x = (i ? .05 : .16) + (lyderis.eina * (j === 'p' ? .2 : .13)) + Math.sin(laikas * 4 - i * .7) * .05; p.rotation.z = Math.sin(laikas * 2.3 - i * .6) * .07; });
   laukiniai.forEach((o, i) => { const a = laikas * (.13 + i * .02) + i * 1.6, R = 30 + i * 8; o.position.set(Math.sin(a) * R, 15 + i * 2.5 + Math.sin(laikas + i), Math.cos(a) * R); o.rotation.y = a + 1.571; judink(o, laikas * .45 + i, 0, 0, true); });
   malunai.forEach((s, i) => s.rotation.z = laikas * (.8 + i * .1)); rodykZirga();

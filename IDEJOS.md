@@ -294,7 +294,7 @@ Ką parinkome patys 💡
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 | **V6. Sunkumas, nauda ir jojimas** (padaryta) | Skridimas ant drakonų, lapė, alpaka, ryklys, kolibris, povandeninė karalystė | išbandyti |
-| **V7. Tikroviška grafika** (pradėta) | Ledo karalystė perpiešta pirmuoju, multfilmo stiliumi. Toliau viskas taps tikroviška | kokie turi būti veikėjai |
+| **V7. Tikroviška grafika** (pradėta) | ✅ Ledo karalystė perpiešta pirmoji: lyderis, drakonas, lapė, sniego kiškis, ledo žudikas, karalienė, eglės, kalnai ir užšalę ežerai. Kitos karalystės – paeiliui | kurią karalystę perpiešti toliau |
 
 ---
 
@@ -398,3 +398,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Ugnies - joti ant Ugnies alpaka. Kuri degs.
 > vandens - joti ant ryklio, kuris plauks (Man reikia, kad vandens karalystė būtų po vandeniu).
 > Augalų - skristi ant didelio kolibrio.
+
+### Dvidešimt pirmas įrašas: kurią karalystę pirmą perpiešti tikroviškai
+
+> A
+
+(A – ledo karalystę.)

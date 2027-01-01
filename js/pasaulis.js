@@ -19,7 +19,8 @@ const pasaulis = { augmenija: [], aikstes: [...Object.values(ARENOS), KARALIENES
 function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
-function aukstis(x, z) {
+const aukstis = (x, z) => grazu(pasaulis.kar) ? Math.max(zemesAukstis(x, z), -.88) : zemesAukstis(x, z); // ledo karalystėje einame ledo paviršiumi, o ne po juo
+function zemesAukstis(x, z) {
   let h = Math.sin(x * .11 + 1) * Math.cos(z * .09) * 1.5 + Math.sin(x * .05 - z * .07) * 1.6 + 1.5;
   let lygu = sklandu((Math.hypot(x, z) - 7) / 9);
   for (const a of pasaulis.aikstes) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - (a.r || SKAICIAI.arenosDydis)) / 8));

@@ -292,7 +292,7 @@ function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
 function kadras(t) {
   requestAnimationFrame(kadras); const dt = Math.min(.05, (t - pries) / 1000 || 0); pries = t;
   if (vyksta) { zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else laikas += dt;
-  rodykVeikejus(dt); rodykKelia(); kameros(dt); piesejas.render(scena, kamera); saugokGreiti(dt);
+  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
 }
 
 // ----- Klaviatūra, pelė ir lietimas -----

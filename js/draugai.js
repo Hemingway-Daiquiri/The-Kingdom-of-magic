@@ -1,7 +1,7 @@
 // Ledo karalystės draugai: sniego kiškis ir ledo žudikas.
 let draugai = null; // kitose karalystėse jų nėra
 
-function kurkKiski() {
+function kurkKiski() { if (grazu('ledas')) return kurkTikraKiski();
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), sn = medziaga(0xffffff), ros = medziaga(0xbfe3f7), ak = medziaga(0x14202c);
   dalis(k, 'rut', sn, 0, .5, -.1, .42, .42, .55); dalis(k, 'rut', sn, 0, .5, -.68, .18);
   const galva = sanaris(k, 0, .95, .4); dalis(galva, 'rut', sn, 0, 0, 0, .32); dalis(galva, 'rut', medziaga(0xff8fb0), 0, 0, .32, .06);
@@ -9,7 +9,7 @@ function kurkKiski() {
   const kojos = [[-.22, .25], [.22, .25], [-.26, -.35], [.26, -.35]].map(([x, z]) => dalis(k, 'rut', sn, x, .13, z, .13, .13, .24));
   g.userData = { k, galva, ausys, kojos }; return g;
 }
-function kurkZudika() {
+function kurkZudika() { if (grazu('ledas')) return kurkTikraZudika();
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), kai = medziaga(0x5aa9dd), pil = medziaga(0xd8f2ff), led = medziaga(0xa8e6ff, { emissive: 0x1a5a80 }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
   const pilvas = sanaris(k, 0, .85, 0); dalis(pilvas, 'rut', kai, 0, 0, 0, .72, .7, .66); dalis(pilvas, 'rut', pil, 0, -.1, .2, .54, .52, .5);
   const burna = sanaris(pilvas, 0, .14, .6); dalis(burna, 'rut', medziaga(0x12324d), 0, 0, 0, .34, .17, .12);

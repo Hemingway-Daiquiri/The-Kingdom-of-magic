@@ -5,15 +5,6 @@ function griauciai(kojuVietos, galvosVieta, uodegosVieta) { // bendri kaulai: k�
 const dazyta = (kita = {}) => svelni(0xffffff, { vertexColors: true, roughness: .6, ...kita });
 function akytes(galva, x, y, z, r) { const m = svelni(0x1a1310, { roughness: .08, envMapIntensity: 1.2 }), b = new THREE.MeshBasicMaterial({ color: 0xffffff }); for (const p of [-1, 1]) { const o = new THREE.Mesh(rutulys, m); o.position.set(x * p, y, z); o.scale.setScalar(r); galva.add(o); const t = new THREE.Mesh(rutulys, b); t.position.set(x * p * 1.12, y + r * .45, z + r * .75); t.scale.setScalar(r * .24); galva.add(t); } }
 
-// Ledo karalystė: didelė mėlyna lapė. Uodegos galiukas, pėdutės ir snukutis balti (taip sugalvojo vaikai)
-function kurkLape() {
-  const V = [[-.27, .95, .6], [.27, .95, .6], [-.27, .95, -.62], [.27, .95, -.62]], { g, k, galva, uodega, kojos, K } = griauciai(V, [0, 1.85, 1.05], [0, 1.3, -.95]), B = 0x2f74d0, T = 0x1d4fa0, W = 0xfafdff, N = 0x141a2c;
-  const geo = nulipdyk('lape', () => lipdyk([elips(0, 0, 1.2, 0, .42, .42, .95, B, .15), elips(0, 0, 1.27, .58, .43, .46, .42, B, .15), elips(0, 0, 1.18, -.6, .4, .42, .4, B, .15), kaps(0, [0, 1.35, .68], [0, 1.8, 1], .32, .24, B, .15), elips(0, 0, 1.28, .92, .27, .36, .2, W, .1), elips(0, 0, 1, .15, .3, .28, .65, W, .1),
-    elips(1, 0, 1.95, 1.12, .34, .29, .32, B, .1), ...[-1, 1].flatMap(p => [elips(1, .22 * p, 1.85, 1.2, .17, .14, .2, W, .08), kaps(1, [.2 * p, 2.1, 1.02], [.28 * p, 2.5, .96], .14, .03, B, .05), kaps(1, [.2 * p, 2.15, 1.07], [.265 * p, 2.38, 1.035], .075, .02, T, .03)]), kaps(1, [0, 1.87, 1.35], [0, 1.82, 1.72], .16, .075, W, .08), elips(1, 0, 1.87, 1.79, .065, .055, .05, N, .02),
-    kaps(2, [0, 1.3, -.95], [0, 1.25, -1.35], .12, .24, B, .1), kaps(2, [0, 1.25, -1.35], [0, 1.5, -1.95], .26, .3, B, .12), kaps(2, [0, 1.58, -2.08], [0, 1.85, -2.45], .27, .05, W, .06),
-    ...V.flatMap(([x, y, z], i) => [elips(3 + i, x, 1, z, .18, .32, .25, B, .1), kaps(3 + i, [x, .82, z], [x, .34, z], .125, .095, B, .07), kaps(3 + i, [x, .3, z], [x, .15, z + .01], .1, .1, W, .03), elips(3 + i, x, .1, z + .08, .125, .1, .19, W, .04)])], K, .055));
-  apvilk(g, K, [[geo, dazyta({ roughness: .85, ks: .55 })]]); akytes(galva, .175, .16, .33, .062); g.userData = { k, galva, uodega, kojos }; return g;
-}
 // Ugnies karalystė: deganti alpaka
 function kurkAlpaka() {
   const V = [[-.28, 1, .5], [.28, 1, .5], [-.28, 1, -.55], [.28, 1, -.55]], { g, k, galva, uodega, kojos, K } = griauciai(V, [0, 2.45, .95], [0, 1.6, -.95]), B = 0xd98a4a, W = 0xf0c48c, T = 0x5a2414, N = 0x2b1712, V2 = (x, y, z, r) => elips(0, x, y, z, r, r, r, B, .07), vilna = [];
@@ -53,7 +44,7 @@ function kurkKolibri() {
 
 // greitis – kaip greitai neša; skrenda – kaip aukštai (0 – bėga žeme); balnas – kaip aukštai sėdi lyderis
 const ZIRGAI = {
-  ledas: { kurk: () => kurkLape(), zenklas: '🦊', greitis: SKAICIAI.arklioGreitis, skrenda: 0, balnas: .9, zn: 3.8, uzduotis: 'Sniege bėgioja didelė mėlyna lapė. Prieik prie jos! 🦊', radai: 'Mėlynoji lapė nori su tavimi draugauti! Galite joti. 🦊', joja: 'Jojam ant lapės! 🦊' },
+  ledas: { kurk: () => kurkLape(), zenklas: '🦊', greitis: SKAICIAI.arklioGreitis, skrenda: 0, balnas: .72, zn: 3.8, uzduotis: 'Sniege bėgioja didelė mėlyna lapė. Prieik prie jos! 🦊', radai: 'Mėlynoji lapė nori su tavimi draugauti! Galite joti. 🦊', joja: 'Jojam ant lapės! 🦊' },
   ugnis: { kurk: () => kurkAlpaka(), zenklas: '🦙', greitis: SKAICIAI.alpakosGreitis, skrenda: 0, balnas: 1.15, zn: 4.4, uzduotis: 'Tarp ugnikalnių vaikšto deganti alpaka. Prieik prie jos! 🦙', radai: 'Ugnies alpaka dega, bet draugų nenudegina! Galite joti. 🦙🔥', joja: 'Alpaka lekia kaip liepsna! 🦙🔥' },
   vanduo: { kurk: () => kurkRykli(), zenklas: '🦈', plaukia: 1, greitis: SKAICIAI.ryklioGreitis, skrenda: SKAICIAI.ryklioAukstis, balnas: 1, zn: 3.6, uzduotis: 'Tarp koralų plaukioja ryklys. Nebijok, priplauk prie jo! 🦈', radai: 'Ryklys geras! Jis nori tave pavėžinti. 🦈', joja: 'Plaukiam ant ryklio! 🦈' },
   augalai: { kurk: () => kurkKolibri(), zenklas: '🐦', greitis: SKAICIAI.kolibrioGreitis, skrenda: SKAICIAI.kolibrioAukstis, balnas: .95, zn: 4, uzduotis: 'Pievoje sparnais plazdena didelis kolibris. Prieik prie jo! 🐦', radai: 'Didelis kolibris nori tave paskraidinti! 🐦', joja: 'Skrendam ant kolibrio! 🐦' },
