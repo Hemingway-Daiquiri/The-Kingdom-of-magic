@@ -65,6 +65,11 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 
 12 judesių iš eilės: letenos smūgis, šūvis (kiekvienam savas), greitas šuolis, uodegos kirtis, skydas, skrydis, sustabdymas (kiekvienam savas), slėpimasis, gydymas, trigubas šūvis, riaumojimas, audra (kiekvienam sava).
 
+**Ledo draugai** 💡 Abu randame ledo karalystėje ir jie eina kartu.
+
+- Sniego kiškis nubėga ten, kur užuodė, ir iškasa 3 ledo kristalus. Paskui ilsisi 20 sekundžių. Kai ilgai stovime, pasislepia sniege.
+- Ledo žudikas turi suvalgyti 5 ledo kristalus. Tada kovoje gali 5 kartus spjauti ledu, ir priešas sustingsta 4 sekundėms.
+
 ---
 
 ## 3. Karalystės
@@ -90,7 +95,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Ledo drakonas | ✅ Baltas, ant jo auga ledo gabalai arba kristalai | ❓ |
 | Ledo karalienė | ❓ | ✅ Visus prižiūri |
 | Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
-| **Ledo žudikas** (gyvūnėlis) | ❓ | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
+| **Ledo žudikas** (gyvūnėlis) | 💡 Apvalus, mėlynas, su didele dantyta burna ir ledo ragiukais | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
 | **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, ✅ padeda kaip šuo |
 
 ### 🔥 Ugnies karalystė
@@ -190,7 +195,8 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Versija | Ką jau galima daryti | Ko reikia iš vaikų |
 |---|---|---|
 | **V1. Lyderis ir drakonas** (padaryta) | 4 karalystės, 4 lyderiai, 4 drakonai, maitinimas, žaidimai, 12 judesių, drakonų ir lyderių kovos | išbandyti |
-| **V2. Gyvi kaimynai** | Sniego kiškis padeda ieškoti, ledo žudikas spjaudosi ledu, atsiranda karalienės ir kareiviai | 7, 8, 9, 11 |
+| **V2. Ledo draugai** (padaryta) | Sniego kiškis slepiasi sniege ir užuodžia paslėptą maistą, ledo žudikas prisivalgo ledo ir kovoje sustingdo priešus | išbandyti, 7 |
+| **V2.1. Karalienės ir kareiviai** | Kiekvienoje karalystėje atsiranda karalienė ir jos sargai | 8, 9, 11 |
 | **V3. Milžinas su gitara** | Pasidarai būgnus, groji, 10 smūgių | 10 |
 | **V4. Kelionės** | Iš vienos karalystės keliauji į kitą, atsiranda vėjo karalystė | 12, 14 |
 | **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
@@ -226,3 +232,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > 5. Kartais tik drakonai kovojo, kartais tik lyderiai.
 >
 > Snigo kiškis padeda kaip šuo.
+
+### Ketvirtas įrašas: ką kuriame toliau
+
+> A (sniego kiškį ir ledo žudiką)

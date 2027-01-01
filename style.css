@@ -63,4 +63,4 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 @media(max-height:460px){#uzduotis{top:10px;left:250px;right:130px;transform:none;width:auto;max-width:none;font-size:14px;padding:6px 12px}h1{font-size:24px}#pradzia{padding:8px}#pradzia header p{display:none}#priesai{top:60px}
   #judesiai{bottom:86px;grid-template-columns:repeat(6,50px)}#judesiai button{height:46px}
   #korteles span{font-size:22px}#aprasymas{font-size:14px;padding:6px 12px}#apacia{gap:8px}.didelis{min-height:46px;font-size:18px}
-  #mygtukai{max-width:none;flex-wrap:nowrap}.langas{padding:12px;gap:8px}}
+  #mygtukai{max-width:calc(100vw - 180px)}.langas{padding:12px;gap:8px}}

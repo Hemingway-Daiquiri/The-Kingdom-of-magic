@@ -17,6 +17,10 @@ const SKAICIAI = {
   priesuDaugiausia: 4,        // daugiausia priešų vienoje kovoje
   priesoGreitis: 3.6,         // kaip greitai juda priešas
   priesoPoilsis: 2.2,         // kiek sekundžių priešas ilsisi tarp smūgių
+  zudikoPilvas: 5,            // kiek ledo suvalgo ledo žudikas, kad galėtų spjaudytis
+  ledoSustingdymas: 4,        // kiek sekundžių priešas būna sustingęs
+  kiskioRadinys: 3,           // kiek ledo kristalų iškasa sniego kiškis
+  kiskioPoilsis: 20,          // kiek sekundžių kiškis ilsisi po paieškų
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };

@@ -29,7 +29,11 @@ function pradekKova(tipas) {
     const gyv = SKAICIAI.priesoGyvybes + Math.floor(lygis / 2) + (tipas === 'd' ? Math.floor(issaugota.moka / 2) : 2);
     priesai.push({ o, x: a.x + (i - (n - 1) / 2) * 4.5, z: a.z + 7, r: Math.PI, gyv, maks: gyv, laukia: 1.5 + i * .7, ruosiasi: 0, sustinges: 0, smugis: 0, zalojamas: 0 });
   }
-  kova = { tipas, priesai, t: 0 }; kameraKampas = 0;
+  for (const p of priesai) { // ledo luitas, matomas kai priešas sustingsta
+    p.luitas = new THREE.Mesh(FORMOS.kub, new THREE.MeshLambertMaterial({ color: KARALYSTES[pasaulis.kar].suvis, transparent: true, opacity: .45 }));
+    p.luitas.position.y = 1.3; p.luitas.scale.set(1.9, 2.7, tipas === 'd' ? 3 : 1.7); p.luitas.visible = false; p.o.add(p.luitas);
+  }
+  kova = { tipas, priesai, t: 0 }; pastatykDraugus(a); kameraKampas = 0;
   zinute(tipas === 'd' ? 'Kovoja drakonai!' : 'Kovoja lyderiai!'); garsas('kova'); perpiesk();
 }
 
@@ -90,9 +94,11 @@ function darykJudesi(i) {
 
 function atnaujinkKova(dt, laikas) {
   for (let i = suviai.length - 1; i >= 0; i--) {
-    const s = suviai[i]; s.t -= dt; s.x += s.vx * dt; s.z += s.vz * dt; s.o.position.set(s.x, aukstis(s.x, s.z) + 1.3, s.z); s.o.rotation.y += dt * 12;
+    const s = suviai[i]; s.t -= dt;
+    if (s.ledas) { const k = Math.atan2(s.ledas.x - s.x, s.ledas.z - s.z); s.vx = Math.sin(k) * 21; s.vz = Math.cos(k) * 21; } // ledo žudikas visada pataiko
+    s.x += s.vx * dt; s.z += s.vz * dt; s.o.position.set(s.x, aukstis(s.x, s.z) + 1.3, s.z); s.o.rotation.y += dt * 12;
     let baigta = s.t <= 0;
-    if (s.savas) { const p = gyviPriesai().find(p => atstumas(p, s) < 1.4); if (p) { zeiskPriesa(p, s.zala); baigta = true; } }
+    if (s.savas) { const p = gyviPriesai().find(p => atstumas(p, s) < 1.4); if (p) { baigta = true; if (s.ledas) { p.sustinges = SKAICIAI.ledoSustingdymas; p.ruosiasi = 0; garsas('smugis'); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, s.spalva, 14); } else zeiskPriesa(p, s.zala); } }
     else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); baigta = true; }
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
@@ -117,7 +123,7 @@ function atnaujinkKova(dt, laikas) {
     }
     for (const q of gyviPriesai()) if (q !== p && atstumas(p, q) < 2.2) nustumk(p, q, dt * 3);
     laikykRate(p);
-    p.o.position.set(p.x, aukstis(p.x, p.z), p.z); p.o.rotation.y = p.r; p.o.rotation.z = p.sustinges > 0 ? .12 : 0;
+    p.o.position.set(p.x, aukstis(p.x, p.z), p.z); p.o.rotation.y = p.r; p.luitas.visible = p.sustinges > 0;
     const dyd = (kova.tipas === 'd' ? 1.05 : 1.1) * (1 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .06 + .08 : 0) + p.zalojamas * .5); p.o.scale.setScalar(dyd);
     if (p.sustinges <= 0) judink(p.o, laikas + p.maks, eina, p.smugis, false);
   }
