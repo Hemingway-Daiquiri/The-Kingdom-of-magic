@@ -410,3 +410,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > reikia padaryti, kad galėčiau žaisti iš naujo, arba tęsti žaidimą, dabar nieko nebegaliu padaryti, nes žaidimas jau praeitas
 
 (Padaryta: ✅ galima žaisti iš naujo arba tęsti. 💡 Kaip tęsiama, parinko Claude: drakonas, judesiai, draugai ir širdelės lieka, ženklus reikia surinkti iš naujo, priešai stipresni, karalienės prašo laimėti kovas.)
+
+### Dvidešimt trečias įrašas: ką veikti, kai pasaka baigta
+
+> jeigu noriu tęsti ir žaidimas jau pereitas tai man turi leisti pro gėrio vartus išeiti ir vaikščioti po visas karalystes ir daryti sidequestus. Dabar esu strigęs ir uždarytas gerio karalystė kieme ir nieko negaliu daryti
+
+(Padaryta: ✅ po pabaigos Gėrio vartai atviri, galima keliauti po visas karalystes ir daryti užduotėles. 💡 Kokios užduotėlės, parinko Claude: pamesti daiktai, pasiklydęs mažylis, stebuklingi žiedai; iš viso 15 žvaigždžių.)

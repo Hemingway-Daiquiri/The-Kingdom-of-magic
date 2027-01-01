@@ -23,7 +23,7 @@ function kurkVartus(cia) {
 const arPrieVartu = () => vartai.find(v => atstumas(v, zaidejas.kas) < 4.5);
 
 function pastatykKaralyste(k) { // sukuria karalystę su visais jos gyventojais
-  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); sviesk(k); kurkGeri(k); kurkKaraliausPasauli(); kurkVartus(k); kurkVejoPasauli(k); kurkDraugeli(k);
+  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); sviesk(k); kurkGeri(k); kurkKaraliausPasauli(); kurkVartus(k); kurkVejoPasauli(k); kurkDraugeli(k); kurkLenta(k);
 }
 function keliauk(k) {
   if (keliauja || kova || pramoga) return;

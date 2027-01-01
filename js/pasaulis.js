@@ -141,6 +141,6 @@ function zenklas(tekstas, dydis) { // ore kabantis paveikslėlis
 
 // Sustabdo prie medžių, uolų ir karalystės krašto
 function stumk(v, r) {
-  for (const k of pasaulis.kliutys) { const dx = v.x - k.x, dz = v.z - k.z, d = Math.hypot(dx, dz), m = k.r + r; if (d < m && d > .001) { v.x = k.x + dx / d * m; v.z = k.z + dz / d * m; } }
+  for (const k of pasaulis.kliutys) { if (k.r <= .01) continue; /* atidaryti vartai nebestabdo */ const dx = v.x - k.x, dz = v.z - k.z, d = Math.hypot(dx, dz), m = k.r + r; if (d < m && d > .001) { v.x = k.x + dx / d * m; v.z = k.z + dz / d * m; } }
   const d = Math.hypot(v.x, v.z), R = SKAICIAI.pasaulioDydis - 2; if (d > R) { v.x *= R / d; v.z *= R / d; }
 }

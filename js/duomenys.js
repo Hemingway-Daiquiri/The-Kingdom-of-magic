@@ -63,6 +63,11 @@ const SKAICIAI = {
   karalieneiMaisto: 5,        // kiek maisto prašo karalienė
   karalieneiJudesiu: 4,       // kiek judesių turi mokėti drakonas
   sargoPoilsis: 4,            // kiek sekundžių sargas ilsisi tarp smūgių
+  pamestuDaiktu: 5,           // kiek pamestų daiktų reikia surinkti užduotėlėje
+  ziedu: 6,                   // pro kiek žiedų reikia pralėkti
+  zieduLaikas: 50,            // kiek sekundžių tam duodama nuo pirmo žiedo
+  uzduotelesMaistas: 3,       // kiek maisto gauname už užduotėlę (dar prisideda karalystės sunkumas)
+  zvaigzdziuSirdys: 5,        // kiek širdelių gauname, kai padarome visas užduotėles
   naujoNuotykioJega: 1,       // kiek gyvybių priešams prideda kiekvienas naujas nuotykis (raganoms – 2, karaliui – 8 kartus tiek)
   karalieneiPergaliu: 2,      // kiek kovų karalienė prašo laimėti naujame nuotykyje
   raganosGyvybes: 4,          // kiek gyvybių turi ragana (stipresniam drakonui – daugiau)

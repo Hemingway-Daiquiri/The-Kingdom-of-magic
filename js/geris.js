@@ -19,7 +19,7 @@ function kurkBurtininke(i) {
 }
 
 function kurkGeri(kar) {
-  geris = null; if (kar !== 'geris') return; const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xfff6e4, { emissive: 0x4a4234 }), sien2 = medziaga(0xf3dcb4, { emissive: 0x40341c }), st = medziaga(0x4f8fe6), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xd9a05a), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
+  geris = null; if (kar !== 'geris') return; if (arPoPabaigos()) issaugota.geris = 2; /* pasaka jau žinoma, vartai visada atviri */ const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xfff6e4, { emissive: 0x4a4234 }), sien2 = medziaga(0xf3dcb4, { emissive: 0x40341c }), st = medziaga(0x4f8fe6), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xd9a05a), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
   for (let x = -58; x <= 58; x += 4) { if (Math.abs(x) < 6) continue; const y = aukstis(x, W); dalis(g, 'kub', Math.abs(x) % 8 ? sien : sien2, x, y + 1.4, W, 4.05, 5.6, 2); for (const d of [-1, 1]) dalis(g, 'kub', sien2, x + d, y + 4.6, W, 1, .9, 2); }
   for (let x = -58; x <= 58; x += 2) if (Math.abs(x) > 4) pasaulis.kliutys.push({ x, z: W, r: 1.4 });
   const siena = [0, -2.6, 2.6].map(x => ({ x, z: W, r: 1.8 })), y = aukstis(0, W); pasaulis.kliutys.push(...siena);
@@ -48,7 +48,7 @@ function kalbekGeryje() {
     if (!issaugota.geris) return sakyk(B, 'Labas! Mes saugome Gėrio vartus. Pirma pasikalbėkite su karaliumi, jis laukia prie pilies!', toliau('Gerai!', baikKaraliausPokalbi));
     return sakyk(B, 'Karalius mums viską pasakė! Prieš kelionę pasirinkite vieną stebuklingą dovaną:', [['❤️ Drąsos širdelė', () => gaukDovana('s')], ['🎒 Maisto krepšys', () => gaukDovana('m')], ['✨ Juoko dulkės', () => gaukDovana('j')]]);
   }
-  if (gauk('blogis').taika) return sakyk(K, 'Jūs sutaikėte Gėrį ir Blogį! Visos karalystės vėl draugauja. Ačiū jums, didvyriai!', toliau('Prašom! 💛', baikKaraliausPokalbi));
+  if (gauk('blogis').taika) return sakyk(K, 'Jūs sutaikėte Gėrį ir Blogį! Visos karalystės vėl draugauja. Mūsų vartai atviri, o karalystėse prie lentų 📜 laukia užduotėlės!', toliau('Prašom! 💛', baikKaraliausPokalbi));
   if (issaugota.geris) return sakyk(K, issaugota.geris > 1 ? 'Mūsų vartai jums visada atviri. Sėkmės kelionėje!' : 'Eikite prie vartų. Gerosios burtininkės jums padės!', toliau('Gerai!', baikKaraliausPokalbi));
   sakyk(K, 'Sveiki! Seniai seniai visos karalystės gyveno kartu. Bet tamsos karalius panoro daugiau valdžios, ir visi išsiskyrė.', toliau('Kas buvo toliau?', () =>
     sakyk(K, 'Dabar jis vėl nori mus užpulti! Užauginkite drakoną, surinkite keturis ženklus 👑 ir atverkite Blogio vartus.', toliau('O tada?', () =>

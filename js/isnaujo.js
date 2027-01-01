@@ -6,7 +6,7 @@ const karalieniuSirdys = () => Object.keys(KARALYSTES).reduce((n, k) => n + Math
 function arYraZaidimas() { try { return VISOS_VIETOS.some(k => localStorage.getItem('karalyste-' + k)); } catch (e) { return false; } }
 
 function kasToliau() {
-  rodykPokalbi('💛 Pasaka baigta!', 'Visos karalystės draugauja. Ką darysime toliau?', [['⚔️ Tęsti: naujas nuotykis', pradekNuotyki, 1], ['🔄 Žaisti viską iš naujo', klauskIsNaujo], ['🎉 Tik pasivaikščioti', baikKaraliausPokalbi]]);
+  rodykPokalbi('💛 Pasaka baigta!', 'Visos karalystės draugauja. Ką darysime toliau?', [['🌍 Keliauti ir daryti užduotėles', baikKaraliausPokalbi, 1], ['⚔️ Naujas sunkesnis nuotykis', pradekNuotyki], ['🔄 Žaisti viską iš naujo', klauskIsNaujo]]);
 }
 
 // Naujas nuotykis: drakonas, judesiai, draugai ir širdelės lieka, o ženklus reikia surinkti iš naujo
