@@ -13,7 +13,7 @@ const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
 const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė augalų karalystėje
 const KARALIENES_VIETA = { x: 0, z: 43 }; // karalienės sostas
 const RAGANU_VIETA = { x: 0, z: 13 }; // čia kovojame su raganomis
-const kovosVieta = t => t === 'r' ? RAGANU_VIETA : t === 'k' ? KARALIENES_VIETA : ARENOS[t];
+const kovosVieta = t => t === 'r' || t === 't' ? RAGANU_VIETA : t === 'k' ? KARALIENES_VIETA : ARENOS[t];
 const pasaulis = { augmenija: [], aikstes: [...Object.values(ARENOS), KARALIENES_VIETA], grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
 
 function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
@@ -101,6 +101,7 @@ function kurkPasauli(kar) {
   } else if (kar === 'blogis') {
     const m = vietos(50, .5), kr = vietos(26, .7), gr = vietos(60, 0), ak = medziaga(0x1f182c), vio = medziaga(0xa04cff, { emissive: 0x4a1490 }), gb = medziaga(0x6dff8a, { emissive: 0x1f8a3a });
     sodink(m, 'cil', ak, 1.6, .24, 3.4, .24); sodink(m, 'kug', ak, 3.3, .16, 2.6, .16, .9); sodink(m, 'kug', ak, 3, .16, 2.3, .16, -.8); sodink(m, 'kug', ak, 3.8, .14, 2, .14, .2); // sausi medžiai
+    if (pas.taika) { const z1 = medziaga(0xff9ecb), z2 = medziaga(0xfff0a0); sodink(m, 'rut', z1, 3.7, 1.5, 1.1, 1.5); sodink(m, 'rut', medziaga(0xffc4e0), 4.5, .9, .8, .9); sodink(vietos(120, 0), 'rut', z2, .3, .22, .18, .22); } // medžiai pražysta
     sodink(kr, 'kri', vio, 1, .5, 2, .5); sodink(kr, 'kri', vio, .6, .35, 1.2, .35, .4, .7);
     sodink(gr, 'cil', medziaga(0xcfc6dd), .25, .1, .6, .1); sodink(gr, 'rut', gb, .6, .38, .2, .38); // šviečiantys grybai
   } else {

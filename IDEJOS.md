@@ -93,7 +93,15 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - ✅ Blogio vartus saugo piktosios raganos.
 - 💡 Raganos yra trys, skraido ant šluotų ir trumpam paverčia varle. Po dviejų burtų pavargsta ir nusileidžia.
 - 💡 Kovojant galima keistis: lyderis smūgiuoja, kai ragana žemai, drakonas pasiekia ir ore.
-- Nugalėjus raganas, vartai lieka atviri. Už jų stovi tamsos karaliaus pilis, kol kas uždaryta.
+- Nugalėjus raganas, vartai lieka atviri. Už jų stovi tamsos karaliaus pilis.
+
+### Tamsos karalius ir pasakos pabaiga (padaryta)
+
+- ✅ Pirma lyderiai pasiūlo draugystę. Jei tamsos karalius nesutinka, tenka kovoti.
+- 💡 Karalius užduoda tris klausimus. Trys draugiški atsakymai sušildo jo širdį, ir jis sutinka be kovos.
+- 💡 Kovoje jis šaudo burtais, šoka į raudoną ratą ir pasikviečia du šešėlius.
+- 💡 Nugalėtam karaliui lyderiai ištiesia ranką, todėl abu keliai baigiasi taika.
+- Sudarius taiką Blogio karalystė nušvinta, į šventę atvyksta karalienės ir lyderiai.
 
 ---
 
@@ -218,7 +226,7 @@ Ką parinkome patys 💡
 | 10 | Kas nutinka nugalėtam priešui? | Dingsta | Pabėga | Tampa draugu | |
 | 11 | Iš kur gauname gyvūnėlį? | Išsirita iš kiaušinio | Randame pasaulyje | Padovanoja karalienė | |
 | 12 | Kaip sujungiame karalystes? | Padedame karalienei | Laimime kovą | Surenkame stebuklingus daiktus | |
-| 13 | Kaip pasirenkame taiką ar karą? | Nusprendžiame pabaigoje | Priklauso nuo mūsų darbų | | |
+| 13 | ✅ Kaip pasirenkame taiką ar karą? | Atsakyta: pirma siūlome draugauti, o jei nesutinka, kovojame | | | |
 | 14 | Kas gyvena vėjo karalystėje? | Debesų drakonai | Paukščiai | Sugalvosime patys | |
 | 15 | Kaip žaidžiame? | Po vieną | Dviese prie vieno kompiuterio | | |
 | 16 | Kuo ypatingas ledo drakonas? | Skraido | Pučia šaltį | Abu | |
@@ -238,7 +246,7 @@ Ką parinkome patys 💡
 | **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
 | **V4.1. Vėjo karalystė** | Atsiranda penkta karalystė | 14 |
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
-| **V5.1. Tamsos karalius** | Tamsos karalius, taikos arba karo pabaiga | 13 |
+| **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 
 ---
 
@@ -303,3 +311,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Vienuoliktas įrašas: ką kuriame toliau
 
 > A (Blogio karalystės vartus su piktosiomis raganomis, kurie atsidaro surinkus keturis ženklus)
+
+### Dvyliktas įrašas: kaip sutikti tamsos karalių
+
+> A (pirma pasiūlysime draugauti, o jei nesutiks, kovosime)

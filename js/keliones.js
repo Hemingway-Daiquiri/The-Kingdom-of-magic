@@ -22,7 +22,7 @@ function kurkVartus(cia) {
 const arPrieVartu = () => vartai.find(v => atstumas(v, zaidejas.kas) < 4.5);
 
 function pastatykKaralyste(k) { // sukuria karalystę su visais jos gyventojais
-  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkVartus(k);
+  pas = gauk(k); kurkPasauli(k); kurkDraugus(k); kurkMilzinoPasauli(k); kurkMilziniuka(k); kurkKaralienesPasauli(k); kurkBlogi(k); kurkKaraliausPasauli(); kurkVartus(k);
 }
 function keliauk(k) {
   if (keliauja || kova || pramoga) return;
@@ -39,11 +39,11 @@ function atvyk(k) {
   zinute(svecias() ? `Atvykote į ${KARALYSTES[k].vardas} karalystę! ${KARALYSTES[k].zenklas}` : `Sugrįžote namo! ${KARALYSTES[k].zenklas}`, 3.2); saugok(); perpiesk();
 }
 function keliones() { // kur keliauti toliau
-  if (blogis || pas.karNr < 3) return null; if (visiZenklai().length === 4) return gauk('blogis').atverti ? null : vartai.find(v => v.k === 'blogis');
+  if (blogis || pas.karNr < 3) return null; if (visiZenklai().length === 4) return gauk('blogis').taika ? null : vartai.find(v => v.k === 'blogis');
   return vartai.find(v => gauk(v.k).karNr < 3) || null;
 }
 function kelioniuUzduotis() {
-  const n = visiZenklai().length; if (n === 4) return gauk('blogis').atverti ? '' : 'Turite 4 ženklus 👑👑👑👑! Blogio kelias atrakintas 🌑';
+  const n = visiZenklai().length; if (n === 4) return gauk('blogis').taika ? '' : gauk('blogis').atverti ? 'Blogio vartai atviri, ten laukia tamsos karalius 🌑' : 'Turite 4 ženklus 👑👑👑👑! Blogio kelias atrakintas 🌑';
   const v = keliones(); return v ? `Ženklai: ${n} iš 4 👑 Keliauk pro vartus ${KARALYSTES[v.k].zenklas}` : '';
 }
 function rodykVartus() {

@@ -45,6 +45,12 @@ const SKAICIAI = {
   raganosPoilsis: 2.8,        // kiek sekundžių ragana ilsisi tarp burtų
   raganaPavargsta: 3.6,       // kiek sekundžių pavargusi ragana būna žemai
   varlesLaikas: 2.5,          // kiek sekundžių būname varle
+  karaliausGyvybes: 24,       // kiek gyvybių turi tamsos karalius (prisideda po vieną už kiekvieną drakono judesį)
+  karaliausGreitis: 2.8,      // kaip greitai eina tamsos karalius
+  karaliausPoilsis: 2,        // kiek sekundžių karalius ilsisi tarp burtų
+  karaliausTrenksmas: 4.2,    // kokio dydžio raudonas ratas, kai karalius nušoka
+  karaliusPavargsta: 3,       // kiek sekundžių karalius būna pavargęs po šuolio
+  sventesLaikas: 20,          // kiek sekundžių trunka fejerverkai
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };
@@ -75,7 +81,9 @@ const KARALYSTES = {
 };
 
 // Blogio karalystė atskirai: jos negalima pasirinkti pradžioje, todėl ji nematoma karalysčių sąraše (enumerable: false)
-Object.defineProperty(KARALYSTES, 'blogis', { enumerable: false, value: { vardas: 'Blogio', zenklas: '🌑', spalva: '#5b2a86', dangus: 0x3a2a5c, zeme: 0x574a70, zeme2: 0x40355a, jura: 0x6a2aa8, suvis: 0xb05cff } });
+Object.defineProperty(KARALYSTES, 'blogis', { enumerable: false, value: { vardas: 'Blogio', zenklas: '🌑', spalva: '#5b2a86', suvis: 0xb05cff,
+  // sudarius taiką Blogio karalystė nušvinta
+  get dangus() { return gauk('blogis').taika ? 0xffc9dc : 0x3a2a5c; }, get zeme() { return gauk('blogis').taika ? 0x9fd67a : 0x574a70; }, get zeme2() { return gauk('blogis').taika ? 0x6fb86a : 0x40355a; }, get jura() { return gauk('blogis').taika ? 0x4aa8e0 : 0x6a2aa8; } } });
 
 // 12 judesių. Eilė svarbi: drakonas mokosi po vieną.
 // laukia: kiek sekundžių reikia palaukti prieš naudojant vėl

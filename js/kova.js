@@ -43,7 +43,7 @@ function baikKova(laimeta) {
   const tipas = kova.tipas; kova = null; slepkMuzika();
   for (const v of [lyderis, drakonas]) v.gyv = v.maks();
   if (tipas === 'k' && laimeta === false && karaliene.gyv <= 0) { Object.assign(lyderis, { x: 0, z: 22, r: 0 }); Object.assign(drakonas, { x: 3, z: 21 }); kameraKampas = 0; garsas('ne'); karalieneDingo(); }
-  else if (laimeta) { const kur = 'mkr'.includes(tipas) ? pas : issaugota; kur.lygis[tipas] = (kur.lygis[tipas] || 0) + 1; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
+  else if (laimeta) { const kur = 'mkrt'.includes(tipas) ? pas : issaugota; kur.lygis[tipas] = (kur.lygis[tipas] || 0) + 1; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
   else if (laimeta === false) { zinute('Šį kartą nepavyko. Pailsėk ir bandyk dar!'); garsas('ne'); Object.assign(lyderis, { x: 0, z: 0 }); Object.assign(drakonas, { x: 2, z: 1 }); }
   saugok(); perpiesk();
 }
@@ -64,7 +64,7 @@ function artimiausias(nuo, riba) { return gyviPriesai().filter(p => atstumas(p, 
 function lyderioSmugis() {
   if (kova && kova.tipas === 'm') return smukMilzinui();
   if (lyderis.smugis > 0 || zaidejas.varle > 0) return;
-  lyderis.smugis = 1; const r = kova && kova.tipas === 'r', p = r ? zemosRaganos().find(p => atstumas(p, lyderis) < 3.6) : artimiausias(lyderis, 3.3); garsas('mostas'); if (r && !p && artimiausias(lyderis, 4)) zinute('Ragana per aukštai! Palauk, kol nusileis.', 1.5);
+  lyderis.smugis = 1; const r = kova && kova.tipas === 'r', p = r ? zemosRaganos().find(p => atstumas(p, lyderis) < 3.6) : artimiausias(lyderis, 3.3) || gyviPriesai().find(p => p.karalius && p.suolis <= 0 && atstumas(p, lyderis) < 4.4); garsas('mostas'); if (r && !p && artimiausias(lyderis, 4)) zinute('Ragana per aukštai! Palauk, kol nusileis.', 1.5);
   if (p) { lyderis.r = Math.atan2(p.x - lyderis.x, p.z - lyderis.z); zeiskPriesa(p, SKAICIAI.smugioStiprumas); nustumk(p, lyderis, .9); }
 }
 function nustumk(p, nuo, kiek) { const d = atstumas(p, nuo) || 1; p.x += (p.x - nuo.x) / d * kiek; p.z += (p.z - nuo.z) / d * kiek; if (kova) laikykRate(p); }
@@ -112,6 +112,7 @@ function atnaujinkKova(dt, laikas) {
   const mes = zaidejas.kas; kova.t += dt; if (kova.tipas === 'm') return atnaujinkMuzika(dt); if (kova.tipas === 'r') { laikykRate(mes); return atnaujinkRaganas(dt); }
   laikykRate(mes);
   for (const p of gyviPriesai()) {
+    if (p.karalius) { karaliausZingsnis(p, dt); continue; }
     const auka = kova.tipas === 'k' && atstumas(p, mes) > 4 ? karaliene : mes; // puola karalienę arba arti esantį žaidėją
     let eina = 0; const d = atstumas(p, auka), toli = auka === mes ? 2.3 : 3.4;
     p.zalojamas = Math.max(0, p.zalojamas - dt); p.smugis = Math.max(0, p.smugis - dt * 2.6);
@@ -131,5 +132,5 @@ function atnaujinkKova(dt, laikas) {
     const dyd = (kova.tipas === 'd' ? 1.05 : 1.1) * (1 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .06 + .08 : 0) + p.zalojamas * .5); p.o.scale.setScalar(dyd);
     if (p.sustinges <= 0 || soka) judink(p.o, laikas + p.maks, soka ? .8 : eina, p.smugis, false);
   }
-  const ginam = kova.tipas === 'k'; if (mes.gyv <= 0 || ginam && karaliene.gyv <= 0) baikKova(false); else if (!gyviPriesai().length) { baikKova(true); if (ginam) karalieneApginta(); }
+  const ginam = kova.tipas === 'k', karalius = kova.tipas === 't'; if (mes.gyv <= 0 || ginam && karaliene.gyv <= 0) baikKova(false); else if (!gyviPriesai().length) { baikKova(true); if (ginam) karalieneApginta(); if (karalius) karaliusNugaletas(); }
 }

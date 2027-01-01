@@ -21,8 +21,8 @@ function kurkVarle() {
 const varle = kurkVarle(); varle.visible = false; scena.add(varle);
 
 function kurkBlogi(kar) {
-  blogis = null; const tamsu = kar === 'blogis'; dangausSviesa.intensity = tamsu ? 1.25 : 1.5; saule.intensity = tamsu ? 1.5 : 2.1; saule.color.setHex(tamsu ? 0xc9b0ff : 0xfff3dc); if (!tamsu) return;
-  const g = pasaulis.grupe, akm = medziaga(0x4a4062), akm2 = medziaga(0x352c4a), tams = medziaga(0x1c1628), rau = medziaga(0xff3344, { emissive: 0xc01020 }), vio = medziaga(0xa04cff, { emissive: 0x5a18b0 }), auk = medziaga(0x8a7340);
+  blogis = null; const yra = kar === 'blogis', tamsu = yra && !pas.taika; dangausSviesa.intensity = tamsu ? 1.25 : 1.5; saule.intensity = tamsu ? 1.5 : 2.1; saule.color.setHex(tamsu ? 0xc9b0ff : 0xfff3dc); if (!yra) return;
+  const g = pasaulis.grupe, akm = medziaga(tamsu ? 0x4a4062 : 0xd9cdea), akm2 = medziaga(tamsu ? 0x352c4a : 0xb9a8d6), tams = medziaga(0x1c1628), rau = tamsu ? medziaga(0xff3344, { emissive: 0xc01020 }) : medziaga(0xffe27a, { emissive: 0x8a6a10 }), vio = medziaga(0xa04cff, { emissive: 0x5a18b0 }), auk = medziaga(0x8a7340);
   const siena = []; // siena su dantimis, viduryje – vartai
   for (let x = -54; x <= 54; x += 4) { if (Math.abs(x) < 6) continue; const y = aukstis(x, VARTU_Z); dalis(g, 'kub', Math.abs(x) % 8 ? akm : akm2, x, y + 2.3, VARTU_Z, 4.05, 7.6, 2.4); for (const d of [-1, 1]) dalis(g, 'kub', akm2, x + d, y + 6.6, VARTU_Z, 1.1, 1.2, 2.4); }
   for (let x = -54; x <= 54; x += 2) if (Math.abs(x) > 4) pasaulis.kliutys.push({ x, z: VARTU_Z, r: 1.5 });
@@ -81,11 +81,12 @@ function rodykBlogi() {
   const v = zaidejas.kas, f = zaidejas.varle > 0; varle.visible = f; if (f) { const s = Math.abs(Math.sin(laikas * 7)) * (.15 + v.eina * .8); varle.position.set(v.x, aukstis(v.x, v.z) + s, v.z); varle.rotation.y = v.r; varle.scale.set(1.15, 1.15 + s * .2, 1.15); v.o.visible = false; }
   if (!blogis) return; const a = sklandu(blogis.atdara); blogis.durys[0].rotation.y = -a * 1.9; blogis.durys[1].rotation.y = a * 1.9;
   blogis.akys.forEach(k => k.scale.y = Math.sin(laikas * .7) > .97 ? .05 : .42);
-  const ramu = !pas.atverti && !(kova && kova.tipas === 'r'); blogis.zn.visible = ramu; blogis.zn.position.set(0, 9 + Math.sin(laikas * 2) * .3, RAGANU_VIETA.z + 7);
-  blogis.raganos.forEach((o, i) => { o.visible = ramu; const k = laikas * .6 + i * 2.1; if (ramu) animuokRagana(o, i, Math.sin(k) * 7, 4 + i * .7, RAGANU_VIETA.z + 7 + Math.cos(k) * 3.5, k + 1.57, 0, ''); });
+  const ramu = !pas.atverti && !(kova && kova.tipas === 'r'); blogis.zn.visible = ramu; const svencia = !!pas.taika && !kova; blogis.zn.position.set(0, 9 + Math.sin(laikas * 2) * .3, RAGANU_VIETA.z + 7);
+  blogis.raganos.forEach((o, i) => { o.visible = ramu || svencia; const k = laikas * .6 + i * 2.1; if (ramu) animuokRagana(o, i, Math.sin(k) * 7, 4 + i * .7, RAGANU_VIETA.z + 7 + Math.cos(k) * 3.5, k + 1.57, 0, ''); else if (svencia) animuokRagana(o, i, Math.sin(k) * 9, 9 + i * .8, RAGANU_VIETA.z + 9 + Math.cos(k) * 5, k + 1.57, 0, ''); });
   if (kova && kova.tipas === 'r') for (const p of gyviPriesai()) { p.luitas.visible = p.sustinges > 0 && !p.soka; animuokRagana(p.o, p.i, p.x, aukstis(p.x, p.z) + p.aukstai, p.z, p.r, p.smugis, p.zemai > 0 ? 'zemai' : p.ruosiasi > 0 ? 'ruosiasi' : ''); p.o.scale.setScalar(1.1 * (1 + p.zalojamas * .5 + (p.ruosiasi > 0 ? Math.sin(laikas * 28) * .05 : 0))); }
 }
 function blogioUzduotis() {
+  if (kova && kova.tipas === 't') return pas.taika ? 'Draugiška kova su karaliumi! 💛' : 'Nugalėk tamsos karalių! Saugokis raudono rato!';
   if (kova) return zaidejas.varle > 0 ? 'Kva kva! Bėk nuo burtų! 🐸' : zaidejas.kas === drakonas ? 'Nugalėkite raganas! Šauk drakono judesiais!' : 'Nugalėkite raganas! Smūgiuok, kai jos nusileidžia!';
-  return pas.atverti ? 'Vartai atviri! Už jų – tamsos karaliaus pilis 🏰' : 'Blogio vartus saugo piktosios raganos. Prieikite! 🧙‍♀️';
+  return pas.atverti ? (pas.taika ? 'Visos karalystės draugauja! 💛🎉' : pas.atsisake ? 'Karalius netiki draugyste. Pasikalbėk dar kartą arba kovok! 👑' : 'Išėjo tamsos karalius! Prieik ir pasiūlyk draugystę 🕊️') : 'Blogio vartus saugo piktosios raganos. Prieikite! 🧙‍♀️';
 }
