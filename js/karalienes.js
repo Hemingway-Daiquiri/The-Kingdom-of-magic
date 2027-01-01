@@ -65,6 +65,7 @@ function kurkSosta(kar, g) {
 }
 
 function kurkKaralienesPasauli(kar) {
+  karaliene = null; if (kar === 'blogis') return;
   const V = KARALIENES_VIETA, y = aukstis(V.x, V.z), sostas = new THREE.Group(); sostas.position.set(V.x, y, V.z); sostas.rotation.y = Math.PI; kurkSosta(kar, sostas); pasaulis.grupe.add(sostas);
   const o = kurkKaraliene(kar); o.position.set(V.x, y + .55, V.z); pasaulis.grupe.add(o); pasaulis.kliutys.push({ x: V.x, z: V.z, r: 2.6 });
   const sargai = [-1.25, -.55, .55, 1.25].map((a, i) => {
@@ -82,11 +83,11 @@ const KARALIENES_PRASYMAI = [
   { gali: i => issaugota.moka >= SKAICIAI.karalieneiJudesiu, prasymas: () => `Tamsos kariai jau netoli. Išmokykite drakoną bent ${SKAICIAI.karalieneiJudesiu} judesių!`, uzduotis: (s, i) => `Karalienė prašo: drakonas turi mokėti ${SKAICIAI.karalieneiJudesiu} judesius (${issaugota.moka}/${SKAICIAI.karalieneiJudesiu})`, aciu: 'Koks šaunus drakonas!' }
 ];
 function karalienesUzduotis() {
-  const i = pas; if (i.karNr > 2) return '';
+  const i = pas; if (!karaliene || i.karNr > 2) return '';
   if (!i.karMatyta) return 'Karalienė nori susipažinti. Aplankyk ją! 👑'; if (i.karNr === 2) return 'Karalienei reikia apsaugos! Eik pas ją 👑';
   const p = KARALIENES_PRASYMAI[i.karNr]; return p.gali(i) ? 'Padaryta! Grįžk pas karalienę 👑' : p.uzduotis(KARALYSTES[pasaulis.kar], i);
 }
-const karalieneLaukia = () => { const i = pas; return i.karNr < 3 && (!i.karMatyta || i.karNr === 2 || KARALIENES_PRASYMAI[i.karNr].gali(i)); };
+const karalieneLaukia = () => { const i = pas; return karaliene && i.karNr < 3 && (!i.karMatyta || i.karNr === 2 || KARALIENES_PRASYMAI[i.karNr].gali(i)); };
 function kalbekis() {
   if (!arPrieKaralienes()) return; const i = pas, s = KARALYSTES[pasaulis.kar], K = KARALIENES[pasaulis.kar]; let t = '', dovana = '', ginti = false;
   if (!i.karMatyta) { i.karMatyta = 1; t = K.sveikina + ' '; }

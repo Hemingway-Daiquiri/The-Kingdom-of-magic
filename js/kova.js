@@ -43,7 +43,7 @@ function baikKova(laimeta) {
   const tipas = kova.tipas; kova = null; slepkMuzika();
   for (const v of [lyderis, drakonas]) v.gyv = v.maks();
   if (tipas === 'k' && laimeta === false && karaliene.gyv <= 0) { Object.assign(lyderis, { x: 0, z: 22, r: 0 }); Object.assign(drakonas, { x: 3, z: 21 }); kameraKampas = 0; garsas('ne'); karalieneDingo(); }
-  else if (laimeta) { const kur = tipas === 'm' || tipas === 'k' ? pas : issaugota; kur.lygis[tipas] = (kur.lygis[tipas] || 0) + 1; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
+  else if (laimeta) { const kur = 'mkr'.includes(tipas) ? pas : issaugota; kur.lygis[tipas] = (kur.lygis[tipas] || 0) + 1; zinute('Pergalė! 🏆'); garsas('pergale'); const v = tipas === 'd' ? drakonas : lyderis; pabirk(v.x, aukstis(v.x, v.z) + 2, v.z, 0xffd93b, 40, 7); }
   else if (laimeta === false) { zinute('Šį kartą nepavyko. Pailsėk ir bandyk dar!'); garsas('ne'); Object.assign(lyderis, { x: 0, z: 0 }); Object.assign(drakonas, { x: 2, z: 1 }); }
   saugok(); perpiesk();
 }
@@ -63,8 +63,8 @@ function artimiausias(nuo, riba) { return gyviPriesai().filter(p => atstumas(p, 
 
 function lyderioSmugis() {
   if (kova && kova.tipas === 'm') return smukMilzinui();
-  if (lyderis.smugis > 0) return;
-  lyderis.smugis = 1; const p = artimiausias(lyderis, 3.3); garsas('mostas');
+  if (lyderis.smugis > 0 || zaidejas.varle > 0) return;
+  lyderis.smugis = 1; const r = kova && kova.tipas === 'r', p = r ? zemosRaganos().find(p => atstumas(p, lyderis) < 3.6) : artimiausias(lyderis, 3.3); garsas('mostas'); if (r && !p && artimiausias(lyderis, 4)) zinute('Ragana per aukštai! Palauk, kol nusileis.', 1.5);
   if (p) { lyderis.r = Math.atan2(p.x - lyderis.x, p.z - lyderis.z); zeiskPriesa(p, SKAICIAI.smugioStiprumas); nustumk(p, lyderis, .9); }
 }
 function nustumk(p, nuo, kiek) { const d = atstumas(p, nuo) || 1; p.x += (p.x - nuo.x) / d * kiek; p.z += (p.z - nuo.z) / d * kiek; if (kova) laikykRate(p); }
@@ -73,7 +73,7 @@ function laikykRate(v) { const a = kovosVieta(kova.tipas), d = atstumas(v, a), R
 // Visi 12 drakono judesių
 function darykJudesi(i) {
   const j = JUDESIAI[i], d = drakonas, s = SKAICIAI.smugioStiprumas, sp = KARALYSTES[kar].suvis, y = aukstis(d.x, d.z) + 1.3;
-  if (zaidejas.kas !== d || i >= issaugota.moka || d.laukia[i] > 0) return;
+  if (zaidejas.kas !== d || zaidejas.varle > 0 || i >= issaugota.moka || d.laukia[i] > 0) return;
   d.laukia[i] = j.laukia; d.smugis = 1;
   const taikinys = artimiausias(d, 20); if (taikinys && j.id !== 'suolis') d.r = Math.atan2(taikinys.x - d.x, taikinys.z - d.z);
   const aplink = (r, f) => gyviPriesai().filter(p => atstumas(p, d) < r).forEach(f);
@@ -101,7 +101,7 @@ function atnaujinkKova(dt, laikas) {
     s.x += s.vx * dt; s.z += s.vz * dt; s.o.position.set(s.x, aukstis(s.x, s.z) + 1.3, s.z); s.o.rotation.y += dt * 12;
     let baigta = s.t <= 0;
     if (s.savas) { const p = gyviPriesai().find(p => atstumas(p, s) < 1.4); if (p) { baigta = true; if (s.ledas) { p.sustinges = SKAICIAI.ledoSustingdymas; p.soka = false; p.ruosiasi = 0; garsas('smugis'); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, s.spalva, 14); } else zeiskPriesa(p, s.zala); } }
-    else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); baigta = true; }
+    else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); if (s.burtas && zaidejas.skydas <= 0) paverskVarle(); baigta = true; }
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
   for (let i = dulkes.length - 1; i >= 0; i--) {
@@ -109,7 +109,7 @@ function atnaujinkKova(dt, laikas) {
     if (d.t <= 0) { scena.remove(d.o); dulkes.splice(i, 1); }
   }
   if (!kova) return;
-  const mes = zaidejas.kas; kova.t += dt; if (kova.tipas === 'm') return atnaujinkMuzika(dt);
+  const mes = zaidejas.kas; kova.t += dt; if (kova.tipas === 'm') return atnaujinkMuzika(dt); if (kova.tipas === 'r') { laikykRate(mes); return atnaujinkRaganas(dt); }
   laikykRate(mes);
   for (const p of gyviPriesai()) {
     const auka = kova.tipas === 'k' && atstumas(p, mes) > 4 ? karaliene : mes; // puola karalienę arba arti esantį žaidėją

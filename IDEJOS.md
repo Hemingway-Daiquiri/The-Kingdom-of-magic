@@ -87,6 +87,14 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - Kiekviena karalystė prisimena, kas joje padaryta. Širdelės iš visų karalienių tinka visiems lyderiams.
 - Kelionės tikslas: surinkti visų keturių karalienių ženklus 👑.
 
+### Blogio vartai (padaryta)
+
+- ✅ Kelias į Blogio karalystę atsirakina surinkus keturis ženklus 👑.
+- ✅ Blogio vartus saugo piktosios raganos.
+- 💡 Raganos yra trys, skraido ant šluotų ir trumpam paverčia varle. Po dviejų burtų pavargsta ir nusileidžia.
+- 💡 Kovojant galima keistis: lyderis smūgiuoja, kai ragana žemai, drakonas pasiekia ir ore.
+- Nugalėjus raganas, vartai lieka atviri. Už jų stovi tamsos karaliaus pilis, kol kas uždaryta.
+
 ---
 
 ## 3. Karalystės
@@ -229,7 +237,8 @@ Ką parinkome patys 💡
 | **V3. Milžinas su gitara** (padaryta) | Surenki rąstus ir lapus, pasidarai būgnus, laimi muzikos dvikovą, 10 smūgių | išbandyti, 10 |
 | **V4. Kelionės** (padaryta) | Pro stebuklingus vartus keliauji iš vienos karalystės į kitą ir renki karalienių ženklus | išbandyti, 12 |
 | **V4.1. Vėjo karalystė** | Atsiranda penkta karalystė | 14 |
-| **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
+| **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
+| **V5.1. Tamsos karalius** | Tamsos karalius, taikos arba karo pabaiga | 13 |
 
 ---
 
@@ -290,3 +299,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Dešimtas įrašas: ką kuriame toliau
 
 > A (keliones iš vienos karalystės į kitą)
+
+### Vienuoliktas įrašas: ką kuriame toliau
+
+> A (Blogio karalystės vartus su piktosiomis raganomis, kurie atsidaro surinkus keturis ženklus)

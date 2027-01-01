@@ -40,6 +40,11 @@ const SKAICIAI = {
   karalieneiMaisto: 5,        // kiek maisto prašo karalienė
   karalieneiJudesiu: 4,       // kiek judesių turi mokėti drakonas
   sargoPoilsis: 4,            // kiek sekundžių sargas ilsisi tarp smūgių
+  raganosGyvybes: 4,          // kiek gyvybių turi ragana (stipresniam drakonui – daugiau)
+  raganosGreitis: 5,          // kaip greitai ragana skraido
+  raganosPoilsis: 2.8,        // kiek sekundžių ragana ilsisi tarp burtų
+  raganaPavargsta: 3.6,       // kiek sekundžių pavargusi ragana būna žemai
+  varlesLaikas: 2.5,          // kiek sekundžių būname varle
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };
@@ -68,6 +73,9 @@ const KARALYSTES = {
     dangus: 0xbfe6c0, zeme: 0x7cc257, zeme2: 0x4f9a42, jura: 0x3a8fc0,
     drakonas: { kunas: 0x46a63e, pilvas: 0xd9f0a3, sparnai: 0x2f7d34, puosmena: 0xff8cc6 }, suvis: 0xa6e04a }
 };
+
+// Blogio karalystė atskirai: jos negalima pasirinkti pradžioje, todėl ji nematoma karalysčių sąraše (enumerable: false)
+Object.defineProperty(KARALYSTES, 'blogis', { enumerable: false, value: { vardas: 'Blogio', zenklas: '🌑', spalva: '#5b2a86', dangus: 0x3a2a5c, zeme: 0x574a70, zeme2: 0x40355a, jura: 0x6a2aa8, suvis: 0xb05cff } });
 
 // 12 judesių. Eilė svarbi: drakonas mokosi po vieną.
 // laukia: kiek sekundžių reikia palaukti prieš naudojant vėl
