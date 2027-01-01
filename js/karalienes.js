@@ -22,7 +22,7 @@ function kurkKaraliene(kar) {
     for (let i = 0; i < 9; i++) { const a = .95 + i * .55; dalis(galva, 'kug', i % 2 ? l1 : l2, Math.sin(a) * .42, -.55, Math.cos(a) * .42, .17, 1.9, .15, Math.PI); } // plaukai – vijokliai
     for (let i = 0; i < 9; i++) { const a = i * .698; dalis(galva, 'rut', zied[i % 4], Math.sin(a) * .42, .38, Math.cos(a) * .42, .17, .15, .17); }
     const rankos = [-1, 1].map(p => { const r = sanaris(k, .55 * p, 2.6, .1); dalis(r, 'kug', zem, .25 * p, -.45, .2, .14, 1.2, .14, 2.8, 0, .4 * p); dalis(r, 'rut', l2, .42 * p, -.95, .35, .2); return r; });
-    g.userData = { k, galva, rankos }; return g;
+    g.userData = { k, galva, rankos, plastaka: [.42, -.95, .35] }; return g;
   }
   const led = kar === 'ledas', [suk, det, oda, pl] = (led ? [0xe9f7ff, 0x6cc7f5, 0xdcefff, 0xf5fcff] : [0xc22618, 0xffa51f, 0xe8b08c, 0xff6a1a]).map(c => medziaga(c)), puos = medziaga(led ? 0x8fe0ff : 0xffb52e, { emissive: led ? 0x1a6a95 : 0xc24a00 });
   dalis(k, 'kug', suk, 0, 1.4, 0, 1.25, 3, 1.15); dalis(k, 'cil', det, 0, .12, 0, 1.2, .22, 1.1); dalis(k, 'rut', suk, 0, 2.35, 0, .48, .6, .4); dalis(k, 'cil', det, 0, 1.95, 0, .44, .14, .4);
@@ -31,8 +31,8 @@ function kurkKaraliene(kar) {
   const galva = sanaris(k, 0, 3.15, 0); veidas(galva, 0, 0, oda, ak); dalis(galva, 'rut', pl, 0, .08, -.13, .45, .43, .4); for (const p of [-1, 1]) dalis(galva, 'kug', pl, .36 * p, -.55, -.1, .17, 1.5, .2, Math.PI);
   dalis(galva, 'cil', auksas, 0, .36, 0, .36, .12, .36); for (let i = 0; i < 7; i++) { const a = i * .9; dalis(galva, led ? 'kri' : 'kug', puos, Math.sin(a) * .33, led ? .62 : .72, Math.cos(a) * .33, .1, led ? .36 : .6, .1); }
   const rankos = [-1, 1].map(p => { const r = sanaris(k, .5 * p, 2.6, .05); dalis(r, 'cil', suk, .1 * p, -.4, .12, .13, .85, .13, -.25, 0, .2 * p); dalis(r, 'rut', oda, .18 * p, -.85, .25, .14); return r; });
-  dalis(rankos[0], 'cil', auksas, -.2, -.5, .4, .05, 2.3, .05); dalis(rankos[0], led ? 'kri' : 'kug', puos, -.2, .9, .4, .26, led ? .5 : .8, .26);
-  g.userData = { k, galva, rankos }; return g;
+  const nuo = rankos[0].children.length; dalis(rankos[0], 'cil', auksas, -.2, -.5, .4, .05, 2.3, .05); dalis(rankos[0], led ? 'kri' : 'kug', puos, -.2, .9, .4, .26, led ? .5 : .8, .26);
+  g.userData = { k, galva, rankos, plastaka: [.18, -.85, .25], skeptras: skeptroSanaris(rankos[0], nuo, [-.18, -.85, .25]) }; return g;
 }
 
 // Pusiau žuvis, pusiau drakonas, permatomas. Karalienė tokia pat, tik didesnė ir su dantimis
@@ -76,7 +76,7 @@ function kurkKaralienesPasauli(kar) {
     if (kar === 'ledas' || kar === 'ugnis') s.scale.set(1.08, 1.5, 1.08); // jie labai aukšti
     pasaulis.grupe.add(s); pasaulis.kliutys.push({ x, z, r: .5 }); return { o: s, x, z, r: Math.PI, nx: x, nz: z, smugis: 0, eina: 0, laukia: i };
   });
-  const zn = zenklas('👑', 2.2); pasaulis.grupe.add(zn); karaliene = { o, zn, sargai, x: V.x, z: V.z, r: Math.PI, gyv: SKAICIAI.karalienesGyvybes, zalojamas: 0, nera: 0 };
+  const zn = zenklas('👑', 2.2); pasaulis.grupe.add(zn); karaliene = { o, zn, sargai, x: V.x, z: V.z, r: Math.PI, gyv: SKAICIAI.karalienesGyvybes, zalojamas: 0, nera: 0, ...jausmuPradzia() };
 }
 
 // ----- Pokalbis ir prašymai -----
@@ -105,8 +105,9 @@ function kalbekis() {
 function baikPokalbi() { pokalbis = false; $('karaliene').hidden = true; perpiesk(); }
 function ginkKaraliene() { baikPokalbi(); pradekKova('k'); karaliene.gyv = SKAICIAI.karalienesGyvybes; zinute('Apgink karalienę! Sargai tau padės.', 3); }
 
-function zeiskKaraliene() { karaliene.gyv--; karaliene.zalojamas = .3; garsas('oi'); pabirk(karaliene.x, aukstis(karaliene.x, karaliene.z) + 3, karaliene.z, 0xff6fa5, 8); }
+function zeiskKaraliene() { karaliene.krupteli = 1; if (Math.random() < .5) karalieneSako('Ai! Padėkite!'); karaliene.gyv--; karaliene.zalojamas = .3; garsas('oi'); pabirk(karaliene.x, aukstis(karaliene.x, karaliene.z) + 3, karaliene.z, 0xff6fa5, 8); }
 function karalieneApginta() {
+  karaliene.dziaugiasi = JAUSMAI.dziaugiasi; karalieneSako('Ačiū! Jūs mane išgelbėjote!', JAUSMAI.dziaugiasi);
   if (pas.karNr === 2) { pas.karNr = 3; lyderis.gyv = lyderis.maks(); zinute('Karalienė saugi! Ji padovanojo karalystės ženklą 👑 ir širdelę ❤️', 5); } else zinute('Karalienė saugi! 👑', 3); saugok();
 }
 function karalieneDingo() { karaliene.nera = SKAICIAI.karalienesNera; zinute(pasaulis.kar === 'augalai' ? 'Karalienės nebėra, ir dingo visi augalai! Tuoj ji sugrįš.' : 'Karalienė pasislėpė. Tuoj ji sugrįš, ir bandysite dar!', 4.5); perpiesk(); }
@@ -122,10 +123,10 @@ function atnaujinkKaraliene(dt) {
   }
 }
 function rodykKaraliene(dt) {
-  const k = karaliene; if (!k) return; const u = k.o.userData, v = zaidejas.kas, arti = atstumas(v, k) < 14, t = arti ? Math.atan2(v.x - k.x, v.z - k.z) : Math.PI, s = Math.sin(laikas * 1.8);
+  const k = karaliene; if (!k) return; const u = k.o.userData, v = zaidejas.kas, arti = atstumas(v, k) < 14, t = k.baime > .15 && k.nuo ? Math.atan2(k.nuo.x - k.x, k.nuo.z - k.z) + .55 * k.baime : arti ? Math.atan2(v.x - k.x, v.z - k.z) : Math.PI, s = Math.sin(laikas * 1.8);
   k.r += Math.atan2(Math.sin(t - k.r), Math.cos(t - k.r)) * Math.min(1, dt * 3); k.o.rotation.y = k.r; k.o.visible = k.nera <= 0; k.o.scale.setScalar(1 + k.zalojamas * .4);
   u.galva.rotation.z = s * .05; u.k.rotation.z = s * .02; u.rankos && u.rankos.forEach((r, n) => r.rotation.z = (n ? -1 : 1) * s * .07);
-  if (u.vanduo) judinkVandeni(u.vanduo, 0, 0, 0); k.zn.visible = vyksta && !kova && k.nera <= 0 && karalieneLaukia(); k.zn.position.set(k.x, aukstis(k.x, k.z) + 6.6 + Math.sin(laikas * 3) * .25, k.z);
+  if (u.vanduo) judinkVandeni(u.vanduo, 0, 0, 0); rodykJausmus(k, u, dt); k.zn.visible = vyksta && !kova && k.nera <= 0 && karalieneLaukia(); k.zn.position.set(k.x, aukstis(k.x, k.z) + 6.6 + Math.sin(laikas * 3) * .25, k.z);
   k.sargai.forEach((g, n) => { g.o.position.set(g.x, aukstis(g.x, g.z), g.z); g.o.rotation.y = g.r; if (g.o.userData.rusis === 'l') judink(g.o, laikas + n * .2, g.eina, g.smugis, false); else if (g.o.userData.rusis === 'j') judinkZioga(g.o, n, g.eina, g.smugis); else judinkVandeni(g.o, n, g.eina, g.smugis); });
   const kiek = pasaulis.kar === 'augalai' && k.nera > 0 ? 0 : 1; k.augimas = (k.augimas ?? 1) + (kiek - (k.augimas ?? 1)) * Math.min(1, dt * 2.5); if (Math.abs(k.augimas - kiek) < .003) k.augimas = kiek;
   if (pasaulis.kar === 'augalai') for (const a of pasaulis.augmenija) { a.scale.y = Math.max(.01, k.augimas); a.position.y = -6 * (1 - k.augimas); a.visible = k.augimas > .01; } // be karalienės dingsta augalai

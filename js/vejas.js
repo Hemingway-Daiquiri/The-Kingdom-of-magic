@@ -37,7 +37,7 @@ function kurkDebesuKaraliu() {
   for (const p of [-1, 1]) { dalis(galva, 'rut', ak, .2 * p, .1, .47, .08, .1, .06); dalis(galva, 'rut', d2, .21 * p, .28, .46, .15, .06, .08, 0, 0, -.2 * p); dalis(galva, 'rut', roz, .36 * p, -.06, .41, .09); } dalis(galva, 'rut', roz, 0, -.03, .55, .09);
   dalis(galva, 'cil', auk, 0, .45, 0, .44, .16, .44); for (let i = 0; i < 7; i++) { const a = i * .8976; dalis(galva, 'kug', auk, Math.sin(a) * .4, .7, Math.cos(a) * .4, .1, .4, .1); dalis(galva, 'rut', d1, Math.sin(a) * .4, .92, Math.cos(a) * .4, .1); }
   const rankos = [-1, 1].map(p => { const r = sanaris(k, .8 * p, 2, .15); debesis(r, d2, [[.15 * p, -.15, .1, .32], [.28 * p, -.45, .25, .27]]); dalis(r, 'rut', d1, .34 * p, -.75, .42, .24); return r; });
-  dalis(rankos[0], 'cil', auk, -.36, -.4, .5, .05, 2.3, .05); dalis(rankos[0], new THREE.TorusGeometry(1, .22, 6, 18, 5), d3, -.36, .95, .5, .3); g.userData = { k, galva, rankos }; return g;
+  const nuo = rankos[0].children.length; dalis(rankos[0], 'cil', auk, -.36, -.4, .5, .05, 2.3, .05); dalis(rankos[0], new THREE.TorusGeometry(1, .22, 6, 18, 5), d3, -.36, .95, .5, .3); g.userData = { k, galva, rankos, plastaka: [.34, -.75, .42], skeptras: skeptroSanaris(rankos[0], nuo, [-.34, -.75, .42]) }; return g;
 }
 // Sargas: debesis, ant kurio sėdi vėjo žiogas
 function kurkZioga() {
