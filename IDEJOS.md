@@ -474,3 +474,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > mini map dar reikia, kad oreantuotis kur esu
 
 (Padaryta: ✅ 97 savos ikonos visur, kur buvo įprasti ženkliukai. ✅ Puolama karalienė bijo, pritupia, dreba, dengiasi rankomis ir prašo pagalbos, o apginta džiaugiasi ir padėkoja. ✅ Kai stovime, visi gyvūnai ir drakonas turi ką veikti. ✅ Kampe yra mažas žemėlapis; paspaudus arba su klavišu Z jis padidėja. 💡 Ikonų išvaizdą, karalienės žodžius ir gyvūnų užsiėmimus parinko Claude. Kiškis dabar slepiasi ne visada, kai stovime, o tik kartais.)
+
+### Trisdešimt pirmas įrašas: žemėlapis juda kartu
+
+> mini map blogas. aš turiu būti jo centre ir kai judu tada juda ir mini map. kad matyčiau kas aplink mane. Dabar jis yra keistai suspaustas ir fixuotai matosi tik karalienės ir kovų žiedai
+
+(Padaryta: ✅ mažame žemėlapyje mes visada viduryje, o aplinka slenka ir sukasi kartu. 💡 Kiek aplink matome ir kad tolimas tikslas rodomas prie krašto, parinko Claude. Visa karalystė matoma tik padidinus.)
