@@ -44,7 +44,7 @@ function kurkKolibri() {
 
 // greitis – kaip greitai neša; skrenda – kaip aukštai (0 – bėga žeme); balnas – kaip aukštai sėdi lyderis
 const ZIRGAI = {
-  ledas: { kurk: () => kurkLape(), zenklas: '🦊', greitis: SKAICIAI.arklioGreitis, skrenda: 0, balnas: .72, zn: 3.8, uzduotis: 'Sniege bėgioja didelė mėlyna lapė. Prieik prie jos! 🦊', radai: 'Mėlynoji lapė nori su tavimi draugauti! Galite joti. 🦊', joja: 'Jojam ant lapės! 🦊' },
+  ledas: { kurk: () => kurkLape(), zenklas: '🐺', greitis: SKAICIAI.arklioGreitis, skrenda: 0, balnas: .72, zn: 3.8, uzduotis: 'Sniege bėgioja didelė mėlyna lapė. Prieik prie jos! 🐺', radai: 'Mėlynoji lapė nori su tavimi draugauti! Galite joti. 🐺', joja: 'Jojam ant lapės! 🐺' },
   ugnis: { kurk: () => kurkAlpaka(), zenklas: '🦙', greitis: SKAICIAI.alpakosGreitis, skrenda: 0, balnas: 1.15, zn: 4.4, uzduotis: 'Tarp ugnikalnių vaikšto deganti alpaka. Prieik prie jos! 🦙', radai: 'Ugnies alpaka dega, bet draugų nenudegina! Galite joti. 🦙🔥', joja: 'Alpaka lekia kaip liepsna! 🦙🔥' },
   vanduo: { kurk: () => kurkRykli(), zenklas: '🦈', plaukia: 1, greitis: SKAICIAI.ryklioGreitis, skrenda: SKAICIAI.ryklioAukstis, balnas: 1, zn: 3.6, uzduotis: 'Tarp koralų plaukioja ryklys. Nebijok, priplauk prie jo! 🦈', radai: 'Ryklys geras! Jis nori tave pavėžinti. 🦈', joja: 'Plaukiam ant ryklio! 🦈' },
   augalai: { kurk: () => kurkKolibri(), zenklas: '🐦', greitis: SKAICIAI.kolibrioGreitis, skrenda: SKAICIAI.kolibrioAukstis, balnas: .95, zn: 4, uzduotis: 'Pievoje sparnais plazdena didelis kolibris. Prieik prie jo! 🐦', radai: 'Didelis kolibris nori tave paskraidinti! 🐦', joja: 'Skrendam ant kolibrio! 🐦' },

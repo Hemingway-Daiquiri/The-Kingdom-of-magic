@@ -135,8 +135,9 @@ function kurkPasauli(kar) {
 
 function zenklas(tekstas, dydis) { // ore kabantis paveikslėlis
   const c = document.createElement('canvas'); c.width = c.height = 128; const t = c.getContext('2d');
-  t.font = '96px sans-serif'; t.textAlign = 'center'; t.textBaseline = 'middle'; t.fillText(tekstas, 64, 70);
-  const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); o.scale.setScalar(dydis); return o;
+  const pav = new THREE.CanvasTexture(c), piesk = () => { t.clearRect(0, 0, 128, 128); t.font = `104px "${IKONU_SRIFTAS}", sans-serif`; t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.fillText(tekstas, 64, 99); pav.needsUpdate = true; }; pav.colorSpace = THREE.SRGBColorSpace;
+  piesk(); if (!ikonosYra) PAVEIKSLELIAI.push(piesk);
+  const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: pav, transparent: true })); o.scale.setScalar(dydis); return o;
 }
 
 // Sustabdo prie medžių, uolų ir karalystės krašto
