@@ -3,11 +3,11 @@
 const BUDAI = {
   drakonas:    { greitis: 8,   pagreitis: 11, posukis: 2.6, storis: .9, nugara: .6,  sonas: 3.2, delsia: .7, puse: 1,  klaidzioja: 0 },
   lyderis:     { greitis: 7.5, pagreitis: 20, posukis: 6,   storis: .5, nugara: 1.5, sonas: 2.6, delsia: .4, puse: 1,  klaidzioja: 0 },
-  kiskis:      { greitis: 9.5, pagreitis: 26, posukis: 7,   storis: .4, nugara: -1,  sonas: 2.6, delsia: .25, puse: -1, klaidzioja: 0 },
-  zudikas:     { greitis: 7.6, pagreitis: 8,  posukis: 3,   storis: .8, nugara: 3.4, sonas: 2,   delsia: 1.1, puse: -1, klaidzioja: 0 },
-  arklys:      { greitis: 9,   pagreitis: 12, posukis: 2.9, storis: .8, nugara: 1.8, sonas: 4.8, delsia: .9, puse: -1, klaidzioja: 1 },
-  draugelis:   { greitis: 8.5, pagreitis: 18, posukis: 5,   storis: .5, nugara: 1,   sonas: 2.7, delsia: .5, puse: -1, klaidzioja: 1 },
-  milziniukas: { greitis: 7.8, pagreitis: 9,  posukis: 3.4, storis: .6, nugara: 2.8, sonas: 2.2, delsia: 1,  puse: -1, klaidzioja: 1 },
+  kiskis:      { greitis: 9.5, pagreitis: 26, posukis: 7,   storis: .4, nugara: -1,  sonas: 2.6, delsia: .25, puse: -1 },
+  zudikas:     { greitis: 7.6, pagreitis: 8,  posukis: 3,   storis: .8, nugara: 3.4, sonas: 2,   delsia: 1.1, puse: -1 },
+  arklys:      { greitis: 9,   pagreitis: 12, posukis: 2.9, storis: .8, nugara: 1.8, sonas: 4.8, delsia: .9, puse: -1 },
+  draugelis:   { greitis: 8.5, pagreitis: 18, posukis: 5,   storis: .5, nugara: 1,   sonas: 2.7, delsia: .5, puse: -1 },
+  milziniukas: { greitis: 7.8, pagreitis: 9,  posukis: 3.4, storis: .6, nugara: 2.8, sonas: 2.2, delsia: 1,  puse: -1 },
   mazylis:     { greitis: 8,   pagreitis: 14, posukis: 5,   storis: .4, nugara: 2.6, sonas: .8,  delsia: .8, puse: 1,  klaidzioja: 1 }
 };
 const takas = [], palyda = new Set(), kampu = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -57,14 +57,9 @@ function palydi(v, kas, dt, mastas = 1) {
   const sonas = (B.sonas + Math.sin(laikas * .5 + v.faze) * .6) * mastas, s = Math.sin(v.kr), c = Math.cos(v.kr), vieta = p => ({ x: vd.x - s * B.nugara - c * sonas * p, z: vd.z - c * B.nugara + s * sonas * p });
   if (atstumas(v, vieta(-v.puse)) + 2.5 < atstumas(v, vieta(v.puse))) v.puse *= -1; // lieka toje pusėje, kuri arčiau, o ne bėga aplink mus
   let t = vieta(v.puse);
-  if (vadoGreitis < .6) { // mums sustojus, sustoja kur patogu, o nusibodus pasivaikšto
-    const iki = atstumas(v, t); v.ilsisi2 = (v.ilsisi2 || 0) + dt;
-    if (d < 3 + B.sonas * mastas && d > 1.1 + B.storis * mastas || iki < 1) {
-      if (!B.klaidzioja) return juda(v, v, 0, dt, B);
-      if (!v.smalsu || atstumas(v, v.smalsu) < .8 || v.smalsu.iki < laikas) { if (v.ilsisi2 < 3 + v.faze * .6) return juda(v, v, 0, dt, B); v.ilsisi2 = 0; const a = Math.random() * 6.283, R = 2.6 + Math.random() * 2.4 * mastas; v.smalsu = { x: vd.x + Math.sin(a) * R, z: vd.z + Math.cos(a) * R, iki: laikas + 4 }; }
-      return juda(v, v.smalsu, 2, dt, B);
-    }
-  } else { v.smalsu = null; v.ilsisi2 = 0; }
+  if (vadoGreitis < .6) { // mums sustojus, sustoja kur patogu ir užsiima savo reikalais (js/veiklos.js)
+    if ((v.veikla || d < 3 + B.sonas * mastas && d > 1.1 + B.storis * mastas || atstumas(v, t) < 1) && uzsiima(v, kas, dt)) return;
+  } else if (v.veikla || v.pertrauka !== undefined) { v.veikla = null; v.pertrauka = undefined; }
   const iki = atstumas(v, t);
   if (iki > 2 && !matoKelia(v, t, B.storis * .7)) { // tiesiai neprieis: renkasi vėliausią mūsų pėdą, iki kurios kelias laisvas
     for (let i = takas.length - 1; i >= 0; i -= 2) if (atstumas(v, takas[i]) > .8 && matoKelia(v, takas[i], B.storis * .7)) { t = takas[i]; break; }

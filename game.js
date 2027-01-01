@@ -252,7 +252,7 @@ function zingsnis(dt) {
 
 const drakonoDydis = () => kar === 'vejas' ? .95 + .45 * issaugota.moka / JUDESIAI.length : .6 + .8 * issaugota.moka / JUDESIAI.length; // drakonas auga mokydamasis
 function rodykVeikejus(dt) {
-  const dyd = drakonoDydis();
+  const dyd = drakonoDydis(); nuimkPozas();
   drakonas.aukstai = (drakonas.aukstai || 0) + ((zaidejas.joja === 'p' ? SKAICIAI.skridimoAukstis : zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 ? 3.4 : 0) - (drakonas.aukstai || 0)) * Math.min(1, dt * 4);
   for (const v of [lyderis, drakonas]) {
     const d = v === drakonas, ore = d && (zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 || zaidejas.joja === 'p'); v.o.position.set(v.x, aukstis(v.x, v.z) + (d ? drakonas.aukstai : 0), v.z); v.o.rotation.y = v.r + (d ? drakonas.sukasi * 6.283 : 0);
@@ -260,7 +260,7 @@ function rodykVeikejus(dt) {
     v.o.visible = !(v === zaidejas.kas && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
   rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
-  for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
+  rodykVeiklas(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
 function rodykKelia() { // geltona rodyklė veda ten, kur reikia
