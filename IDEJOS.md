@@ -95,7 +95,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Ledo drakonas | ✅ Baltas, ant jo auga ledo gabalai arba kristalai | ❓ |
 | Ledo karalienė | ❓ | ✅ Visus prižiūri |
 | Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
-| **Ledo žudikas** (gyvūnėlis) | 💡 Apvalus, mėlynas, su didele dantyta burna ir ledo ragiukais | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
+| **Ledo žudikas** (gyvūnėlis) | ✅ Apvalus, mėlynas, su didele dantyta burna ir ledo ragiukais | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
 | **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, ✅ padeda kaip šuo |
 
 ### 🔥 Ugnies karalystė
@@ -236,3 +236,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Ketvirtas įrašas: ką kuriame toliau
 
 > A (sniego kiškį ir ledo žudiką)
+
+### Penktas įrašas: kaip atrodo ledo žudikas
+
+> A (kaip dabar: apvalus, mėlynas, su didele dantyta burna)
