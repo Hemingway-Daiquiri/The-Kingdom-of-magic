@@ -88,8 +88,8 @@ function kurkLyderi(kar, tamsus, toli) {
     dalis(galva, 'cil', lapas, 0, .22, 0, .52, .08, .52);
     for (let i = 0; i < 6; i++) dalis(galva, 'rut', i % 2 ? lapas : lapas2, Math.cos(i) * .22, .36 + (i % 3) * .07, Math.sin(i) * .22, .2, .18, .2);
   }
-  const kojos = [-1, 1].map(p => { const j = sanaris(k, .2 * p, .7, 0); dalis(j, 'cil', det, 0, -.35, 0, .14, .68, .15); dalis(j, 'rut', det, 0, -.62, .08, .16, .1, .24); return j; });
-  const rankos = [-1, 1].map(p => { const j = sanaris(k, .4 * p, 1.55, 0); dalis(j, 'cil', rubas, 0, -.28, 0, .11, .58, .11); dalis(j, 'rut', oda, 0, -.6, 0, .12); return j; });
+  const kojos = [-1, 1].map(p => { const j = sanaris(k, .2 * p, .7, 0); dalis(j, 'cil', det, 0, -.16, 0, .15, .34, .16); dalis(j, 'rut', det, 0, -.34, 0, .145, .15, .155); dalis(j, 'cil', det, 0, -.51, 0, .135, .32, .145); dalis(j, 'rut', det, 0, -.62, .08, .16, .1, .24); return j; });
+  const rankos = [-1, 1].map(p => { const j = sanaris(k, .4 * p, 1.55, 0); dalis(j, 'cil', rubas, 0, -.14, 0, .115, .3, .115); dalis(j, 'rut', rubas, 0, -.3, 0, .115); dalis(j, 'cil', rubas, 0, -.45, 0, .105, .28, .105); dalis(j, 'rut', oda, 0, -.6, 0, .12); return j; });
   const d = sanaris(rankos[0], 0, -.6, .1); // ginklas
   if (kar === 'augalai' && !tamsus) {
     dalis(d, 'cil', medziaga(0x37a837), 0, 0, .35, .06, 1.9, .06, 1.35);
@@ -101,7 +101,7 @@ function kurkLyderi(kar, tamsus, toli) {
     if (kar === 'ledas') for (let i = 0; i < 3; i++) dalis(sk, 'kub', det, 0, 0, .1, .07, .6, .04, 0, 0, i * 1.047);
     else dalis(sk, kar === 'ugnis' ? 'kug' : 'kri', det, 0, .02, .1, .16, kar === 'ugnis' ? .45 : .25, .05);
   }
-  g.userData = { rusis: 'l', k, galva, kojos, rankos };
+  g.userData = { rusis: 'l', k, galva, kojos, rankos, keliai: sulenk(kojos, -.35), alkunes: sulenk(rankos, -.31) };
   return g;
 }
 
@@ -118,7 +118,6 @@ function judink(o, laikas, ejimas, smugis, ore) {
     u.uodega.forEach((n, i) => n.rotation.y = Math.sin(laikas * (2.5 + ejimas * 4) - i * .6) * .22);
     u.k.rotation.x = u.polinkis + (smugis > 0 ? -Math.sin(smugis * Math.PI) * .45 : 0);
   } else {
-    u.kojos[0].rotation.x = s; u.kojos[1].rotation.x = -s;
-    u.rankos[0].rotation.x = smugis > 0 ? -2.5 * Math.sin(smugis * Math.PI) : -s * .8 - .15; u.rankos[1].rotation.x = s * .6 - .25;
+    zmogausEisena(u, f, ejimas, smugis);
   }
 }

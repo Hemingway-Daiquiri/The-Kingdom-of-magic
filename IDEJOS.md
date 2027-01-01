@@ -422,3 +422,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > keturkojai gyvųnai bėga kaip du sujungti dvikojai. Kaip kad žmogus eitu.
 
 (Padaryta: ✅ keturkojai lėtai eina žingsniu, greitai bėga šuoliais ir lenkia kelius.)
+
+### Dvidešimt penktas įrašas: veidai ir bėgimas
+
+> ledo tik geresnė grafika, tačiau baisiai atrodo veidai. Ir jie pas visus dar yra vienodi. Padaryk kad kareiviai būtų skirtingais veidais. Rūstūs ir susikaupę. Karalienė turi būti su moterišku gražiu veidu. Mano lyderio veidas turi būti grąžesnis.
+
+> zuikio ir ledo žudiko kojos nejuda kai jie šokinėja arba bėga. jas reikia sutvarkyti. lyderio bėgimas tiesiomis kojomis irgi nerealus.
+
+(Padaryta: ✅ lyderio ir karalienės veidai gražesni, šeši skirtingi rūstūs kareivių veidai, lyderis bėga lenkdamas kelius ir alkūnes, kiškis šokinėja kojomis, žudikas trypia. 💡 Kareivių bruožus parinko Claude.)

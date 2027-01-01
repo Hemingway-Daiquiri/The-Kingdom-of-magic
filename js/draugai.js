@@ -86,10 +86,11 @@ function atnaujinkDraugus(dt) {
 function rodykDraugus() {
   if (!draugai) return; const { kiskis: k, zudikas: z } = draugai;
   for (const d of [k, z]) { d.o.position.set(d.x, aukstis(d.x, d.z), d.z); d.o.rotation.y = d.r; }
-  let u = k.o.userData; const s = k.slepiasi, suolis = Math.abs(Math.sin(laikas * 9)) * k.eina; // pasislėpęs atrodo kaip ištiškęs sniegas
-  k.o.scale.set(1 + s * 1.1, 1 - s * .84, 1 + s * .7); u.k.position.y = suolis * .55; u.k.rotation.x = k.smugis > 0 ? .35 + Math.sin(laikas * 25) * .12 : -suolis * .2;
+  let u = k.o.userData; const s = k.slepiasi, fazes = laikas * 2.3 % 1, suolis = Math.sin(fazes * Math.PI) * k.eina; // pasislėpęs atrodo kaip ištiškęs sniegas
+  k.o.scale.set(1 + s * 1.1, 1 - s * .84, 1 + s * .7); u.k.position.y = suolis * .55; u.k.rotation.x = k.smugis > 0 ? .35 + Math.sin(laikas * 25) * .12 : u.pedos ? -Math.sin(fazes * 6.283) * .3 * k.eina : -suolis * .2; if (u.pedos) kiskioSuolis(u, fazes, k.eina);
   u.ausys.forEach((a, n) => { a.rotation.x = -.15 - k.eina * .6 - s * 1.3; a.rotation.z = (n ? -1 : 1) * (.08 + Math.sin(laikas * 3 + n) * .06); });
   u = z.o.userData; const pilnas = .85 + .3 * pas.pilvas / SKAICIAI.zudikoPilvas, m = Math.sin(z.smugis * Math.PI);
   u.pilvas.scale.set(pilnas, pilnas, pilnas); u.burna.scale.set(1 + m * .2, 1 + m * 1.3, 1); u.k.position.y = Math.abs(Math.sin(laikas * 10)) * .14 * z.eina; u.k.rotation.z = Math.sin(laikas * 10) * .1 * z.eina;
   u.rankos.forEach((r, n) => r.rotation.x = Math.sin(laikas * 10 + n * 3.14) * .7 * z.eina - m * 1.5);
+  u.kojos.forEach((j, n) => { const f = laikas * 10 + (n ? 0 : 3.14); j.userData.y = j.userData.y || j.position.y; j.rotation.x = Math.sin(f) * .75 * z.eina; j.position.y = j.userData.y + Math.max(0, -Math.cos(f)) * .2 * z.eina; }); // trypia iš kojos ant kojos
 }

@@ -10,10 +10,10 @@ function kurkVejoLydere() {
   const galva = sanaris(k, 0, 1.98, 0); dalis(galva, 'rut', oda, 0, 0, 0, .34); dalis(galva, 'rut', pl, 0, .07, -.1, .37, .35, .33); for (const p of [-1, 1]) { dalis(galva, 'rut', ak, .12 * p, .02, .32, .055); dalis(galva, 'rut', roz, .2 * p, -.09, .27, .05); dalis(galva, 'rut', pl, .3 * p, -.12, .04, .1, .32, .14); }
   const kep = sanaris(galva, .07, .3, -.03); kep.rotation.z = -.22; dalis(kep, 'cil', deb, 0, -.03, 0, .33, .08, .33); dalis(kep, 'rut', deb, .07, .08, 0, .5, .15, .47); dalis(kep, 'cil', deb, .07, .25, 0, .035, .14, .035); // balta beretė
   const plaukai = []; let t = sanaris(galva, 0, -.1, -.3); for (let i = 0; i < 5; i++) { dalis(t, 'rut', pl, 0, -.16, 0, .31 - i * .035, .27, .15); dalis(t, 'rut', pl, .12 * (i % 2 ? 1 : -1), -.2, -.03, .16, .24, .12); plaukai.push(t); t = sanaris(t, 0, -.34, -.02); } dalis(t, 'rut', mel, 0, .02, 0, .15, .07, .13);
-  const kojos = [-1, 1].map(p => { const j = sanaris(k, .18 * p, .7, 0); dalis(j, 'cil', oda, 0, -.3, 0, .1, .6, .1); dalis(j, 'rut', deb, 0, -.6, .06, .17, .13, .22); return j; });
+  const kojos = [-1, 1].map(p => { const j = sanaris(k, .18 * p, .7, 0); dalis(j, 'cil', oda, 0, -.15, 0, .105, .32, .105); dalis(j, 'rut', oda, 0, -.31, 0, .105); dalis(j, 'cil', oda, 0, -.46, 0, .095, .28, .095); dalis(j, 'rut', deb, 0, -.6, .06, .17, .13, .22); return j; });
   const rankos = [-1, 1].map(p => { const j = sanaris(k, .4 * p, 1.55, 0); dalis(j, 'rut', deb, .02 * p, .03, 0, .2, .17, .2); dalis(j, 'cil', rub, 0, -.28, 0, .1, .56, .1); dalis(j, 'rut', oda, 0, -.6, 0, .11); return j; });
   const d = sanaris(rankos[0], 0, -.6, .1); dalis(d, 'cil', medziaga(0xc98a4a), 0, 0, .4, .05, 1.5, .05, 1.5); dalis(d, 'cil', medziaga(0xffd34d), 0, .05, 1.15, .08, .16, .08, 1.5); dalis(d, 'kug', medziaga(0x7fb4ff, { emissive: 0x1a4a9a }), 0, .07, 1.45, .12, .5, .12, 1.5); // didelis teptukas
-  g.userData = { rusis: 'l', k, galva, kojos, rankos, plaukai }; return g;
+  g.userData = { rusis: 'l', k, galva, kojos, rankos, plaukai, keliai: sulenk(kojos, -.32) }; return g;
 }
 
 // Didelis paukštis, padarytas iš vėjo
@@ -106,7 +106,7 @@ const balnas = () => zaidejas.joja === 'p' ? drakonas.aukstai + (kar === 'vejas'
 function rodykVeja() {
   const u = lyderis.o && lyderis.o.userData; if (!u) return; const j = zaidejas.joja;
   if (kar !== 'vejas') drakonas.o.userData.k.children.forEach(n => { if (n.isMesh && Math.abs(n.position.x) < .05 && n.position.y > 1.45 && n.position.z > -.3 && n.position.z < .8) n.visible = j !== 'p'; }); // atlaisvina vietą balnui
-  if (j) { lyderis.o.position.y += balnas() - ((u.klubas || .72) - .72) + (j !== 'a' ? 0 : arklys.D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : arklys.o.userData.k.position.y); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = -.9); } else u.kojos.forEach(n => n.rotation.z = 0);
+  if (j) { lyderis.o.position.y += balnas() - ((u.klubas || .72) - .72) + (j !== 'a' ? 0 : arklys.D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : arklys.o.userData.k.position.y); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = u.alkunes ? -.6 : -.9); if (u.keliai) { u.keliai.forEach(n => n.rotation.x = .75); u.k.rotation.x = .06; u.k.rotation.y = 0; } if (u.alkunes) u.alkunes.forEach(n => n.rotation.x = -.5); } else u.kojos.forEach(n => n.rotation.z = 0);
   if (u.plaukai) u.plaukai.forEach((p, i) => { p.rotation.x = (i ? .05 : .16) + (lyderis.eina * (j === 'p' ? .2 : .13)) + Math.sin(laikas * 4 - i * .7) * .05; p.rotation.z = Math.sin(laikas * 2.3 - i * .6) * .07; });
   laukiniai.forEach((o, i) => { const a = laikas * (.13 + i * .02) + i * 1.6, R = 30 + i * 8; o.position.set(Math.sin(a) * R, 15 + i * 2.5 + Math.sin(laikas + i), Math.cos(a) * R); o.rotation.y = a + 1.571; judink(o, laikas * .45 + i, 0, 0, true); });
   malunai.forEach((s, i) => s.rotation.z = laikas * (.8 + i * .1)); rodykZirga();

@@ -13,3 +13,19 @@ function eisena(u, laikas, eina, mastas = 1) {
   });
   u.k.position.y = ((1 + Math.cos((F - .87) * T)) * .1 * b + Math.abs(Math.sin(F * T)) * .03 * (1 - b)) * w * mastas + Math.sin(laikas * 2.2) * .012; u.k.rotation.x = u.polinkis;
 }
+const kreive = (T, x) => { let i = 1; while (i < T.length - 1 && x > T[i][0]) i++; const [a, v] = T[i - 1], [b, w] = T[i]; return v + (w - v) * sklandu((x - a) / (b - a)); };
+
+// Žmogus: bėgdamas lenkia kelius ir alkūnes, kulnai kyla atgal, kūnas palinksta pirmyn
+function zmogausEisena(u, f, e, smugis) {
+  const lenkia = !!u.keliai;
+  u.kojos.forEach((j, i) => { const F = f + i * Math.PI, zengia = Math.max(0, -Math.cos(F + .45)); j.rotation.x = (Math.sin(F) * (lenkia ? .68 : .75) - (lenkia ? .2 : 0)) * e; if (lenkia) u.keliai[i].rotation.x = (.16 + zengia * 1.55) * e; });
+  const s = Math.sin(f); u.rankos[0].rotation.x = smugis > 0 ? -2.5 * Math.sin(smugis * Math.PI) : -s * .75 * e - .12 + .1 * e; u.rankos[1].rotation.x = s * .6 * e - .2 + .1 * e;
+  if (u.alkunes) { u.alkunes[0].rotation.x = smugis > 0 ? -.25 : -.1 - (.75 + s * .25) * e; u.alkunes[1].rotation.x = -.15 - (.85 - s * .2) * e; }
+  if (lenkia) { u.k.rotation.x = .13 * e; u.k.rotation.y = s * .07 * e; u.k.position.y = (Math.abs(Math.cos(f)) * .1 - .035) * e + Math.sin(u.kvepuoja = (u.kvepuoja || 0) + .03) * .006; u.galva.rotation.x = -.08 * e; }
+}
+
+// Kiškis: atsispiria užpakalinėmis kojomis, ore jas pritraukia, nusileidžia ant priekinių
+function kiskioSuolis(u, F, e) {
+  const g = kreive([[0, -.45], [.22, 1], [.45, .75], [.85, -.95], [1, -.45]], F), p = kreive([[0, 0], [.22, 1.15], [.45, .95], [.85, .3], [1, 0]], F), a = kreive([[0, .35], [.2, 1], [.5, .6], [.85, -.9], [1, .35]], F);
+  u.galines.forEach(j => j.rotation.x = g * e); u.pedos.forEach(j => j.rotation.x = p * e); u.kojos.forEach((j, i) => j.rotation.x = (a + (i ? .12 : -.06)) * e);
+}
