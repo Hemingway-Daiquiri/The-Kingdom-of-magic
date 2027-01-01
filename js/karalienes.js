@@ -68,7 +68,7 @@ function kurkSosta(kar, g) { if (grazu(kar)) return kurkLedoSosta(g);
 }
 
 function kurkKaralienesPasauli(kar) {
-  karaliene = null; if (!arKaralyste(kar)) return;
+  karaliene = pilaite = null; if (!arKaralyste(kar)) return; kurkPilaite(kar);
   const V = KARALIENES_VIETA, y = aukstis(V.x, V.z), sostas = new THREE.Group(); sostas.position.set(V.x, y, V.z); sostas.rotation.y = Math.PI; kurkSosta(kar, sostas); pasaulis.grupe.add(sostas);
   const o = kurkKaraliene(kar); o.position.set(V.x, y + .55, V.z); pasaulis.grupe.add(o); pasaulis.kliutys.push({ x: V.x, z: V.z, r: 2.6 });
   const sargai = [-1.25, -.55, .55, 1.25].map((a, i) => {
@@ -131,6 +131,6 @@ function rodykKaraliene(dt) {
   if (pasaulis.kar === 'augalai') for (const a of pasaulis.augmenija) { a.scale.y = Math.max(.01, k.augimas); a.position.y = -6 * (1 - k.augimas); a.visible = k.augimas > .01; } // be karalienės dingsta augalai
 }
 function judinkVandeni(o, n, eina, smugis) {
-  const u = o.userData, f = laikas * (3 + eina * 7) + n; u.uod.rotation.y = Math.sin(f) * .5; u.k.rotation.x = smugis > 0 ? Math.sin(smugis * Math.PI) * .6 : 0;
+  const u = o.userData, f = ritmas(u, 'uodega', laikas, 3 + eina * 7) + n; u.uod.rotation.y = Math.sin(f) * .5; u.k.rotation.x = smugis > 0 ? Math.sin(smugis * Math.PI) * .6 : 0;
   if (u.rusis === 'z') { u.k.position.y = 1.5 + Math.sin(laikas * 2.5 + n) * .2; const p = .3 + Math.sin(laikas * 11 + n) * .6; u.sparnai[0].rotation.z = -p; u.sparnai[1].rotation.z = p; } else { u.k.position.y = .25 + Math.sin(laikas * 2 + n) * .1; u.rankos.forEach((r, i) => r.rotation.z = (i ? 1 : -1) * Math.sin(f) * .25); }
 }

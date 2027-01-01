@@ -442,3 +442,13 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > kai judu su savo pagrindiniu žaidėju, tai keičiant kryptis visi aplinkiniai gyvūnai vienodai keičia jas kartu su manimi, tai neatrodo tikroviška, jie turi turėti savo judėjimo inertiškumą. Ir gebėti neužstrigti už žemėlapio objektų.
 
 (Padaryta: ✅ kiekvienas gyvūnas juda savaip ir apeina kliūtis. 💡 Kiekvieno greitį ir būdą parinko Claude.)
+
+### Dvidešimt aštuntas įrašas: pilaitės ir pataisymai
+
+> Karalienėms reikia pilaitės, kad nebūtų jos tiesiog atvirame lauke.
+
+> Ledo lapėj trūksta akių. Ir pagrindiniame menu lange jai ant nugaros kažkokia figūra iš geltonų ir oranžinių detalių
+
+> Kai drakonas baigė, tai labai dažnai jos sparnai vibruoja lyg kažkas negerai ar kažkas stringa
+
+(Padaryta: ✅ kiekviena karalienė gyvena savo pilaitėje. 💡 Iš ko pastatytos pilaitės, parinko Claude: ledo luitai, bazaltas su lava, smiltainis su kriauklėmis, rąstai su lapais, debesėliai. Pataisytos lapės akys, drakono sparnai ir užsilikusios žiežirbos.)

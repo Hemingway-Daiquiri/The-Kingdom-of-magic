@@ -42,13 +42,13 @@ normal = normalize(normal + zM * zD * zK.y * (1. - zS * .6));`).replace('#includ
 
 // ----- Kailis: daug plonų sluoksnių su plaukeliais -----
 const KAILIAI = [];
-function kailiuk(g, kaulai, geo, { ilgis = .07, sluoksniu = 9, tankis = 46, svyra = .5, spalva = 0xffffff, minkstas = 1, toli = 15 } = {}) {
-  if (matchMedia('(pointer: coarse)').matches) sluoksniu = Math.ceil(sluoksniu * .6); const sk = new THREE.Skeleton(kaulai), ob = []; g.updateMatrixWorld(true); // telefone plaukelių sluoksnių mažiau
+function kailiuk(g, kaulai, geo, { ilgis = .07, sluoksniu = 9, tankis = 46, svyra = .5, spalva = 0xffffff, minkstas = 1, toli = 15, plika = [] } = {}) {
+  if (matchMedia('(pointer: coarse)').matches) sluoksniu = Math.ceil(sluoksniu * .6); const sk = new THREE.Skeleton(kaulai), ob = [], zb = [0, 1, 2, 3].map(i => new THREE.Vector4(...(plika[i] || [0, 99, 0, .1]))); // plika – kur plaukeliai trumpi (akys, nosis) g.updateMatrixWorld(true); // telefone plaukelių sluoksnių mažiau
   for (let i = 1; i <= sluoksniu; i++) { const s = i / sluoksniu, m = new THREE.MeshStandardMaterial({ color: spalva, vertexColors: true, roughness: .9, envMapIntensity: .55 });
-    m.onBeforeCompile = h => { h.uniforms.zs = { value: new THREE.Vector4(s, ilgis, tankis, svyra) };
-      h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; uniform vec4 zs;').replace('#include <begin_vertex>', '#include <begin_vertex>\nzP = position; zN = normal; transformed += normalize(normal + vec3(0., -zs.w * zs.x, -zs.w * .8 * zs.x)) * zs.y * zs.x;');
-      h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; uniform vec4 zs; float zh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }').replace('#include <color_fragment>', `#include <color_fragment>
-vec3 zq = zP * zs.z, zi = floor(zq), zf = fract(zq) - .5, zo = normalize(zN); zf -= dot(zf, zo) * zo; float zr = zh(zi); if (zr < zs.x * .92 || length(zf) > .62 * (1.08 - zs.x * zs.x)) discard; diffuseColor.rgb *= mix(.5, 1.12, zs.x) * (.84 + zr * .28);`); };
+    m.onBeforeCompile = h => { h.uniforms.zs = { value: new THREE.Vector4(s, ilgis, tankis, svyra) }; h.uniforms.zb = { value: zb };
+      h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; varying float zl; uniform vec4 zs, zb[4];').replace('#include <begin_vertex>', '#include <begin_vertex>\nzP = position; zN = normal; zl = 1.; for (int i = 0; i < 4; i++) zl = min(zl, smoothstep(zb[i].w * .7, zb[i].w * 1.7, distance(position, zb[i].xyz))); transformed += normalize(normal + vec3(0., -zs.w * zs.x, -zs.w * .8 * zs.x)) * zs.y * zs.x * (.06 + .94 * zl);');
+      h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; varying float zl; uniform vec4 zs; float zh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }').replace('#include <color_fragment>', `#include <color_fragment>
+vec3 zq = zP * zs.z, zi = floor(zq), zf = fract(zq) - .5, zo = normalize(zN); zf -= dot(zf, zo) * zo; float zr = zh(zi); if (zl < .04 || zr < zs.x * .92 || length(zf) > .62 * (1.08 - zs.x * zs.x)) discard; diffuseColor.rgb *= mix(.5, 1.12, zs.x) * (.84 + zr * .28);`); };
     m.customProgramCacheKey = () => 'kailis'; const o = new THREE.SkinnedMesh(geo, m); o.frustumCulled = false; o.receiveShadow = true; g.add(o); o.updateMatrixWorld(true); o.bind(sk, o.matrixWorld); ob.push(o); }
   KAILIAI.push({ g, ob, toli });
 }

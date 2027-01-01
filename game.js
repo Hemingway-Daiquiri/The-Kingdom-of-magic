@@ -19,6 +19,7 @@ const rodykle = new THREE.Group(); dalis(rodykle, 'kug', new THREE.MeshBasicMate
 function paruosk(k) {
   zaidejas.joja = ''; kar = k; issaugota = gauk(k); document.documentElement.style.setProperty('--spalva', KARALYSTES[k].spalva);
   if (lyderis.o) scena.remove(lyderis.o, drakonas.o);
+  for (const d of dulkes.splice(0)) scena.remove(d.o); // kad iš kitos karalystės neliktų žiežirbų
   pastatykKaralyste(k);
   Object.assign(lyderis, { o: kurkLyderi(k), x: 0, z: 0, r: 0, gyv: 0, smugis: 0, zalojamas: 0, eina: 0 });
   Object.assign(drakonas, { o: kurkDrakona(k), x: 2.6, z: .3, r: -.2, gyv: 0, smugis: 0, zalojamas: 0, eina: 0, laukia: JUDESIAI.map(() => 0), suolis: 0, sukasi: 0 });
@@ -280,6 +281,7 @@ function rodykKelia() { // geltona rodyklė veda ten, kur reikia
     else if (!i.maistas && i.sotumas < 75) t = pasaulis.maistas.filter(m => m.laukia <= 0).sort((a, b) => atstumas(a, v) - atstumas(b, v))[0];
     else if (i.moka >= 2 && !i.lygis.d) t = ARENOS.d; else if (i.moka >= 2 && !i.lygis.l) t = ARENOS.l;
   }
+  if (t && t === karaliene && uzSienos(v)) t = pilaitesVartai(); // pirma veda prie pilaitės vartų
   rodykle.visible = !!t && atstumas(t, v) > 3; if (!rodykle.visible) return;
   const a = Math.atan2(t.x - v.x, t.z - v.z), x = v.x + Math.sin(a) * 2.4, z = v.z + Math.cos(a) * 2.4; rodykle.position.set(x, aukstis(x, z) + .5, z); rodykle.rotation.y = a;
 }
@@ -300,8 +302,8 @@ function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
 }
 function kadras(t) {
   requestAnimationFrame(kadras); const dt = Math.min(.05, (t - pries) / 1000 || 0); pries = t;
-  if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else laikas += dt;
-  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
+  if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else { laikas += dt; atnaujinkDulkes(dt); }
+  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
 }
 
 // ----- Klaviatūra, pelė ir lietimas -----

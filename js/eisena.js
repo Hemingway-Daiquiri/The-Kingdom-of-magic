@@ -3,6 +3,8 @@ const SUOLIAI = [.5, .62, 0, .12], ZINGSNIAI = [.25, .75, 0, .5]; // kada kuri k
 function sulenk(kojos, y) { // kojos apačią prikabina prie kelio
   return kojos.map(j => { const apacia = j.children.filter(c => c.position.y < y), s = sanaris(j, 0, y, 0); for (const c of apacia) { c.position.y -= y; s.add(c); } return s; });
 }
+// Sparnų, uodegos ir panašių judesių laikrodis: keičiantis greičiui judesys tik paspartėja, bet nešokčioja
+function ritmas(u, vardas, laikas, greitis) { const R = u.ritmai = u.ritmai || {}, q = R[vardas] = R[vardas] || { t: laikas, f: laikas % 6.283 }; q.f += Math.min(.1, Math.max(0, laikas - q.t)) * greitis; q.t = laikas; return q.f; }
 function eisena(u, laikas, eina, mastas = 1) {
   const dt = Math.min(.1, Math.max(0, laikas - (u.buvo === undefined ? laikas : u.buvo))), b = sklandu((eina - .45) / .4), w = Math.min(1, eina * 2); u.buvo = laikas; u.faze = ((u.faze || 0) + dt * (1.4 + b)) % 1;
   const F = u.faze, T = 6.2832, D = .62 - .26 * b, A = .4 + .32 * b, g = Math.cos(F * T) * .11 * b * w * mastas, vietos = u.vietos = u.vietos || u.kojos.map(j => j.position.z); u.polinkis = -.1 * Math.sin(F * T) * b * w;

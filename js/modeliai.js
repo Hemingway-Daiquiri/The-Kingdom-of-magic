@@ -113,9 +113,9 @@ function judink(o, laikas, ejimas, smugis, ore) {
   if (u.rusis === 'd') {
     const ketur = u.kojos.length === 4; if (ketur && !ore) eisena(u, laikas, ejimas); else { u.kojos.forEach((n, i) => n.rotation.x = ore ? .9 : (i % 3 ? -s : s)); u.polinkis = 0; if (u.keliai) u.keliai.forEach(n => n.rotation.x = .6); }
     u.galva.rotation.x = -u.polinkis * .8;
-    const pl = ore ? Math.sin(laikas * 15) * .75 : .35 + Math.sin(laikas * (3 + ejimas * 5)) * .15;
+    u.skrenda = (u.skrenda || 0) + ((ore ? 1 : 0) - (u.skrenda || 0)) * .12; const pf = ritmas(u, 'sparnai', laikas, 2.2 + ejimas * 2.3 + u.skrenda * 9), pl = (.35 + Math.sin(pf) * (.12 + ejimas * .05)) * (1 - u.skrenda) + Math.sin(pf) * .75 * u.skrenda;
     u.sparnai[0].rotation.z = -pl; u.sparnai[1].rotation.z = pl;
-    u.uodega.forEach((n, i) => n.rotation.y = Math.sin(laikas * (2.5 + ejimas * 4) - i * .6) * .22);
+    const uf = ritmas(u, 'uodega', laikas, 2.5 + ejimas * 4); u.uodega.forEach((n, i) => n.rotation.y = Math.sin(uf - i * .6) * .22);
     u.k.rotation.x = u.polinkis + (smugis > 0 ? -Math.sin(smugis * Math.PI) * .45 : 0);
   } else {
     zmogausEisena(u, f, ejimas, smugis);

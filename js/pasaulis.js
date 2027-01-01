@@ -11,7 +11,7 @@ if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.m
 
 const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
 const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė augalų karalystėje
-const KARALIENES_VIETA = { x: 0, z: 43 }; // karalienės sostas
+const KARALIENES_VIETA = { x: 0, z: 43, r: 17 }; // karalienės sostas
 const RAGANU_VIETA = { x: 0, z: 13 }; // čia kovojame su raganomis
 const kovosVieta = t => t === 'r' || t === 't' ? RAGANU_VIETA : t === 'k' ? KARALIENES_VIETA : ARENOS[t];
 const pasaulis = { augmenija: [], aikstes: [...Object.values(ARENOS), KARALIENES_VIETA], grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };

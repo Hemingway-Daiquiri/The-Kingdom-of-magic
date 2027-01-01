@@ -95,6 +95,13 @@ function darykJudesi(i) {
   }
 }
 
+function atnaujinkDulkes(dt) {
+  for (let i = dulkes.length - 1; i >= 0; i--) {
+    const d = dulkes[i]; d.t -= dt; d.vy -= 12 * dt; d.o.position.x += d.vx * dt; d.o.position.y += d.vy * dt; d.o.position.z += d.vz * dt;
+    if (d.t <= 0) { scena.remove(d.o); dulkes.splice(i, 1); }
+  }
+}
+
 function atnaujinkKova(dt, laikas) {
   for (let i = suviai.length - 1; i >= 0; i--) {
     const s = suviai[i]; s.t -= dt;
@@ -105,10 +112,7 @@ function atnaujinkKova(dt, laikas) {
     else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); if (s.burtas && zaidejas.skydas <= 0) paverskVarle(); baigta = true; }
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
-  for (let i = dulkes.length - 1; i >= 0; i--) {
-    const d = dulkes[i]; d.t -= dt; d.vy -= 12 * dt; d.o.position.x += d.vx * dt; d.o.position.y += d.vy * dt; d.o.position.z += d.vz * dt;
-    if (d.t <= 0) { scena.remove(d.o); dulkes.splice(i, 1); }
-  }
+  atnaujinkDulkes(dt);
   if (!kova) return;
   const mes = zaidejas.kas, gydo = KARALYSTES[kar].gydo; kova.t += dt;
   if (gydo && Math.floor(kova.t / gydo) > Math.floor((kova.t - dt) / gydo) && mes.gyv > 0 && mes.gyv < mes.maks()) { mes.gyv++; pabirk(mes.x, aukstis(mes.x, mes.z) + 2, mes.z, 0x8fe6ff, 14); } // vanduo gydo
