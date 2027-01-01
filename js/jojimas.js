@@ -64,6 +64,7 @@ function rodykZirga() {
   a.o.position.set(a.x, y + a.aukstai + (D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : 0), a.z); a.o.rotation.y = a.r; if (w.kojos.length === 4) eisena(w, laikas, a.eina);
   if (w.plaukia) { const p = ritmas(w, 'uodega', laikas, 2.5 + a.eina * 5); w.uodega.rotation.y = Math.sin(p) * .4; w.k.rotation.y = Math.sin(p + 1.2) * .07; w.galva.rotation.y = Math.sin(p + 2.2) * .12; if (joja && a.eina > .3 && Math.random() < .12) pabirk(a.x, y + a.aukstai + 1, a.z, 0xbdf3ff, 1, 1.5); }
   else { w.galva.rotation.x = pas.arklys || D.skrenda ? Math.sin(laikas * 1.5) * .07 : .4 + Math.sin(laikas * 2) * .1; w.galva.rotation.x -= (w.polinkis || 0) * .8; w.uodega.rotation.z = D.skrenda ? 0 : Math.sin(laikas * 2.5) * .25; w.uodega.rotation.x = D.skrenda ? Math.sin(laikas * 3) * .08 : .15 + a.eina * .5; }
+  if (kova && a.smugis > 0) w.k.rotation.x = (w.polinkis || 0) + Math.sin(a.smugis * Math.PI) * (pasaulis.kar === 'vejas' ? -.55 : .3); // kandžioja, spardosi
   if (w.sparnai) { const s = .2 + Math.sin(laikas * 34) * .65; w.sparnai.forEach((n, i) => n.rotation.z = i ? s : -s); }
   if (w.liepsnos) w.liepsnos.forEach((l, i) => l.scale.y = (l.userData.h0 = l.userData.h0 || l.scale.y) * (1 + Math.sin(laikas * 11 + i * 2.3) * .2));
   if (vyksta && w.liepsnos && Math.random() < .22) pabirk(a.x, y + 1.9 + Math.random() * .8, a.z, Math.random() < .5 ? 0xffb52e : 0xff5a14, 1, 1.6); // žiežirbos

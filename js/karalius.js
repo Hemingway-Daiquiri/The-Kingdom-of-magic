@@ -83,8 +83,8 @@ function kovosPriesas(o, x, z, gyv, aukstis) {
 }
 function pradekKaraliu() {
   if (kova || !tamsosKaralius) return; baikKaraliausPokalbi(); const V = RAGANU_VIETA; Object.assign(zaidejas, { ore: 0, skydas: 0, slepiasi: 0, varle: 0 }); for (const v of [lyderis, drakonas]) v.gyv = v.maks();
-  const p = Object.assign(kovosPriesas(kurkKaraliu(pas.taika), V.x, V.z + 7, SKAICIAI.karaliausGyvybes + nuotykioJega() * 8 + issaugota.moka, 3.6), { karalius: true, veiksmas: 0, suolis: 0, pavarges: 0, eina: 0, aukstai: 0, kviete: false });
-  Object.assign(zaidejas.kas, { x: V.x, z: V.z - 8, r: 0 }); kova = { tipas: 't', priesai: [p], t: 0 }; tamsosKaralius.klt.r = .01; tamsosKaralius.svente = 0; kameraKampas = 0;
+  const p = Object.assign(kovosPriesas(kurkKaraliu(pas.taika), V.x, V.z + 7, sustiprink(SKAICIAI.karaliausGyvybes + nuotykioJega() * 8 + issaugota.moka, 't'), 3.6), { karalius: true, veiksmas: 0, suolis: 0, pavarges: 0, eina: 0, aukstai: 0, kviete: false });
+  Object.assign(zaidejas.kas, { x: V.x, z: V.z - 8, r: 0 }); kova = { tipas: 't', priesai: [p], t: 0 }; sustatykPadejejus(); tamsosKaralius.klt.r = .01; tamsosKaralius.svente = 0; kameraKampas = 0;
   zinute(pas.taika ? 'Draugiška kova! 💛' : 'Kai karalius pašoka, bėk iš raudono rato!', 3.5); garsas('kova'); perpiesk();
 }
 function karaliausZingsnis(p, dt) {

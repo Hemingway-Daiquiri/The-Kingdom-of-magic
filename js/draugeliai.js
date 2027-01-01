@@ -85,13 +85,14 @@ function atnaujinkDraugeli(dt) {
     else { d.r += dt * 9; d.aukstai = -Math.sin(f * Math.PI) * 2.4; d.eina = 0; if (Math.random() < dt * 14) pabirk(d.x, aukstis(d.x, d.z) + .3, d.z, d.D.spalva, 2, 3); }
     if (d.triukas <= 0) triukasPavyko(d); return;
   }
+  if (kova && d.ilsisi <= 0 && kova.tipas !== 'm' && kova.t > 2.5 && (d.kar === 'ugnis' || v.gyv <= v.maks() * (d.kar === 'vejas' ? .5 : .7))) draugelioTriukas(); // pats žino, kada padėti
   if (kova) { // lapiukas pribėga prie kiekvieno priešo ir grįžta
     if (d.kar === 'ugnis' && d.namo) {
       d.taikiniai = d.taikiniai.filter(p => p.gyv > 0); const p = d.taikiniai[0], t = p || d.namo, q = atstumas(d, t);
       if (q > (p ? 1.3 : .6)) eik(d, (t.x - d.x) / q, (t.z - d.z) / q, 17, dt, 0);
-      else if (p) { d.taikiniai.shift(); zeiskPriesa(p, SKAICIAI.smugioStiprumas); pabirk(p.x, aukstis(p.x, p.z) + .6, p.z, 0xff7a1f, 14, 5); if (p.gyv > 0) Object.assign(p, { sustinges: SKAICIAI.karstosKojos, soka: true, ruosiasi: 0 }); } else { d.namo = null; d.r = 0; }
+      else if (p) { d.taikiniai.shift(); zeiskPriesa(p, SKAICIAI.smugioStiprumas); pabirk(p.x, aukstis(p.x, p.z) + .6, p.z, 0xff7a1f, 14, 5); if (p.gyv > 0) Object.assign(p, { sustinges: SKAICIAI.karstosKojos, soka: true, ruosiasi: 0 }); } else d.namo = null;
       if (Math.random() < dt * 25) pabirk(d.x, aukstis(d.x, d.z) + .5, d.z, 0xffa51f, 1, 1.5);
-    } else eik(d, 0, 0, 0, dt);
+    } else kovok(d, 'draugelis', dt);
     return;
   }
   d.namo = null; d.taikiniai = []; palydi(d, 'draugelis', dt);

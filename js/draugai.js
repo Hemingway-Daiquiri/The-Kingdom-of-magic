@@ -66,14 +66,14 @@ function atnaujinkDraugus(dt) {
   if (!i.zudikas) {
     eik(z, 0, 0, 0, dt); z.r = Math.atan2(v.x - z.x, v.z - z.z);
     if (!kova && !pramoga && atstumas(z, v) < 4) { i.zudikas = 1; zinute(`Radai ledo žudiką! Duok jam ${SKAICIAI.zudikoPilvas} ledo kristalus.`, 4); garsas('gerai'); pabirk(z.x, aukstis(z.x, z.z) + 1.5, z.z, 0x8fe0ff, 24, 6); saugok(); perpiesk(); }
-  } else if (kova) eik(z, 0, 0, 0, dt); else { palydi(z, 'zudikas', dt); if (v.eina < .05 && z.eina < .05) { const t = kameraKampas + Math.PI - z.r; z.r += Math.atan2(Math.sin(t), Math.cos(t)) * dt * 3; } } // sustojęs pasisuka į mus
+  } else if (kova) { if (i.pasiruoses && kova.t > 3 && (z.spjaus = (z.spjaus || 0) - dt) <= 0) { z.spjaus = 6; spjaukLedu(); } kovok(z, 'zudikas', dt); } else { palydi(z, 'zudikas', dt); if (v.eina < .05 && z.eina < .05) { const t = kameraKampas + Math.PI - z.r; z.r += Math.atan2(Math.sin(t), Math.cos(t)) * dt * 3; } } // sustojęs pasisuka į mus
   if (!i.kiskis) {
     k.slepiasi = 1; if (Math.random() < dt * .8) pabirk(k.x, aukstis(k.x, k.z) + .4, k.z, 0xffffff, 3, 2);
     if (!kova && !pramoga && atstumas(k, v) < 3.5) { i.kiskis = 1; zinute('Radai sniego kiškį! Jis viską užuodžia, tad padės ieškoti.', 4); garsas('gerai'); pabirk(k.x, aukstis(k.x, k.z) + 1, k.z, 0xffffff, 26, 6); saugok(); perpiesk(); }
     return;
   }
   k.ilsisi = Math.max(0, k.ilsisi - dt); let sleptis = 0;
-  if (kova) { eik(k, 0, 0, 0, dt); sleptis = 1; }
+  if (kova) { kovok(k, 'kiskis', dt); sleptis = kova.tipas === 'm' ? 1 : 0; }
   else if (k.tikslas) {
     const t = k.tikslas, d = atstumas(k, t);
     if (d > 1) { if (atstumas(k, v) < 14) eik(k, (t.x - k.x) / d, (t.z - k.z) / d, 11, dt, 0); else { eik(k, 0, 0, 0, dt); k.r = Math.atan2(v.x - k.x, v.z - k.z); } } // palaukia, kad nepasimestum

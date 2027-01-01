@@ -12,9 +12,10 @@ function pabirk(x, y, z, spalva, n = 10, jega = 4) { // spalvoti trupiniai
 }
 function sauk(nuo, kampas, savas, spalva, zala) {
   const o = new THREE.Mesh(FORMOS.kri, medziaga(spalva, { emissive: spalva, emissiveIntensity: .6 })); o.scale.setScalar(.38);
-  const x = nuo.x + Math.sin(kampas) * 1.2, z = nuo.z + Math.cos(kampas) * 1.2;
-  o.position.set(x, aukstis(x, z) + 1.3, z); scena.add(o);
-  const g = savas ? 21 : 9; suviai.push({ o, x, z, vx: Math.sin(kampas) * g, vz: Math.cos(kampas) * g, savas, zala, t: savas ? .95 : 1.8, spalva });
+  const b = nuo.o && nuo.o.userData.zandas ? burnosVieta(nuo.o) : null, t = savas ? artimiausias(nuo, 7) : zaidejas.kas, toli = b ? Math.max(.6, Math.min(Math.hypot(b.x - nuo.x, b.z - nuo.z), t ? atstumas(t, nuo) - .9 : 9)) : 1.2; // drakonas šauna iš burnos
+  const x = nuo.x + Math.sin(kampas) * toli, z = nuo.z + Math.cos(kampas) * toli, kyla = b ? b.y - aukstis(x, z) - 1.3 : 0;
+  o.position.set(x, aukstis(x, z) + 1.3 + kyla, z); scena.add(o);
+  const g = savas ? 21 : 9; suviai.push({ o, x, z, kyla, vx: Math.sin(kampas) * g, vz: Math.cos(kampas) * g, savas, zala, t: savas ? .95 : 1.8, spalva });
 }
 
 function pradekKova(tipas) {
@@ -26,14 +27,14 @@ function pradekKova(tipas) {
   const priesai = [];
   for (let i = 0; i < n; i++) {
     const o = (tipas === 'd' ? kurkDrakona : kurkLyderi)(kiti[(lygis + i) % 4], true); o.scale.setScalar(tipas === 'd' ? 1.05 : 1.1); scena.add(o);
-    const gyv = SKAICIAI.priesoGyvybes + Math.floor(lygis / 2) + nuotykioJega() + (tipas === 'd' ? Math.floor(issaugota.moka / 2) : tipas === 'k' ? 3 : 2);
+    const gyv = sustiprink(SKAICIAI.priesoGyvybes + Math.floor(lygis / 2) + nuotykioJega() + (tipas === 'd' ? Math.floor(issaugota.moka / 2) : tipas === 'k' ? 3 : 2), tipas);
     priesai.push({ o, x: tipas === 'k' ? a.x + (i % 2 ? 1 : -1) * [11, 8, 5][i >> 1] : a.x + (i - (n - 1) / 2) * 4.5, z: tipas === 'k' ? a.z + [-2, -8, -11][i >> 1] : a.z + 7, r: Math.PI, gyv, maks: gyv, laukia: 1.5 + i * .7, ruosiasi: 0, sustinges: 0, smugis: 0, zalojamas: 0 });
   }
   for (const p of priesai) { // ledo luitas, matomas kai priešas sustingsta
     p.luitas = new THREE.Mesh(FORMOS.kub, new THREE.MeshLambertMaterial({ color: KARALYSTES[kar].suvis, transparent: true, opacity: .45 }));
     p.luitas.position.y = 1.3; p.luitas.scale.set(1.9, 2.7, tipas === 'd' ? 3 : 1.7); p.luitas.visible = false; p.o.add(p.luitas);
   }
-  kova = { tipas, priesai, t: 0 }; pastatykDraugus(a); pastatykMilziniuka(a); pastatykDraugeli(a); kameraKampas = 0;
+  kova = { tipas, priesai, t: 0 }; pastatykDraugus(a); pastatykMilziniuka(a); pastatykDraugeli(a); sustatykPadejejus(); kameraKampas = 0;
   if (tipas !== 'k') zinute(tipas === 'd' ? 'Kovoja drakonai!' : 'Kovoja lyderiai!'); garsas('kova'); perpiesk();
 }
 
@@ -72,26 +73,26 @@ function nustumk(p, nuo, kiek) { const d = atstumas(p, nuo) || 1; p.x += (p.x - 
 function laikykRate(v) { const a = kovosVieta(kova.tipas), d = atstumas(v, a), R = SKAICIAI.arenosDydis - 1.2; if (d > R) { v.x = a.x + (v.x - a.x) / d * R; v.z = a.z + (v.z - a.z) / d * R; } }
 
 // Visi 12 drakono judesių
-function darykJudesi(i) {
+function darykJudesi(i, pats) { // pats – drakonas kovoja savarankiškai ir padeda mums
   const j = JUDESIAI[i], d = drakonas, s = SKAICIAI.smugioStiprumas, sp = KARALYSTES[kar].suvis, jega = KARALYSTES[kar].suvioJega || 1, y = aukstis(d.x, d.z) + 1.3;
-  if (zaidejas.kas !== d || zaidejas.varle > 0 || !mokaJudesi(i) || d.laukia[i] > 0) return;
+  if (!pats && (zaidejas.kas !== d || zaidejas.varle > 0) || !mokaJudesi(i) || d.laukia[i] > 0) return;
   d.laukia[i] = j.laukia; d.smugis = 1;
   const taikinys = artimiausias(d, 20); if (taikinys && j.id !== 'suolis') d.r = Math.atan2(taikinys.x - d.x, taikinys.z - d.z);
   const aplink = (r, f) => gyviPriesai().filter(p => atstumas(p, d) < r).forEach(f);
   garsas('mostas');
   switch (j.id) {
     case 'letena': { const p = artimiausias(d, 3.8); if (p) { zeiskPriesa(p, s); nustumk(p, d, .8); } break; }
-    case 'suvis': sauk(d, d.r, true, sp, s * jega); break;
-    case 'trigubas': [-.25, 0, .25].forEach(k => sauk(d, d.r + k, true, sp, s * jega)); break;
+    case 'suvis': spjauk(d, [0], sp, s * jega); break;
+    case 'trigubas': spjauk(d, [-.25, 0, .25], sp, s * jega); break;
     case 'suolis': d.suolis = .28; pabirk(d.x, y, d.z, 0xffffff, 8); break;
     case 'uodega': d.sukasi = 1; aplink(5, p => { zeiskPriesa(p, s); nustumk(p, d, 1.5); }); break;
     case 'skydas': zaidejas.skydas = 4; break;
-    case 'skrydis': zaidejas.ore = 6; break;
+    case 'skrydis': if (pats) d.pakiles = 4; else zaidejas.ore = 6; break;
     case 'stabdymas': aplink(10, p => { p.sustinges = 4; p.soka = false; p.ruosiasi = 0; }); pabirk(d.x, y, d.z, sp, 30, 9); break;
     case 'slepimasis': zaidejas.slepiasi = 5; break;
-    case 'gydymas': d.gyv = Math.min(d.maks(), d.gyv + 2); pabirk(d.x, y, d.z, 0x4fe07a, 18); break;
-    case 'riaumojimas': aplink(11, p => { nustumk(p, d, 6); p.ruosiasi = 0; p.laukia = 1.5; }); garsas('riaumoja'); break;
-    case 'audra': aplink(30, p => zeiskPriesa(p, s * 3)); for (let k = 0; k < 6; k++) pabirk(d.x + Math.cos(k) * 6, y + 3, d.z + Math.sin(k) * 6, sp, 12, 7); garsas('riaumoja'); break;
+    case 'gydymas': { const g = zaidejas.kas; g.gyv = Math.min(g.maks(), g.gyv + 2); pabirk(g.x, aukstis(g.x, g.z) + 1.3, g.z, 0x4fe07a, 18); break; }
+    case 'riaumojimas': ziokis(d.o, 1); aplink(11, p => { nustumk(p, d, 6); p.ruosiasi = 0; p.laukia = 1.5; }); garsas('riaumoja'); break;
+    case 'audra': ziokis(d.o, 1.2); aplink(30, p => zeiskPriesa(p, s * 3)); for (let k = 0; k < 6; k++) pabirk(d.x + Math.cos(k) * 6, y + 3, d.z + Math.sin(k) * 6, sp, 12, 7); garsas('riaumoja'); break;
   }
 }
 
@@ -106,9 +107,9 @@ function atnaujinkKova(dt, laikas) {
   for (let i = suviai.length - 1; i >= 0; i--) {
     const s = suviai[i]; s.t -= dt;
     if (s.ledas) { const k = Math.atan2(s.ledas.x - s.x, s.ledas.z - s.z); s.vx = Math.sin(k) * 21; s.vz = Math.cos(k) * 21; } // ledo žudikas visada pataiko
-    s.x += s.vx * dt; s.z += s.vz * dt; s.o.position.set(s.x, aukstis(s.x, s.z) + 1.3, s.z); s.o.rotation.y += dt * 12;
+    s.x += s.vx * dt; s.z += s.vz * dt; s.kyla *= Math.max(0, 1 - dt * 3.5); s.o.position.set(s.x, aukstis(s.x, s.z) + 1.3 + s.kyla, s.z); s.o.rotation.y += dt * 12;
     let baigta = s.t <= 0;
-    if (s.savas) { const p = gyviPriesai().find(p => atstumas(p, s) < 1.4); if (p) { baigta = true; if (s.ledas) { p.sustinges = SKAICIAI.ledoSustingdymas; p.soka = false; p.ruosiasi = 0; garsas('smugis'); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, s.spalva, 14); } else zeiskPriesa(p, s.zala); } }
+    if (s.savas) { const p = gyviPriesai().find(p => atstumas(p, s) < 1.4); if (p) { baigta = true; if (s.ledas) { p.sustinges = s.stabdo || SKAICIAI.ledoSustingdymas; p.soka = false; p.ruosiasi = 0; garsas('smugis'); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, s.spalva, 14); } else zeiskPriesa(p, s.zala); } }
     else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); if (s.burtas && zaidejas.skydas <= 0) paverskVarle(); baigta = true; }
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
@@ -126,7 +127,7 @@ function atnaujinkKova(dt, laikas) {
     if (p.sustinges > 0) p.sustinges -= dt;
     else if (zaidejas.slepiasi > 0) { p.r += dt; p.ruosiasi = 0; }
     else if (p.ruosiasi > 0) { // pasiruošia, kad spėtum pabėgti
-      p.ruosiasi -= dt;
+      p.ruosiasi -= dt; if (p.toli) ziokis(p.o, .25);
       if (p.ruosiasi <= 0) { p.smugis = 1; p.laukia = SKAICIAI.priesoPoilsis; if (p.toli) sauk(p, p.r, false, 0xb05cff, 1); else if (auka !== mes) { if (d < 4) zeiskKaraliene(); } else if (d < 3.2 && zaidejas.ore <= 0) zeiskMus(); }
     } else {
       p.r = Math.atan2(auka.x - p.x, auka.z - p.z); p.laukia -= dt;

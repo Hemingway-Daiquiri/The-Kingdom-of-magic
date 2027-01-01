@@ -452,3 +452,13 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Kai drakonas baigė, tai labai dažnai jos sparnai vibruoja lyg kažkas negerai ar kažkas stringa
 
 (Padaryta: ✅ kiekviena karalienė gyvena savo pilaitėje. 💡 Iš ko pastatytos pilaitės, parinko Claude: ledo luitai, bazaltas su lava, smiltainis su kriauklėmis, rąstai su lapais, debesėliai. Pataisytos lapės akys, drakono sparnai ir užsilikusios žiežirbos.)
+
+### Dvidešimt devintas įrašas: kovojame kartu
+
+> Kai kovoju, tai mano gyvūnai irgi turi kovoti ir naudoti savo visas galimybes patys
+
+> padaryk kad drakonas šaudymo skill eitu jam iš burnos, jis turi išsižioti, kad jį paleisti.
+
+> padaryk, kad gyvybės matytūsi priešininkams virš galvų kaip gyvybių juosta.
+
+(Padaryta: ✅ kai kovoja lyderis, drakonas ir visi gyvūnai padeda patys; kai kovoja drakonas, padeda gyvūnai. Tai pakeičia seną taisyklę „kartais kovoja tik lyderiai“. ✅ Drakonas šauna išsižiojęs. ✅ Priešai turi gyvybių juostas. 💡 Ką moka kiekvienas gyvūnas ir kiek dėl pagalbos sustiprėja priešai, parinko Claude.)

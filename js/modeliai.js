@@ -32,7 +32,8 @@ function kurkDrakona(kar, tamsus) {
   dalis(k, 'cil', kunas, 0, 1.6, .85, .3, .85, .3, .55);
   const galva = sanaris(k, 0, 2.05, 1.15);
   dalis(galva, 'rut', kunas, 0, 0, 0, .5, .46, .52);
-  dalis(galva, 'rut', pilvas, 0, -.13, .48, .31, .23, .36);
+  dalis(galva, 'rut', pilvas, 0, -.07, .48, .31, .17, .36); dalis(galva, 'rut', medziaga(0xb02a3a), 0, -.19, .42, .24, .06, .28); // snukis ir burnos vidus
+  const zandas = sanaris(galva, 0, -.2, .2); dalis(zandas, 'rut', pilvas, 0, -.05, .25, .28, .1, .34); dalis(zandas, 'rut', medziaga(0xff7f8e), 0, .035, .25, .13, .04, .22); for (const p of [-1, 1]) dalis(galva, 'kug', balta, .15 * p, -.21, .7, .035, .12, .035, 3.14);
   for (const p of [-1, 1]) {
     dalis(galva, 'rut', balta, .29 * p, .14, .3, .17); dalis(galva, 'rut', akis, .32 * p, .14, .41, .1);
     dalis(galva, 'kug', puos, .24 * p, .55, -.14, .1, .5, .1, -.4, 0, -.2 * p);
@@ -59,7 +60,7 @@ function kurkDrakona(kar, tamsus) {
   if (kar === 'vanduo') dalis(t, 'kug', puos, 0, 0, -.05, .09, .5, .55, -1.57);
   else if (kar === 'augalai') dalis(t, 'rut', puos, 0, 0, -.05, .18, .06, .26);
   else dalis(t, kar === 'ledas' ? 'kri' : 'kug', puos, 0, 0, -.1, .16, .4, .16, -1.57);
-  g.userData = { rusis: 'd', k, galva, kojos, keliai: sulenk(kojos, -.37), sparnai, uodega };
+  g.userData = { rusis: 'd', k, galva, kojos, keliai: sulenk(kojos, -.37), sparnai, uodega, zandas };
   return g;
 }
 
@@ -112,7 +113,7 @@ function judink(o, laikas, ejimas, smugis, ore) {
   u.galva.rotation.y = Math.sin(laikas * .9) * .15 * (1 - ejimas);
   if (u.rusis === 'd') {
     const ketur = u.kojos.length === 4; if (ketur && !ore) eisena(u, laikas, ejimas); else { u.kojos.forEach((n, i) => n.rotation.x = ore ? .9 : (i % 3 ? -s : s)); u.polinkis = 0; if (u.keliai) u.keliai.forEach(n => n.rotation.x = .6); }
-    u.galva.rotation.x = -u.polinkis * .8;
+    u.galva.rotation.x = -u.polinkis * .8 - (u.zioja || 0) * .22; judinkNasrus(u);
     u.skrenda = (u.skrenda || 0) + ((ore ? 1 : 0) - (u.skrenda || 0)) * .12; const pf = ritmas(u, 'sparnai', laikas, 2.2 + ejimas * 2.3 + u.skrenda * 9), pl = (.35 + Math.sin(pf) * (.12 + ejimas * .05)) * (1 - u.skrenda) + Math.sin(pf) * .75 * u.skrenda;
     u.sparnai[0].rotation.z = -pl; u.sparnai[1].rotation.z = pl;
     const uf = ritmas(u, 'uodega', laikas, 2.5 + ejimas * 4); u.uodega.forEach((n, i) => n.rotation.y = Math.sin(uf - i * .6) * .22);
