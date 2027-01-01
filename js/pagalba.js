@@ -70,18 +70,17 @@ function atnaujinkSpjuvi(dt) {
 
 // ----- Gyvybių juostos virš priešų galvų -----
 const juostos = new Map();
-function kurkJuosta(musu) {
+function kurkJuosta() {
   const g = new THREE.Group(), pl = (w, h, sp, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: sp, depthTest: false, transparent: true, fog: false, toneMapped: false })); m.renderOrder = 20 + z; g.add(m); return m; };
-  pl(2.2, .44, musu ? 0xffd93b : 0x12263a, 0); pl(2, .24, 0x4a5b6b, 1); const buvo = pl(2, .24, 0xffffff, 2), yra = pl(2, .24, 0x3bab4a, 3); scena.add(g); return { g, buvo, yra, k: 1, dalys: [], pl };
+  pl(2.16, .4, 0x12263a, 0); pl(2, .24, 0x4a5b6b, 1); const buvo = pl(2, .24, 0xffffff, 2), yra = pl(2, .24, 0x3bab4a, 3); scena.add(g); return { g, buvo, yra, k: 1, dalys: [], pl };
 }
 function rodykJuosta(kas, x, y, z, gyv, maks) {
-  let j = juostos.get(kas); if (!j) { juostos.set(kas, j = kurkJuosta(kas === lyderis || kas === drakonas)); if (maks <= 16) for (let i = 1; i < maks; i++) j.pl(.03, .24, 0x12263a, 4).position.x = -1 + 2 * i / maks; }
+  let j = juostos.get(kas); if (!j) { juostos.set(kas, j = kurkJuosta()); if (maks <= 16) for (let i = 1; i < maks; i++) j.pl(.03, .24, 0x12263a, 4).position.x = -1 + 2 * i / maks; }
   const f = Math.max(0, Math.min(1, gyv / maks)); j.k += (f - j.k) * .12; if (j.k < f) j.k = f; for (const [m, k] of [[j.yra, f], [j.buvo, j.k]]) { m.scale.x = Math.max(.001, k); m.position.x = -1 + k; }
   j.yra.material.color.setHex(f > .6 ? 0x3bc45a : f > .3 ? 0xffb52e : 0xe2482d); j.g.position.set(x, y, z); j.g.quaternion.copy(kamera.quaternion); j.g.scale.setScalar(Math.max(.75, Math.min(1.8, j.g.position.distanceTo(kamera.position) / 17)) * (maks > 16 ? 1.5 : 1)); j.rodo = laikas;
 }
 function rodykGyvybes() {
   if (kova && kova.tipas === 'm') { if (milzinas && milzinas.yra) rodykJuosta(milzinas, MILZINO_VIETA.x, aukstis(MILZINO_VIETA.x, MILZINO_VIETA.z) + 9.6, MILZINO_VIETA.z, milzinas.gyv, SKAICIAI.milzinoGyvybes); }
   else for (const p of gyviPriesai()) rodykJuosta(p, p.x, aukstis(p.x, p.z) + (p.aukstai || 0) + (p.karalius ? 6.4 : kova.tipas === 'r' ? 4.2 : kova.tipas === 'd' ? 3.9 : 3.7), p.z, p.gyv, p.maks);
-  if (kova && kova.tipas !== 'm' && zaidejas.slepiasi <= 0) { const v = zaidejas.kas, d = v === drakonas; rodykJuosta(v, v.x, aukstis(v.x, v.z) + (d ? drakonas.aukstai + 3.5 * drakonoDydis() : zaidejas.varle > 0 ? 1.8 : 3.5), v.z, v.gyv, v.maks()); } // ir mūsų, su geltonu rėmeliu
   for (const [k, j] of juostos) if (j.rodo !== laikas) { scena.remove(j.g); j.g.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); juostos.delete(k); }
 }

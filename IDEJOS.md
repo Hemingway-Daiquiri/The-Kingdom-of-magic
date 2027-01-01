@@ -492,3 +492,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > lyderio ir drakono gyvybės irgi turi būti juosta. tada gyvybių maisto ir linkmumo lentelė, kuri į yra kairiam viršuj kampe turi būti labiau optimizuota ir glaudesnė. Ant telefino ekrano užima stipriai per daug vietos.
 
 (Padaryta: ✅ lyderio ir drakono gyvybės rodomos juostomis, lentelė kampe glausta. 💡 Parinko Claude: to, kuriuo žaidžiame, juosta stora ir su skaičiumi, kito – plona; kovoje juosta su geltonu rėmeliu matoma ir virš galvos; kai gyvybių mažai, juosta raudona ir mirksi.)
+
+### Trisdešimt ketvirtas įrašas: juosta tik priešams
+
+> komos metu man nereikia gyvybės juostos virš galvos. ji yra tik priešams.
+
+(Padaryta: ✅ virš galvos gyvybių juosta rodoma tik priešams, mūsų gyvybės – tik kampe. Tai pakeičia ankstesnį įrašą.)
