@@ -100,7 +100,7 @@ function atnaujinkVeja(dt) {
   if (!pas.arklys) { a.r = Math.sin(laikas * .3) * .8 + 1; a.eina = 0; if (!kova && !pramoga && atstumas(a, v) < 4.5) { pas.arklys = 1; zinute(a.D.radai, 4); garsas('pergale'); pabirk(a.x, aukstis(a.x, a.z) + 2, a.z, 0x8fe6ff, 34, 6); saugok(); perpiesk(); } return; }
   if (zaidejas.joja === 'a') return void Object.assign(a, { x: lyderis.x, z: lyderis.z, r: lyderis.r, eina: lyderis.eina });
   if (kova) { const V = kovosVieta(kova.tipas); if (atstumas(a, V) < SKAICIAI.arenosDydis + 2) { a.x = V.x + 5; a.z = V.z - SKAICIAI.arenosDydis - 3; a.r = 0; } return eik(a, 0, 0, 0, dt); }
-  const ks = Math.sin(kameraKampas), kc = Math.cos(kameraKampas); kvieskPaskui(a, { x: v.x + kc * 4.6 + ks * .8, z: v.z - ks * 4.6 + kc * .8 }, dt, 1, 8.5);
+  palydi(a, 'arklys', dt);
 }
 const balnas = () => zaidejas.joja === 'p' ? drakonas.aukstai + (kar === 'vejas' ? 1.15 * drakonoDydis() : 1.62 * drakonoDydis() - .68) : zaidejas.joja === 'a' ? arklys.D.balnas + arklys.aukstai : 0; // kaip aukštai sėdi lyderė
 function rodykVeja() {

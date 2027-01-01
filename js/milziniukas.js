@@ -33,7 +33,7 @@ function atnaujinkMilziniuka(dt) {
   if (m.groja > 0) { m.nata -= dt; if (m.nata <= 0) { m.nata = .28; garsas('gitara' + Math.floor(Math.random() * 5)); } if (!kova && !pramoga && drakonas.sukasi <= 0) drakonas.sukasi = 1; }
   if (m.islindo < 1) return;
   if (kova) { eik(m, 0, 0, 0, dt); return; }
-  kvieskPaskui(m, { x: v.x + Math.cos(kameraKampas) * 2.4 - Math.sin(kameraKampas) * .6, z: v.z - Math.sin(kameraKampas) * 2.4 - Math.cos(kameraKampas) * .6 }, dt, .9, 8);
+  palydi(m, 'milziniukas', dt);
   if (v.eina < .05 && m.eina < .05) { const t = kameraKampas + Math.PI - m.r; m.r += Math.atan2(Math.sin(t), Math.cos(t)) * dt * 3; } // sustojęs pasisuka į mus
 }
 

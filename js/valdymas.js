@@ -1,0 +1,60 @@
+// Valdymas telefone: vairalazdė atsiranda po kairiu nykščiu, o mygtukai lanku apgaubia didįjį smūgio mygtuką po dešiniu.
+const VALDYMAS = {
+  lankas: 150,        // kiek taškų nuo didžiojo mygtuko iki lanko
+  pradzia: 192,       // nuo kurio kampo prasideda lankas (180 = tiesiai į kairę)
+  zingsnis: 22,       // kas kiek laipsnių stovi mygtukas
+  lankeTelpa: 6,      // kiek mygtukų telpa lanke
+  vairoPlotis: 0.45,  // kuri ekrano dalis kairėje skirta vairalazdei
+  vairoSpindulys: 46, // kiek taškų reikia patraukti, kad bėgtų visu greičiu
+  vairoTyla: 0.14     // mažo krustelėjimo vairalazdė nejaučia
+};
+// Drakono judesių puslapiai. Šuolis (2) yra abiejuose, kad visada spėtum pabėgti. Letena – didysis mygtukas.
+const JUDESIU_PUSLAPIAI = [{ zenklas: '⚔️', vardas: 'Pulti', n: [2, 1, 9, 3, 10, 11] }, { zenklas: '🛡️', vardas: 'Saugotis', n: [2, 4, 5, 6, 7, 8] }], RUPINTIS = { zenklas: '💛', vardas: 'Rūpintis' };
+let puslapis = 0, puslapiuRaktas = '', laikomas = null;
+const arLietimas = () => document.body.classList.contains('lietimas');
+const mokaJudesi = n => n < Math.max(1, issaugota.moka); // letena moka kiekvienas drakonas
+
+function spauskJudesi(n) {
+  if (mokaJudesi(n)) return darykJudesi(n);
+  if (!laisva()) return; garsas('ne');
+  if (kova || pramoga) return zinute(`${judesioVardas(JUDESIAI[n], kar)}: šito drakonas dar nemoka. Išmokyk po kovos!`);
+  const r = SKAICIAI.treniruoteiReikia; if (arLietimas() && (issaugota.sotumas < r || issaugota.dziaugsmas < r)) { puslapis = 2; perpiesk(); } // parodo, kur pamaitinti ir pažaisti
+  veiksmai.treniruoti();
+}
+function judesioMygtukas(n, klase = '') {
+  const j = JUDESIAI[n], moka = mokaJudesi(n), b = mygtukas(j.zenklas, arLietimas() ? j.trumpas : '', moka && !arLietimas() ? '1234567890-='[n] : '', () => spauskJudesi(n), klase + (moka ? '' : n === issaugota.moka ? ' uzrakintas kitas' : ' uzrakintas'));
+  b.dataset.n = n; b.title = judesioVardas(j, kar) + (moka ? '' : ' (dar nemoka)'); b.setAttribute('aria-label', b.title); b.append(document.createElement('i')); return b;
+}
+function piesLaukima() { for (const b of document.querySelectorAll('#judesiai [data-n],#mygtukai [data-n]')) { const l = drakonas.laukia[b.dataset.n], t = l > .9 ? String(Math.ceil(l)) : ''; b.lastChild.style.setProperty('--l', l / JUDESIAI[b.dataset.n].laukia * 100 + '%'); if (b.lastChild.textContent !== t) b.lastChild.textContent = t; } }
+
+// Sudeda mygtukus telefonui: didysis, lankas, veiksmas šalia, keitimas ir puslapiai
+function delioja(m, drak) {
+  const K = { Tarpas: [], Q: [], Esc: [], veiksmas: [], lankas: [] };
+  for (const b of m) (K[b.dataset.k] || (/^(Enter|U|K|B)$/.test(b.dataset.k) ? K.veiksmas : K.lankas)).push(b);
+  const ps = drak ? [...JUDESIU_PUSLAPIAI.map(p => ({ ...p, b: p.n.map(n => judesioMygtukas(n)) })), ...(K.lankas.length ? [{ ...RUPINTIS, b: K.lankas }] : [])] : [];
+  if (drak) K.Tarpas = [judesioMygtukas(0)]; else for (let i = 0; i < K.lankas.length; i += VALDYMAS.lankeTelpa) ps.push({ zenklas: '➕', vardas: 'Daugiau', b: K.lankas.slice(i, i + VALDYMAS.lankeTelpa) });
+  const r = [drak, !!kova].join(); if (r !== puslapiuRaktas) { puslapiuRaktas = r; puslapis = 0; } if (puslapis >= ps.length) puslapis = 0;
+  const visi = [], dek = (b, klase, x, y) => { b.classList.add(klase); b.style.setProperty('--x', x); b.style.setProperty('--y', y); visi.push(b); };
+  K.Tarpas.forEach(b => { dek(b, 'pagr', 62, 66); b.addEventListener('pointerdown', e => { laikomas = e.pointerId; }); });
+  if (ps[puslapis]) ps[puslapis].b.forEach((b, i) => { const a = (VALDYMAS.pradzia - i * VALDYMAS.zingsnis) * Math.PI / 180; dek(b, 'lanke', 62 - Math.cos(a) * VALDYMAS.lankas, 66 + Math.sin(a) * VALDYMAS.lankas); });
+  if (ps.length > 1) { const k = (puslapis + 1) % ps.length, p = ps[k]; dek(mygtukas(p.zenklas, p.vardas, '', () => { puslapis = k; garsas('mostas'); perpiesk(); }), 'puslapis', 40, 277); }
+  K.Q.forEach(b => dek(b, 'keisti', ps.length > 1 ? 106 : 40, ps.length > 1 ? 270 : 277));
+  K.Esc.forEach(b => { b.classList.add('iseiti'); visi.push(b); });
+  if (K.veiksmas.length) { const d = document.createElement('div'); d.className = 'veiksmai'; d.append(...K.veiksmas); visi.push(d); }
+  return visi;
+}
+// Laikant pirštą ant didžiojo mygtuko, smūgiuojama vis iš naujo (tik ne mušant būgną į ritmą)
+function laikykSmugi() { if (laikomas !== null && !(kova && kova.tipas === 'm')) { if (!laisva()) laikomas = null; else veiksmai.smugis(); } }
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (e.pointerId === laikomas) laikomas = null; }, true);
+
+// ----- Vairalazdė -----
+function vairuok(x, y) { vairas.x = x; vairas.y = y; $('vairas').firstElementChild.style.transform = `translate(${x * 40}px,${y * 40}px)`; }
+const vairoZona = e => e.clientX < innerWidth * VALDYMAS.vairoPlotis && e.clientY > innerHeight * .3;
+function dekVaira(x, y) { const v = $('vairas'); v.classList.add('laiko'); v.style.left = x - v.offsetWidth / 2 + 'px'; v.style.top = y - v.offsetHeight / 2 + 'px'; v.style.bottom = 'auto'; }
+function vairoPradzia(p) { p.cx = p.x; p.cy = p.y; dekVaira(p.cx, p.cy); vairuok(0, 0); }
+function vairoJudesys(p, e) {
+  const R = VALDYMAS.vairoSpindulys; let x = e.clientX - p.cx, y = e.clientY - p.cy, d = Math.hypot(x, y);
+  if (d > R) { p.cx += x / d * (d - R); p.cy += y / d * (d - R); dekVaira(p.cx, p.cy); x *= R / d; y *= R / d; d = R; } // vairalazdė seka paskui pirštą
+  d / R < VALDYMAS.vairoTyla ? vairuok(0, 0) : vairuok(x / R, y / R);
+}
+function paleiskVaira() { const v = $('vairas'); v.classList.remove('laiko'); v.removeAttribute('style'); vairuok(0, 0); }

@@ -51,7 +51,7 @@ function atnaujinkUzduoteles(dt) {
   if (u.t === 0) { for (const d of u.daiktai) if (!d.yra && atstumas(d, v) < 2.2) { d.yra = true; d.o.visible = false; u.n++; garsas('paima'); pabirk(d.x, aukstis(d.x, d.z) + 1.4, d.z, 0xffd93b, 12); perpiesk(); } if (u.n === u.daiktai.length) uzdavinysPadarytas(); return; }
   if (u.t === 1) {
     const m = u.mazylis; if (!m.rastas) { if (atstumas(m, v) < 3.2) { m.rastas = true; m.zn.visible = false; garsas('gerai'); zinute('Radote mažylį! Jis seka paskui. 💛', 3); pabirk(m.x, aukstis(m.x, m.z) + 1.5, m.z, 0xff9fd0, 18); perpiesk(); } return; }
-    kvieskPaskui(m, { x: v.x - Math.sin(v.r) * 2.6, z: v.z - Math.cos(v.r) * 2.6 }, dt, 1, 8.5); if (atstumas(v, LENTA) < 5.5 && atstumas(m, LENTA) < 9) uzdavinysPadarytas(); return;
+    palydi(m, 'mazylis', dt); if (atstumas(v, LENTA) < 5.5 && atstumas(m, LENTA) < 9) uzdavinysPadarytas(); return;
   }
   const d = u.daiktai[u.n]; if (atstumas(d, v) < 3) { u.n++; d.o.visible = false; garsas('paima'); pabirk(d.x, aukstis(d.x, d.z) + 2.5, d.z, 0xffd93b, 20, 6); perpiesk(); if (u.n === u.daiktai.length) return uzdavinysPadarytas(); }
   if (u.n) u.laikas -= dt; if (u.laikas <= 0) { baikUzdavini(); garsas('ne'); zinute('Laikas baigėsi! Grįžk prie lentos ir bandyk dar. ⭕', 4); } // laikas skaičiuojamas nuo pirmo žiedo

@@ -430,3 +430,15 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > zuikio ir ledo žudiko kojos nejuda kai jie šokinėja arba bėga. jas reikia sutvarkyti. lyderio bėgimas tiesiomis kojomis irgi nerealus.
 
 (Padaryta: ✅ lyderio ir karalienės veidai gražesni, šeši skirtingi rūstūs kareivių veidai, lyderis bėga lenkdamas kelius ir alkūnes, kiškis šokinėja kojomis, žudikas trypia. 💡 Kareivių bruožus parinko Claude.)
+
+### Dvidešimt šeštas įrašas: valdymas telefone
+
+> valdymas ant telefono nėra tinkamas. paimk geriausias praktikas kaip daromi žaidimai telefonų ekranams ir kaip padaromas valdymas su skirtingais skillsais. Dabar net pasiemus drakono valdymas aš negaliu nieko daryti tik judėti, bet jis turi turėti net 12 skillsų
+
+(Padaryta: ✅ matosi visi 12 drakono judesių, letena veikia iš karto, neišmokti – su spynele. 💡 Mygtukų vietas ir puslapius „Pulti“, „Saugotis“, „Rūpintis“ parinko Claude.)
+
+### Dvidešimt septintas įrašas: gyvūnų judėjimas
+
+> kai judu su savo pagrindiniu žaidėju, tai keičiant kryptis visi aplinkiniai gyvūnai vienodai keičia jas kartu su manimi, tai neatrodo tikroviška, jie turi turėti savo judėjimo inertiškumą. Ir gebėti neužstrigti už žemėlapio objektų.
+
+(Padaryta: ✅ kiekvienas gyvūnas juda savaip ir apeina kliūtis. 💡 Kiekvieno greitį ir būdą parinko Claude.)

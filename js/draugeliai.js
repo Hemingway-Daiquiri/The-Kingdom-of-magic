@@ -94,7 +94,7 @@ function atnaujinkDraugeli(dt) {
     } else eik(d, 0, 0, 0, dt);
     return;
   }
-  d.namo = null; d.taikiniai = []; const ks = Math.sin(kameraKampas), kc = Math.cos(kameraKampas); kvieskPaskui(d, { x: v.x + kc * 2.4 - ks * .6, z: v.z - ks * 2.4 - kc * .6 }, dt, .9, 8);
+  d.namo = null; d.taikiniai = []; palydi(d, 'draugelis', dt);
   if (v.eina < .05 && d.eina < .05) { const t = kameraKampas + Math.PI - d.r; d.r += Math.atan2(Math.sin(t), Math.cos(t)) * dt * 3; } // sustojęs pasisuka į mus
 }
 

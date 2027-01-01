@@ -42,7 +42,7 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 #jegos{display:flex;align-items:center;gap:8px;font-size:22px}#jegos .juosta{flex:1;height:16px;border-radius:8px;background:#e2482d}#jegos .juosta i{transition:width .15s}
 #vairas{position:fixed;left:26px;bottom:26px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(255,255,255,.7);display:none;pointer-events:none}
 #vairas i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff}
-.lietimas #vairas{display:block}
+.lietimas #vairas{display:block;opacity:.55}.lietimas #vairas.laiko{opacity:1}
 #mygtukai{position:fixed;right:12px;bottom:12px;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:8px;max-width:420px}
 #mygtukai button{display:grid;justify-items:center;align-content:center;min-width:78px;min-height:64px;padding:5px 9px;font-size:13px}
 #mygtukai span,#judesiai span{font-size:24px;line-height:1.1}
@@ -53,7 +53,9 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 #judesiai{position:fixed;right:12px;bottom:164px;display:grid;grid-template-columns:repeat(6,58px);gap:6px}
 #judesiai:empty{display:none}
 #judesiai button{position:relative;height:58px;padding:2px;display:grid;justify-items:center;align-content:center;overflow:hidden}
-#judesiai button i{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(18,38,58,.5)}
+#judesiai button i{position:absolute;left:0;right:0;bottom:0;height:var(--l,0);background:rgba(18,38,58,.5);font-size:0}
+em{font-style:normal}
+.uzrakintas>span{filter:grayscale(1);opacity:.35}.uzrakintas::after{content:'🔒';position:absolute;right:3px;top:2px;font-size:13px}.uzrakintas.kitas::after{content:'⭐'}.uzrakintas.kitas{outline:3px solid #ffd93b}
 
 #treniruote,#karaliene,#karalius{position:fixed;inset:0;display:grid;place-items:center;background:rgba(18,38,58,.55);padding:14px}
 #uzdanga{position:fixed;inset:0;display:grid;place-items:center;font-size:140px;opacity:0;pointer-events:none;transition:opacity .5s}
@@ -74,3 +76,31 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
   #judesiai{bottom:86px;grid-template-columns:repeat(6,50px)}#judesiai button{height:46px}
   #korteles span{font-size:22px}#aprasymas{font-size:14px;padding:6px 12px}#apacia{gap:8px;grid-template-columns:1fr auto 1fr}#zaisti{grid-area:3/2}#isNaujo{grid-area:3/3}#aprasymas,#korteles{grid-column:1/-1}.didelis{min-height:46px;font-size:18px}
   #mygtukai{max-width:calc(100vw - 180px)}.langas{padding:12px;gap:8px}#karalius .langas{width:min(640px,100%)}#tkSirdys{font-size:20px}#tkAtsakymai{grid-auto-flow:column;grid-auto-columns:1fr}#tkAtsakymai button{font-size:15px;padding:6px}}
+
+/* ----- Telefonas: mygtukai lanku po dešiniu nykščiu (vietas skaičiuoja js/valdymas.js) ----- */
+.lietimas{--d:1;--sd:env(safe-area-inset-right,0px);--sk:env(safe-area-inset-left,0px);--sa:env(safe-area-inset-bottom,0px);--sv:env(safe-area-inset-top,0px)}
+.lietimas #virsus{top:calc(10px + var(--sv));left:calc(10px + var(--sk));right:calc(10px + var(--sd))}
+.lietimas #vairas:not(.laiko){left:calc(24px + var(--sk));bottom:calc(24px + var(--sa))}
+.lietimas #mygtukai{position:fixed;inset:0;max-width:none;display:block;pointer-events:none}
+.lietimas #mygtukai button{pointer-events:auto;touch-action:none;position:absolute;width:calc(var(--w)*var(--d));height:calc(var(--w)*var(--d));min-width:0;min-height:0;right:calc((var(--x)*1px - var(--w)/2)*var(--d) + var(--sd));bottom:calc((var(--y)*1px - var(--w)/2)*var(--d) + var(--sa));padding:0;border-radius:50%;background:rgba(255,255,255,.9);--w:56px}
+.lietimas #mygtukai button.pagr{--w:92px;background:#ffd93b}
+.lietimas #mygtukai .pagr span{font-size:38px}
+.lietimas #mygtukai .puslapis,.lietimas #mygtukai .keisti{--w:52px;background:rgba(18,38,58,.88);color:#fff}
+.lietimas #mygtukai button.svarbus{background:#ffd93b}
+.lietimas #mygtukai button:active{transform:scale(.9)}
+.lietimas #mygtukai button span{margin-top:-7px}
+.lietimas #mygtukai button em{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);background:var(--tamsi);color:#fff;border-radius:8px;padding:0 5px;font-size:11px;line-height:15px;white-space:nowrap}
+.lietimas #mygtukai .pagr em{font-size:13px;line-height:18px;bottom:4px}
+.lietimas #mygtukai button>i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(18,38,58,.62) var(--l,0%),transparent 0);color:#fff;font:bold 22px/calc(var(--w)*var(--d)) system-ui;text-align:center;text-shadow:0 1px 3px #000;pointer-events:none}
+.lietimas .uzrakintas::after{right:2px;top:-4px;font-size:15px}
+.lietimas #mygtukai .veiksmai{position:absolute;right:calc(14px + var(--sd));bottom:calc(318px*var(--d) + var(--sa));display:grid;gap:8px;justify-items:end}
+.lietimas #mygtukai .veiksmai button,.lietimas #mygtukai .iseiti{position:static;width:auto;height:auto;min-height:54px;padding:6px 18px;border-radius:27px;display:flex;align-items:center;gap:8px}
+.lietimas #mygtukai .veiksmai em,.lietimas #mygtukai .iseiti em{position:static;transform:none;background:none;color:inherit;font-size:17px;padding:0}
+.lietimas #mygtukai .veiksmai span,.lietimas #mygtukai .iseiti span{margin:0}
+.lietimas #mygtukai .iseiti{position:absolute;top:calc(66px + var(--sv));right:calc(10px + var(--sd));bottom:auto;min-height:44px;padding:4px 12px}
+.lietimas #mygtukai .iseiti em{font-size:14px}
+@media(max-width:600px){.lietimas #uzduotis{top:calc(124px + var(--sv))}.lietimas #busena{width:204px}}
+@media(max-width:374px){.lietimas{--d:.92}}
+@media(max-height:460px){.lietimas{--d:.95}.lietimas #mygtukai .veiksmai{right:calc(258px + var(--sd));bottom:calc(16px + var(--sa))}
+  .lietimas #mygtukai .iseiti{top:calc(10px + var(--sv));right:calc(122px + var(--sd));min-height:48px}.lietimas #mygtukai .iseiti em{display:none}.lietimas #uzduotis{left:calc(250px + var(--sk));right:calc(190px + var(--sd))}}
+@media(max-height:350px){.lietimas{--d:.86}.lietimas #mygtukai .veiksmai{right:calc(234px + var(--sd))}}

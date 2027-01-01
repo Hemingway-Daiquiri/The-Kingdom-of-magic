@@ -133,17 +133,17 @@ Object.defineProperty(KARALYSTES, 'geris', { enumerable: false, value: { vardas:
 // 12 judesių. Eilė svarbi: drakonas mokosi po vieną.
 // laukia: kiek sekundžių reikia palaukti prieš naudojant vėl
 const JUDESIAI = [
-  { id: 'letena',   zenklas: '🐾', laukia: 0.6, vardas: 'Letenos smūgis', vejas: 'Nagų smūgis', kas: 'Trenkia letena priešui, kuris stovi šalia.' },
-  { id: 'suvis',    zenklas: '💫', laukia: 1.2, vardas: { ledas: 'Ledo spjūvis', ugnis: 'Ugnies kamuolys', vanduo: 'Vandens srovė', augalai: 'Sėklų šūvis', vejas: 'Vėjo gūsis' }, kas: 'Pataiko į priešą iš toli.' },
-  { id: 'suolis',   zenklas: '💨', laukia: 2,   vardas: 'Greitas šuolis', kas: 'Staigiai šoka į priekį.' },
-  { id: 'uodega',   zenklas: '🌀', laukia: 3,   vardas: 'Uodegos kirtis', kas: 'Apsisuka ir kliudo visus aplink.' },
-  { id: 'skydas',   zenklas: '🛡️', laukia: 9,   vardas: 'Skydas', kas: 'Kelias sekundes niekas negali sužeisti.' },
-  { id: 'skrydis',  zenklas: '🪽', laukia: 10,  vardas: 'Skrydis', kas: 'Pakyla į orą ir lekia labai greitai.' },
-  { id: 'stabdymas',zenklas: '✋', laukia: 8,   vardas: { ledas: 'Sustingdymas', ugnis: 'Dūmų debesis', vanduo: 'Burbulo spąstai', augalai: 'Šaknų spąstai', vejas: 'Sūkurio spąstai' }, kas: 'Priešai aplink kurį laiką negali pajudėti.' },
-  { id: 'slepimasis',zenklas:'👻', laukia: 11,  vardas: 'Slėpimasis', kas: 'Susilieja su aplinka, ir priešai nemato.' },
-  { id: 'gydymas',  zenklas: '💚', laukia: 14,  vardas: 'Gydymas', kas: 'Susigrąžina dvi širdeles.' },
-  { id: 'trigubas', zenklas: '🎆', laukia: 4,   vardas: 'Trigubas šūvis', kas: 'Šauna tris kartus iš karto.' },
-  { id: 'riaumojimas',zenklas:'📢',laukia: 7,   vardas: 'Riaumojimas', vejas: 'Klyksmas', kas: 'Nubloškia priešus tolyn.' },
-  { id: 'audra',    zenklas: '🌟', laukia: 16,  vardas: { ledas: 'Didžioji pūga', ugnis: 'Ugnies lietus', vanduo: 'Milžiniška banga', augalai: 'Gamtos audra', vejas: 'Didysis viesulas' }, kas: 'Stipriausias judesys: kliudo visus priešus.' }
+  { id: 'letena', trumpas: 'Smūgis',   zenklas: '🐾', laukia: 0.6, vardas: 'Letenos smūgis', vejas: 'Nagų smūgis', kas: 'Trenkia letena priešui, kuris stovi šalia.' },
+  { id: 'suvis', trumpas: 'Šūvis',    zenklas: '💫', laukia: 1.2, vardas: { ledas: 'Ledo spjūvis', ugnis: 'Ugnies kamuolys', vanduo: 'Vandens srovė', augalai: 'Sėklų šūvis', vejas: 'Vėjo gūsis' }, kas: 'Pataiko į priešą iš toli.' },
+  { id: 'suolis', trumpas: 'Šuolis',   zenklas: '💨', laukia: 2,   vardas: 'Greitas šuolis', kas: 'Staigiai šoka į priekį.' },
+  { id: 'uodega', trumpas: 'Uodega',   zenklas: '🌀', laukia: 3,   vardas: 'Uodegos kirtis', kas: 'Apsisuka ir kliudo visus aplink.' },
+  { id: 'skydas', trumpas: 'Skydas',   zenklas: '🛡️', laukia: 9,   vardas: 'Skydas', kas: 'Kelias sekundes niekas negali sužeisti.' },
+  { id: 'skrydis', trumpas: 'Skristi',  zenklas: '🪽', laukia: 10,  vardas: 'Skrydis', kas: 'Pakyla į orą ir lekia labai greitai.' },
+  { id: 'stabdymas', trumpas: 'Stabdyti',zenklas: '✋', laukia: 8,   vardas: { ledas: 'Sustingdymas', ugnis: 'Dūmų debesis', vanduo: 'Burbulo spąstai', augalai: 'Šaknų spąstai', vejas: 'Sūkurio spąstai' }, kas: 'Priešai aplink kurį laiką negali pajudėti.' },
+  { id: 'slepimasis', trumpas: 'Slėptis',zenklas:'👻', laukia: 11,  vardas: 'Slėpimasis', kas: 'Susilieja su aplinka, ir priešai nemato.' },
+  { id: 'gydymas', trumpas: 'Gydytis',  zenklas: '💚', laukia: 14,  vardas: 'Gydymas', kas: 'Susigrąžina dvi širdeles.' },
+  { id: 'trigubas', trumpas: 'Trigubas', zenklas: '🎆', laukia: 4,   vardas: 'Trigubas šūvis', kas: 'Šauna tris kartus iš karto.' },
+  { id: 'riaumojimas', trumpas: 'Riaumoti',zenklas:'📢',laukia: 7,   vardas: 'Riaumojimas', vejas: 'Klyksmas', kas: 'Nubloškia priešus tolyn.' },
+  { id: 'audra', trumpas: 'Audra',    zenklas: '🌟', laukia: 16,  vardas: { ledas: 'Didžioji pūga', ugnis: 'Ugnies lietus', vanduo: 'Milžiniška banga', augalai: 'Gamtos audra', vejas: 'Didysis viesulas' }, kas: 'Stipriausias judesys: kliudo visus priešus.' }
 ];
 const judesioVardas = (j, kar) => kar === 'vejas' && j.vejas ? j.vejas : typeof j.vardas === 'string' ? j.vardas : j.vardas[kar];

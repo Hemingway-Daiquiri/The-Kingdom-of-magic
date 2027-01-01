@@ -74,7 +74,7 @@ function laikykRate(v) { const a = kovosVieta(kova.tipas), d = atstumas(v, a), R
 // Visi 12 drakono judesių
 function darykJudesi(i) {
   const j = JUDESIAI[i], d = drakonas, s = SKAICIAI.smugioStiprumas, sp = KARALYSTES[kar].suvis, jega = KARALYSTES[kar].suvioJega || 1, y = aukstis(d.x, d.z) + 1.3;
-  if (zaidejas.kas !== d || zaidejas.varle > 0 || i >= issaugota.moka || d.laukia[i] > 0) return;
+  if (zaidejas.kas !== d || zaidejas.varle > 0 || !mokaJudesi(i) || d.laukia[i] > 0) return;
   d.laukia[i] = j.laukia; d.smugis = 1;
   const taikinys = artimiausias(d, 20); if (taikinys && j.id !== 'suolis') d.r = Math.atan2(taikinys.x - d.x, taikinys.z - d.z);
   const aplink = (r, f) => gyviPriesai().filter(p => atstumas(p, d) < r).forEach(f);
