@@ -486,3 +486,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padayk, kad kovos judesiai būtų realistiškesni ir su daugiau įvairovės
 
 (Padaryta: ✅ kovos judesiai tikroviškesni ir įvairesni. 💡 Kokius smūgius moka lyderis, drakonas, gyvūnai ir priešai, parinko Claude. Lyderis smogia deriniais: kirtis iš viršaus, įstrižas, atgalinis, dūris, apsisukimas, smūgis skydu, spyris, kirtis iš šuolio. Gavę smūgį visi susvirduliuoja, nugalėti priešai nukrenta ir virsta dūmeliu. Kiek smūgis atima gyvybių, nepakeista.)
+
+### Trisdešimt trečias įrašas: gyvybių juostos ir maža lentelė
+
+> lyderio ir drakono gyvybės irgi turi būti juosta. tada gyvybių maisto ir linkmumo lentelė, kuri į yra kairiam viršuj kampe turi būti labiau optimizuota ir glaudesnė. Ant telefino ekrano užima stipriai per daug vietos.
+
+(Padaryta: ✅ lyderio ir drakono gyvybės rodomos juostomis, lentelė kampe glausta. 💡 Parinko Claude: to, kuriuo žaidžiame, juosta stora ir su skaičiumi, kito – plona; kovoje juosta su geltonu rėmeliu matoma ir virš galvos; kai gyvybių mažai, juosta raudona ir mirksi.)

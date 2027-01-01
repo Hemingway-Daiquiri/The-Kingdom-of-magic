@@ -118,7 +118,8 @@ function piesMygtukus() {
 }
 function piesBusena() {
   const i = issaugota, v = zaidejas.kas, s = KARALYSTES[kar], g = (e, t) => { if (e.textContent !== t) e.textContent = t; };
-  g($('gyvybes'), `❤️ ${Math.max(0, v.gyv)}/${v.maks()}`); g($('maistas'), `${s.maistoZenklas} ${i.maistas}` + (svecias() && !blogis && !geris ? `  ${KARALYSTES[pasaulis.kar].maistoZenklas} ${pas.maistas}` : '')); g($('moka'), `⭐ ${i.moka} iš ${JUDESIAI.length}`);
+  for (const [e, o] of [[$('gLyderis'), lyderis], [$('gDrakonas'), drakonas]]) { const m = o.maks(), n = Math.max(0, Math.min(m, o.gyv)), f = n / m, B = e.lastElementChild; B.firstElementChild.style.width = f * 100 + '%'; const kl = 'gyv' + (o === v ? ' mano' : '') + (f <= .3 ? ' mazai' : f <= .6 ? ' puse' : ''); if (e.className !== kl) e.className = kl; g(B.lastElementChild, `${n}/${m}`); }
+  g($('maistas'), `${s.maistoZenklas}${i.maistas}` + (svecias() && !blogis && !geris ? ` ${KARALYSTES[pasaulis.kar].maistoZenklas}${pas.maistas}` : '')); g($('moka'), `⭐${i.moka}/${JUDESIAI.length}`);
   for (const [e, k] of [['jSotumas', i.sotumas], ['jDziaugsmas', i.dziaugsmas]]) { $(e).style.width = k + '%'; $(e).className = k < SKAICIAI.treniruoteiReikia ? 'mazai' : ''; }
   g($('priesai'), kova && kova.tipas === 't' ? `👑 ❤️ ${Math.max(0, kova.priesai[0].gyv)}/${kova.priesai[0].maks}` : kova && kova.tipas === 'k' ? `👑 ${Math.max(0, karaliene.gyv)}   👿 ${gyviPriesai().length}` : kova && kova.tipas === 'm' ? `🎸 ❤️ ${milzinas.gyv}/${SKAICIAI.milzinoGyvybes}` : uzdavinys && uzdavinys.t === 2 ? `⏱️ ${Math.ceil(uzdavinys.laikas)}` : '');
   piesLaukima();
