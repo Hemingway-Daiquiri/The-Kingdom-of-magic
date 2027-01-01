@@ -44,9 +44,29 @@ function kurkMilzinoPasauli(kar) { // kviečiama sukūrus karalystę
     else { const l = medziaga(0xb4e84a, { emissive: 0x2c4a08 }); dalis(v, 'rut', l, 0, .1, 0, .55, .07, .85, .4); dalis(v, 'cil', medziaga(0x4c8a2a), 0, .12, 0, .05, 1.7, .05, 1.97); }
     const m = { o: d, rusis }; pasaulis.grupe.add(d); padekMaista(m, 42); d.visible = !issaugota.bugnai; if (issaugota.bugnai) m.laukia = 1; daiktai.push(m);
   }
-  milzinas = { o, kl, kareiviai, natos, zvaigzdes, daiktai, yra: true, griuva: 0, grizta: 0, gyv: SKAICIAI.milzinoGyvybes, zalojamas: 0, plakia: 0, nata: 0, faze: null, bugnai: kurkBugnus() };
+  const yra = !issaugota.lygis.m; if (!yra) kl.r = .01; // nugalėtas milžinas lieka žemėje
+  milzinas = { o, kl, kareiviai, natos, zvaigzdes, daiktai, yra, griuva: 0, derlius: yra ? 0 : 99, akmenys: kurkAkmenis(), augalai: kurkDerliu(), gyv: SKAICIAI.milzinoGyvybes, zalojamas: 0, plakia: 0, nata: 0, faze: null, bugnai: kurkBugnus() };
+  if (!yra) pridekUogu();
   milzinas.bugnai.position.set(0, 1.15, .62); milzinas.bugnai.visible = false; lyderioBugnai();
 }
+// Milžino gabalai, kurie nukrenta ir susigeria į žemę
+function kurkAkmenis() {
+  const a = atsitiktinis(77), V = MILZINO_VIETA, m = [medziaga(0x6b4a30), medziaga(0x8b8a80), medziaga(0x5c9a3c)];
+  return Array.from({ length: 20 }, (_, i) => { const k = a() * 6.283, t = a() * 3.6, d = .35 + a() * .55, o = dalis(pasaulis.grupe, 'rut', m[i % 3], V.x + Math.sin(k) * t, 0, V.z + Math.cos(k) * t, d, d * .8, d); o.visible = false; return { o, h: 1 + a() * 5, d }; });
+}
+// Derlius: javai, gėlės ir krūmai, kurie išdygsta milžino vietoje
+function kurkDerliu() {
+  const a = atsitiktinis(91), V = MILZINO_VIETA, jav = medziaga(0xf2c23a), st = medziaga(0x6fae3a), lap = medziaga(0x3f9a3c), uog = medziaga(0xf0264e), zied = [0xff7fb8, 0xffd93b, 0xffffff, 0xb77bff].map(c => medziaga(c));
+  return Array.from({ length: 46 }, (_, i) => {
+    const k = i * 2.4, t = 1 + Math.sqrt(i / 46) * 10, x = V.x + Math.sin(k) * t, z = V.z + Math.cos(k) * t, g = new THREE.Group(), r = i % 4;
+    if (r < 2) for (let n = 0; n < 4; n++) { const jx = (a() - .5) * .9, jz = (a() - .5) * .9, h = 1.1 + a() * .5; dalis(g, 'cil', st, jx, h / 2, jz, .035, h, .035); dalis(g, 'rut', jav, jx, h + .15, jz, .1, .3, .1); }
+    else if (r === 2) for (let n = 0; n < 3; n++) { const jx = (a() - .5), jz = (a() - .5), h = .6 + a() * .5; dalis(g, 'cil', st, jx, h / 2, jz, .04, h, .04); dalis(g, 'rut', zied[(i + n) % 4], jx, h, jz, .24, .13, .24); }
+    else { dalis(g, 'rut', lap, 0, .4, 0, .7, .55, .7); for (let n = 0; n < 6; n++) dalis(g, 'rut', uog, Math.sin(n * 1.05) * .58, .45 + (n % 3) * .16, Math.cos(n * 1.05) * .58, .12); }
+    g.position.set(x, aukstis(x, z), z); g.rotation.y = a() * 6; g.visible = false; g.traverse(n => { if (n.scale.x < .5) n.castShadow = false; }); pasaulis.grupe.add(g); return { o: g, po: 3 + t * .22 + a() * .6 };
+  });
+}
+function pridekUogu() { for (let i = 0; i < SKAICIAI.derliausUogos; i++) { const m = { o: kurkMaista('augalai'), derlius: true }; pasaulis.grupe.add(m.o); padekMaista(m); pasaulis.maistas.push(m); } }
+const uoguUzKrumeli = () => milzinas && !milzinas.yra ? SKAICIAI.derliausDidumas : 1;
 const lyderioBugnai = () => { if (milzinas && lyderis.o) lyderis.o.userData.k.add(milzinas.bugnai); };
 const arUztenkaBugnams = () => issaugota.rastai >= SKAICIAI.bugnamsReikia && issaugota.lapai >= SKAICIAI.bugnamsReikia;
 
@@ -78,7 +98,7 @@ function smukMilzinui() {
   if (m.faze !== 'uzburtas' || atstumas(lyderis, V) > 5) return;
   lyderis.r = Math.atan2(V.x - lyderis.x, V.z - lyderis.z); m.gyv -= SKAICIAI.smugioStiprumas; m.smugiai++; m.zalojamas = .25; garsas('smugis'); pabirk(V.x + (lyderis.x - V.x) * .5, aukstis(V.x, V.z) + 2.5, V.z + (lyderis.z - V.z) * .5, 0x8b8a80, 14, 5);
   if (m.gyv <= 0) { // subyra į žemes ir akmenis
-    slepkMuzika(); m.yra = false; m.griuva = 1; m.grizta = SKAICIAI.milzinasGrizta; m.kl.r = .01; baikKova(true); zinute('Milžinas subyrėjo! Kareiviai laisvi! 🏆', 4.5);
+    slepkMuzika(); m.yra = false; m.griuva = .5; m.derlius = 0; m.kl.r = .01; baikKova(true); zinute('Milžinas subyrėjo! Kareiviai laisvi! 🏆', 2.8);
     for (let i = 0; i < 5; i++) pabirk(V.x + Math.sin(i * 1.3) * 1.5, aukstis(V.x, V.z) + 1 + i, V.z + Math.cos(i * 1.3) * 1.5, i % 2 ? 0x6b4a30 : 0x8b8a80, 16, 7);
   } else if (m.smugiai >= SKAICIAI.smugiuPerKarta) { zinute('Milžinas atsipeikėjo! Vėl mušk būgnus!'); pradekMuzika(); }
 }
@@ -105,7 +125,11 @@ function atnaujinkMuzika(dt) { // vyksta dvikovos metu
 function atnaujinkMilzina(dt) { // vyksta visada, kai esame augalų karalystėje
   const m = milzinas; if (!m) return; const V = MILZINO_VIETA, v = zaidejas.kas, i = issaugota, d = atstumas(v, V);
   m.plakia = Math.max(0, m.plakia - dt * 2.5); m.zalojamas = Math.max(0, m.zalojamas - dt); m.griuva = Math.max(0, m.griuva - dt);
-  if (!m.yra) { m.grizta -= dt; if (m.grizta <= 0 && d > 18) { m.yra = true; m.kl.r = 2.4; m.gyv = SKAICIAI.milzinoGyvybes; } }
+  if (!m.yra) { // žemė pasiima milžiną, ir užauga derlius
+    const pries = m.derlius; m.derlius += dt;
+    if (pries < 3.2 && m.derlius >= 3.2) { zinute('Žemė pasiėmė milžiną, ir derlius pagerėjo! 🌾🍓', 4.5); garsas('pergale'); }
+    if (pries < 5 && m.derlius >= 5) { pridekUogu(); perpiesk(); }
+  }
   else if (!kova) {
     m.nata -= dt; if (m.nata <= 0) { m.nata = .55; m.plakia = 1; if (d < 20) garsas('gitara' + Math.floor(Math.random() * 5)); }
     if (!i.bugnai && !pramoga && d < SKAICIAI.arenosDydis - 3 && zaidejas.uzburtas <= 0) { zaidejas.uzburtas = 2.6; zaidejas.ore = 0; zinute('Milžino muzika tave užbūrė! Reikia savo būgnų. 🥁', 4); garsas('ne'); perpiesk(); }
@@ -119,11 +143,16 @@ function atnaujinkMilzina(dt) { // vyksta visada, kai esame augalų karalystėje
 
 function rodykMilzina() {
   const m = milzinas; if (!m) return; const V = MILZINO_VIETA, u = m.o.userData, y = aukstis(V.x, V.z), uz = m.faze === 'uzburtas', s = Math.sin(laikas * 5.7);
-  m.o.visible = m.yra || m.griuva > 0; m.o.scale.set(1 + (1 - (m.yra ? 1 : m.griuva)) * .6, m.yra ? 1 + m.zalojamas * .3 : Math.max(.02, m.griuva), 1 + m.zalojamas * .3);
+  m.o.visible = m.yra || m.griuva > 0; m.o.scale.set(1 + (1 - (m.yra ? 1 : m.griuva * 2)) * .6, m.yra ? 1 + m.zalojamas * .3 : Math.max(.02, m.griuva * 2), 1 + m.zalojamas * .3);
   const t = kova && kova.tipas === 'm' ? Math.atan2(lyderis.x - V.x, lyderis.z - V.z) : 0; if (!uz) m.o.rotation.y += Math.atan2(Math.sin(t - m.o.rotation.y), Math.cos(t - m.o.rotation.y)) * .06;
   u.k.rotation.z = uz ? Math.sin(laikas * 2) * .13 : s * .035; u.galva.rotation.z = uz ? Math.sin(laikas * 2.4) * .35 : s * .09; u.galva.rotation.x = uz ? .25 : Math.abs(s) * .12;
   u.rankos[0].rotation.x = uz ? .35 : -.15 + m.plakia * .35; u.rankos[1].rotation.x = uz ? .35 : -.35; u.git.rotation.x = uz ? .15 : 0;
   u.akys.forEach(a => { a.material.color.setHex(uz ? 0xd06bff : 0xffe27a); a.scale.setScalar(uz ? .2 + Math.sin(laikas * 9) * .05 : .17); }); u.plaukai.forEach((p, i) => { p.rotation.x = -.58 + Math.sin(laikas * 2.8 + i) * .06; p.rotation.z = Math.sin(laikas * 2.3 + i * 2) * .07; });
+  for (const a of m.akmenys) { // krenta, paguli ir susigeria
+    const t = m.derlius; a.o.visible = !m.yra && t < 4; if (!a.o.visible) continue;
+    a.o.position.y = aukstis(a.o.position.x, a.o.position.z) + Math.max(a.d * .4, a.h - 9 * t * t) - sklandu((t - 1.6) / 2.2) * 1.6; a.o.rotation.x = Math.min(t, .8) * 4;
+  }
+  for (const a of m.augalai) { const t = m.yra ? 0 : sklandu((m.derlius - a.po) / 1.4); a.o.visible = t > 0; a.o.scale.setScalar(Math.max(.01, t * (1 + Math.sin(t * Math.PI) * .25))); a.o.rotation.z = Math.sin(laikas * 1.6 + a.po * 5) * .05; }
   m.natos.forEach((n, i) => { const f = (laikas * .35 + i / 3) % 1; n.visible = m.yra && !uz; n.position.set(V.x + Math.sin(i * 2.1 + laikas * .4) * (2 + f * 4), y + 3.5 + f * 4, V.z + 1.5 + Math.cos(i * 2.1 + laikas * .4) * (1 + f * 3)); n.material.opacity = Math.sin(f * Math.PI); });
   m.zvaigzdes.visible = uz; m.zvaigzdes.position.set(V.x + Math.sin(laikas * 4) * .8, y + 6.8, V.z + Math.cos(laikas * 4) * .8);
   for (const k of m.kareiviai) { // užburti šoka pagal milžino muziką, laisvi džiūgauja

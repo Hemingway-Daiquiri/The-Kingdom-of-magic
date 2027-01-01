@@ -212,7 +212,7 @@ function zingsnis(dt) {
     for (const m of pasaulis.maistas) {
       if (m.laukia > 0) { m.laukia -= dt; if (m.laukia <= 0) padekMaista(m); continue; }
       m.o.userData.v.rotation.y = laikas * 1.6; m.o.userData.v.position.y = .8 + Math.sin(laikas * 2.5 + m.x) * .15;
-      if (atstumas(m, v) < 1.8 && !kova) { m.o.visible = false; m.laukia = 12; i.maistas++; garsas('paima'); pabirk(m.x, aukstis(m.x, m.z) + 1, m.z, s.suvis, 8); saugok(); perpiesk(); }
+      if (atstumas(m, v) < 1.8 && !kova) { m.o.visible = false; m.laukia = 12; i.maistas += uoguUzKrumeli(); garsas('paima'); pabirk(m.x, aukstis(m.x, m.z) + 1, m.z, s.suvis, 8); saugok(); perpiesk(); }
     }
     atnaujinkDraugus(dt); atnaujinkMilzina(dt); atnaujinkKova(dt, laikas);
   } else treniruote.t += dt;

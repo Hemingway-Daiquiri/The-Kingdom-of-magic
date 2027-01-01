@@ -133,13 +133,16 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 3. Kai jis groja, groji ir tu. Jis nebegirdi savo muzikos ir užsihipnotizuoja tavąja.
 4. Tada gali jį smūgiuoti. Jis turi **10 gyvybių**, taigi reikia **10 smūgių**.
 
+5. ✅ Nugalėtas milžinas **subyra, jį pasiima žemė, ir taip pagerėja derlius**.
+
 Ką parinkome patys 💡
 
 - Būgnams reikia 3 rąstų ir 3 lapų.
 - Be būgnų milžino muzika trumpam užburia ir mus.
 - Aplink milžiną šoka 4 užburti gamtos kareiviai. Nugalėjus milžiną, jie laisvi.
 - Po 4 smūgių milžinas atsipeikėja, ir vėl reikia mušti būgnus.
-- Nugalėtas milžinas subyra į žemes ir akmenis, o po minutės vėl atsistoja.
+- Milžino vietoje išdygsta javai, gėlės ir uogų krūmai, o iš kiekvieno uogų krūmelio gauname po 2 uogas.
+- ❓ Ar milžinas kada nors vėl išauga iš žemės? Kol kas ne.
 
 ---
 
@@ -252,3 +255,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Šeštas įrašas: ką kuriame toliau
 
 > A (milžiną su gitara, kurį reikia nugalėti būgnais)
+
+### Septintas įrašas: kas nutinka nugalėtam milžinui
+
+> milžinas subyra, jį žemė pasiema ir taip būna pagerinamas derlius

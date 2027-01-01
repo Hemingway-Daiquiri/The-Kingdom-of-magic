@@ -24,7 +24,8 @@ const SKAICIAI = {
   milzinoGyvybes: 10,         // milžinas turi 10 gyvybių, reikia 10 smūgių
   smugiuPerKarta: 4,          // po tiek smūgių milžinas atsipeikėja ir vėl reikia groti
   milzinasUzburtas: 8,        // kiek sekundžių milžinas būna užburtas
-  milzinasGrizta: 60,         // po kiek sekundžių milžinas vėl atsistoja
+  derliausUogos: 12,          // kiek papildomų uogų užauga ten, kur žemė pasiėmė milžiną
+  derliausDidumas: 2,         // kiek uogų gauname iš vieno krūmelio, kai derlius pagerėja
   bugnamsReikia: 3,           // kiek rąstų ir kiek lapų reikia būgnams
   muzikosPradzia: 0.5,        // kiek muzikos jėgos turime pradžioje (1 = laimėjome)
   natosJega: 0.1,             // kiek jėgos prideda pataikyta nata

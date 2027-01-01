@@ -44,7 +44,9 @@ function kurkMaista(kar) {
   g.userData.v = v; return g;
 }
 function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
-  let x, z; do { const r = 8 + Math.random() * (toli - 8), k = Math.random() * 6.283; x = Math.cos(k) * r; z = Math.sin(k) * r; }
+  let x, z;
+  if (m.derlius) { const r = 2 + Math.random() * 8.5, k = Math.random() * 6.283; x = MILZINO_VIETA.x + Math.cos(k) * r; z = MILZINO_VIETA.z + Math.sin(k) * r; } // derliaus uogos auga milžino vietoje
+  else do { const r = 8 + Math.random() * (toli - 8), k = Math.random() * 6.283; x = Math.cos(k) * r; z = Math.sin(k) * r; }
   while (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + 1));
   m.x = x; m.z = z; m.laukia = 0; m.o.visible = true; m.o.position.set(x, aukstis(x, z), z);
 }
