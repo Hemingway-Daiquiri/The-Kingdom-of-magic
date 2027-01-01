@@ -1,0 +1,66 @@
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--spalva:#2c8fd6;--tamsi:#12263a;--sviesi:#fff}
+html,body{height:100%;overflow:hidden;background:var(--tamsi);color:var(--tamsi);font:600 16px/1.3 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#ekranas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;border-radius:16px;background:var(--sviesi);min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+button:focus-visible{outline:4px solid #ffd93b;outline-offset:2px}
+.didelis{background:#ffd93b;font-size:22px;min-height:56px;padding:10px 40px}
+
+#pradzia{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:16px;pointer-events:none}
+#pradzia button{pointer-events:auto}
+#pradzia header{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
+#pradzia header p{font-size:20px;margin-top:6px}
+#apacia{width:100%;max-width:760px;display:grid;gap:12px;justify-items:center}
+#aprasymas{background:rgba(255,255,255,.93);border-radius:16px;padding:10px 16px;max-width:600px}
+#korteles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+#korteles button{display:grid;gap:2px;justify-items:center;padding:8px 4px}
+#korteles span{font-size:30px}
+#korteles [aria-pressed=true]{background:var(--spalva);color:#fff}
+
+#virsus{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#busena{background:rgba(255,255,255,.9);border-radius:16px;padding:8px 12px;width:228px;display:grid;gap:5px;font-size:14px}
+.eil{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+.juosta{width:96px;height:12px;border-radius:6px;background:#cfd8e0;overflow:hidden}
+.juosta i{display:block;height:100%;width:50%;background:#3bab4a}
+.juosta i.mazai{background:#e2482d}
+#meniu{display:flex;gap:8px;pointer-events:auto}
+#meniu button{width:48px;padding:0;font-size:20px}
+#uzduotis{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--tamsi);color:#fff;border-radius:16px;padding:9px 16px;max-width:min(430px,calc(100vw - 620px));text-align:center;pointer-events:none}
+#priesai{position:fixed;top:70px;left:50%;transform:translateX(-50%);color:#fff;font-size:20px;text-shadow:0 2px 4px #000;text-align:center;pointer-events:none}
+#zinute{position:fixed;top:32%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;background:#ffd93b;border-radius:18px;padding:12px 20px;font-size:20px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#zinute.rodo{opacity:1}
+#vairas{position:fixed;left:26px;bottom:26px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(255,255,255,.7);display:none;pointer-events:none}
+#vairas i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff}
+.lietimas #vairas{display:block}
+#mygtukai{position:fixed;right:12px;bottom:12px;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;gap:8px;max-width:420px}
+#mygtukai button{display:grid;justify-items:center;align-content:center;min-width:78px;min-height:64px;padding:5px 9px;font-size:13px}
+#mygtukai span,#judesiai span{font-size:24px;line-height:1.1}
+#mygtukai .svarbus{background:#ffd93b}
+#mygtukai .blankus{opacity:.55}
+.klav{font-size:11px;opacity:.65}
+.lietimas .klav{display:none}
+#judesiai{position:fixed;right:12px;bottom:164px;display:grid;grid-template-columns:repeat(6,58px);gap:6px}
+#judesiai:empty{display:none}
+#judesiai button{position:relative;height:58px;padding:2px;display:grid;justify-items:center;align-content:center;overflow:hidden}
+#judesiai button i{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(18,38,58,.5)}
+
+#treniruote{position:fixed;inset:0;display:grid;place-items:center;background:rgba(18,38,58,.55);padding:14px}
+.langas{background:#fff;border-radius:24px;padding:20px;width:min(460px,100%);text-align:center;display:grid;gap:12px;justify-items:center}
+#tJuosta{position:relative;width:100%;height:44px;border-radius:14px;background:#dbe3ea;overflow:hidden}
+#tZalia{position:absolute;top:0;bottom:0;background:#3bab4a}
+#tZyma{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--tamsi)}
+#tTaskai{font-size:28px;letter-spacing:6px}
+#tBaigti{box-shadow:none;background:#e8edf1}
+
+@media(max-width:900px){#uzduotis{top:128px;max-width:calc(100vw - 24px);width:max-content;font-size:15px}#priesai{top:180px}}
+@media(max-width:600px){#korteles{gap:6px}#korteles button{font-size:14px}#busena{width:208px}
+  #judesiai{grid-template-columns:repeat(6,1fr);left:12px;bottom:168px;gap:5px}#judesiai button{height:48px}#vairas{left:14px;bottom:20px;width:112px;height:112px}
+  #mygtukai{max-width:calc(100vw - 150px)}#mygtukai button{min-width:66px;min-height:60px;font-size:12px;padding:4px 6px}}
+@media(max-height:460px){#uzduotis{top:10px;left:250px;right:130px;transform:none;width:auto;max-width:none;font-size:14px;padding:6px 12px}h1{font-size:24px}#pradzia{padding:8px}#pradzia header p{display:none}#priesai{top:60px}
+  #judesiai{bottom:86px;grid-template-columns:repeat(6,50px)}#judesiai button{height:46px}
+  #korteles span{font-size:22px}#aprasymas{font-size:14px;padding:6px 12px}#apacia{gap:8px}.didelis{min-height:46px;font-size:18px}
+  #mygtukai{max-width:none;flex-wrap:nowrap}.langas{padding:12px;gap:8px}}

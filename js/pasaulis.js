@@ -1,0 +1,117 @@
+// Karalystės vaizdas: žemė, medžiai, uolos, maistas ir kovos ratai.
+const piesejas = (() => {
+  try { return new THREE.WebGLRenderer({ canvas: document.getElementById('ekranas'), antialias: true }); } catch (e) { return null; }
+})();
+const scena = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(52, 1, .1, 260);
+const dangausSviesa = new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.5), saule = new THREE.DirectionalLight(0xfff3dc, 2.1);
+saule.castShadow = true; saule.shadow.mapSize.set(1024, 1024); saule.shadow.normalBias = .06;
+Object.assign(saule.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 110 });
+scena.add(dangausSviesa, saule, saule.target);
+if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.min(devicePixelRatio, 2)); }
+
+const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
+const pasaulis = { grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
+
+function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+const sklandu = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+
+function aukstis(x, z) {
+  let h = Math.sin(x * .11 + 1) * Math.cos(z * .09) * 1.5 + Math.sin(x * .05 - z * .07) * 1.6 + 1.5;
+  let lygu = sklandu((Math.hypot(x, z) - 7) / 9);
+  for (const a of Object.values(ARENOS)) lygu = Math.min(lygu, sklandu((Math.hypot(x - a.x, z - a.z) - SKAICIAI.arenosDydis) / 8));
+  h = 1 + (h - 1) * lygu;
+  return h - sklandu((Math.hypot(x, z) - SKAICIAI.pasaulioDydis + 1) / 9) * 6;
+}
+const arLaisva = (x, z) => Math.hypot(x, z) > 9 && Object.values(ARENOS).every(a => Math.hypot(x - a.x, z - a.z) > SKAICIAI.arenosDydis + 3);
+
+// Pasodina daug vienodų dalykų vienu ypu, kad žaidimas nelėtėtų
+function sodink(vietos, forma, med, y, sx, sy, sz, rx = 0, dx = 0) {
+  const o = new THREE.InstancedMesh(FORMOS[forma], med, vietos.length), d = new THREE.Object3D();
+  vietos.forEach((v, i) => {
+    d.position.set(v.x + dx * v.d * Math.cos(v.r), aukstis(v.x, v.z) + y * v.d, v.z - dx * v.d * Math.sin(v.r));
+    d.scale.set(sx * v.d, sy * v.d, sz * v.d); d.rotation.set(rx, v.r, 0); d.updateMatrix(); o.setMatrixAt(i, d.matrix);
+  });
+  o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; pasaulis.grupe.add(o);
+}
+
+function kurkMaista(kar) {
+  const g = new THREE.Group(), v = sanaris(g, 0, .7, 0);
+  if (kar === 'ledas') { const m = medziaga(0x59c4f7, { emissive: 0x0f5a8a }); dalis(v, 'kri', m, 0, 0, 0, .3, .6, .3); dalis(v, 'kri', m, .28, -.18, 0, .16, .34, .16, 0, 0, -.5); }
+  if (kar === 'ugnis') { dalis(v, 'kug', medziaga(0xff2a1a, { emissive: 0x7a0a00 }), 0, 0, 0, .25, .95, .25, 2.8); dalis(v, 'cil', medziaga(0x4fbf3a), 0, .5, -.16, .07, .25, .07); }
+  if (kar === 'vanduo') { const m = medziaga(0xff9a3c, { emissive: 0x6a2a00 }); dalis(v, 'rut', m, 0, 0, 0, .18, .3, .5); dalis(v, 'kug', m, 0, 0, -.58, .08, .4, .34, 1.57); }
+  if (kar === 'augalai') { const m = medziaga(0xf0264e, { emissive: 0x5a0012 }); for (const [x, y] of [[-.2, 0], [.2, 0], [0, .3]]) dalis(v, 'rut', m, x, y, 0, .24); dalis(v, 'rut', medziaga(0x37a837), 0, .56, 0, .24, .07, .24); }
+  g.userData.v = v; return g;
+}
+function padekMaista(m) {
+  let x, z; do { const r = 8 + Math.random() * (SKAICIAI.pasaulioDydis - 14), k = Math.random() * 6.283; x = Math.cos(k) * r; z = Math.sin(k) * r; }
+  while (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + 1));
+  m.x = x; m.z = z; m.laukia = 0; m.o.visible = true; m.o.position.set(x, aukstis(x, z), z);
+}
+
+function kurkPasauli(kar) {
+  if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
+  scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.maistas = []; pasaulis.ratai = {};
+  scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);
+
+  const zf = new THREE.PlaneGeometry(R * 2 + 24, R * 2 + 24, 76, 76).toNonIndexed(); zf.rotateX(-Math.PI / 2);
+  const p = zf.attributes.position, sp = new Float32Array(p.count * 3), c1 = new THREE.Color(s.zeme), c2 = new THREE.Color(s.zeme2), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) p.setY(i, aukstis(p.getX(i), p.getZ(i)));
+  for (let i = 0; i < p.count; i += 3) {
+    const x = p.getX(i), z = p.getZ(i); c.lerpColors(c1, c2, Math.min(1, Math.max(0, .45 + Math.sin(x * .21) * Math.cos(z * .17) * .5 + Math.sin(i * 12.9) * .09)));
+    for (let j = 0; j < 3; j++) c.toArray(sp, (i + j) * 3);
+  }
+  zf.setAttribute('color', new THREE.BufferAttribute(sp, 3)); zf.computeVertexNormals();
+  const zeme = new THREE.Mesh(zf, new THREE.MeshLambertMaterial({ vertexColors: true })); zeme.receiveShadow = true; g.add(zeme);
+  const jura = new THREE.Mesh(new THREE.CircleGeometry(230, 40), new THREE.MeshLambertMaterial({ color: s.jura, emissive: kar === 'ugnis' ? 0xc23000 : 0, transparent: true, opacity: .82 }));
+  jura.rotation.x = -Math.PI / 2; jura.position.y = kar === 'vanduo' ? .55 : -.9; g.add(jura); pasaulis.jura = jura;
+
+  const a = atsitiktinis({ ledas: 11, ugnis: 23, vanduo: 37, augalai: 51 }[kar]);
+  const vietos = (n, r) => { const v = []; let b = 0; while (v.length < n && b++ < 3000) {
+    const k = a() * 6.283, d = Math.sqrt(a()) * (R - 3), x = Math.cos(k) * d, z = Math.sin(k) * d;
+    if (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + r + 1.6)) continue;
+    const t = { x, z, d: .8 + a() * .6, r: a() * 6.283 }; v.push(t); if (r) pasaulis.kliutys.push({ x, z, r: r * t.d }); } return v; };
+
+  if (kar === 'ledas') {
+    const m = vietos(75, .7), kr = vietos(34, .8), pu = vietos(40, 0), sn = medziaga(0xffffff), eg = medziaga(0x3f8a86);
+    sodink(m, 'cil', medziaga(0x6b4a3a), .6, .25, 1.4, .25);
+    [[1.9, 1.6, 2], [3, 1.25, 1.7], [4, .85, 1.5]].forEach(([y, r, h]) => { sodink(m, 'kug', eg, y, r, h, r); sodink(m, 'kug', sn, y + h * .24, r * .62, h * .56, r * .62); });
+    const led = medziaga(0x7fd0f7, { emissive: 0x124a70 }); sodink(kr, 'kri', led, .9, .55, 2, .55); sodink(kr, 'kri', led, .5, .4, 1.2, .4, .4, .7);
+    sodink(pu, 'rut', sn, 0, 1.3, .5, 1);
+  } else if (kar === 'ugnis') {
+    const u = vietos(55, .9), m = vietos(34, .4), l = vietos(40, 0), ak = medziaga(0x33222a), zar = medziaga(0xff6a1a, { emissive: 0xd63a00 });
+    sodink(u, 'kug', ak, 1.3, 1.3, 3.2, 1.2); sodink(u, 'kug', zar, 2.75, .42, .75, .4); sodink(u, 'kug', ak, .6, .8, 1.7, .8, .2, 1.1);
+    sodink(m, 'cil', ak, 1.3, .17, 2.6, .17); sodink(m, 'kug', ak, 2.5, .13, 1.7, .13, .8); sodink(m, 'kug', ak, 2.3, .13, 1.6, .13, -.8);
+    sodink(l, 'cil', zar, .03, 1.3, .12, .9);
+  } else if (kar === 'vanduo') {
+    const u = vietos(45, .9), p1 = vietos(42, .3), d = vietos(55, 0);
+    sodink(u, 'rut', medziaga(0x6f8f95), .4, 1.2, 1, 1); sodink(u, 'rut', medziaga(0xff7f8e), 1.3, .25, 1, .25); sodink(u, 'rut', medziaga(0xffb95e), 1.2, .22, .8, .22, .5, .5);
+    sodink(p1, 'cil', medziaga(0xa5774a), 2, .2, 4.2, .2); const lp = medziaga(0x35a35a);
+    for (const r of [-1, -.35, .35, 1]) sodink(p1.map(t => ({ ...t, r: t.r + r * 1.5 })), 'rut', lp, 4.1, .35, .12, 1.7, r * .45, r * .5);
+    sodink(d, 'kug', medziaga(0x1f9a7a), .7, .1, 1.7, .25);
+  } else {
+    const m = vietos(85, .6), kr = vietos(45, .5), ge = vietos(110, 0), l1 = medziaga(0x3b9440), l2 = medziaga(0x5fb748);
+    sodink(m, 'cil', medziaga(0x7a5232), 1.1, .32, 2.4, .32); sodink(m, 'rut', l1, 3.2, 1.6, 1.4, 1.6); sodink(m, 'rut', l2, 4.3, 1.1, 1, 1.1, 0, .4); sodink(m, 'rut', l2, 2.9, 1, .9, 1, 0, 1);
+    sodink(kr, 'rut', l1, .4, 1, .8, 1); sodink(kr, 'rut', l2, .5, .6, .6, .6, 0, .7);
+    sodink(ge, 'cil', l1, .25, .04, .6, .04); sodink(ge.filter((_, i) => i % 2), 'rut', medziaga(0xff7fb8), .6, .2, .12, .2); sodink(ge.filter((_, i) => !(i % 2)), 'rut', medziaga(0xffd93b), .6, .2, .12, .2);
+  }
+  for (const [t, v] of Object.entries(ARENOS)) { // kovos ratai: raudonas – drakonų, mėlynas – lyderių
+    const spalva = t === 'd' ? 0xe2482d : 0x3a6fe0, r = new THREE.Group(); r.position.set(v.x, aukstis(v.x, v.z), v.z);
+    const ziedas = new THREE.Mesh(new THREE.TorusGeometry(SKAICIAI.arenosDydis, .3, 6, 48), medziaga(spalva, { emissive: spalva, emissiveIntensity: .35 })); ziedas.rotation.x = Math.PI / 2; r.add(ziedas);
+    for (let i = 0; i < 8; i++) { const k = i * .785; dalis(r, 'cil', medziaga(0x4a4258), Math.cos(k) * SKAICIAI.arenosDydis, 1, Math.sin(k) * SKAICIAI.arenosDydis, .4, 2.2, .4); dalis(r, 'kri', ziedas.material, Math.cos(k) * SKAICIAI.arenosDydis, 2.7, Math.sin(k) * SKAICIAI.arenosDydis, .35, .6, .35); }
+    const zn = zenklas(t === 'd' ? '🐉' : '⚔️', 4.5); zn.position.y = 7; r.add(zn); g.add(r); pasaulis.ratai[t] = { o: r, zn };
+  }
+  for (let i = 0; i < SKAICIAI.maistoPasaulyje; i++) { const m = { o: kurkMaista(kar) }; g.add(m.o); padekMaista(m); pasaulis.maistas.push(m); }
+}
+
+function zenklas(tekstas, dydis) { // ore kabantis paveikslėlis
+  const c = document.createElement('canvas'); c.width = c.height = 128; const t = c.getContext('2d');
+  t.font = '96px sans-serif'; t.textAlign = 'center'; t.textBaseline = 'middle'; t.fillText(tekstas, 64, 70);
+  const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); o.scale.setScalar(dydis); return o;
+}
+
+// Sustabdo prie medžių, uolų ir karalystės krašto
+function stumk(v, r) {
+  for (const k of pasaulis.kliutys) { const dx = v.x - k.x, dz = v.z - k.z, d = Math.hypot(dx, dz), m = k.r + r; if (d < m && d > .001) { v.x = k.x + dx / d * m; v.z = k.z + dz / d * m; } }
+  const d = Math.hypot(v.x, v.z), R = SKAICIAI.pasaulioDydis - 2; if (d > R) { v.x *= R / d; v.z *= R / d; }
+}

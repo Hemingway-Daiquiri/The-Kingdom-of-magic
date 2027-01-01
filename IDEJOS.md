@@ -44,6 +44,29 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 
 ---
 
+### Valdymas ir drakonas ✅
+
+- Pasaulis 3D, žiūrime iš drono, po pasaulį galima vaikščioti.
+- Lyderį pasirenkame: **Vandens, Ledo, Ugnies arba Augalų**. Pradedame to lyderio karalystėje.
+- Drakonas yra palydovas ir padeda. Jį galima pasirinkti ir valdyti. Drakonas irgi yra pagal karalystę.
+- Drakoną reikia maitinti, su juo žaisti ir jį treniruoti, kad galėtų kariauti.
+- Gautą drakoną mokome po vieną judesį. Iš viso jis gali išmokti **12 judesių**.
+- Kiekvienas drakonas skirtingas: kitaip reikia elgtis, kitoks maistas.
+- Kartais kovoja tik drakonai, kartais tik lyderiai.
+
+### Ką parinkome patys 💡
+
+| Drakonas | Maistas | Būdas | Mėgstamas žaidimas |
+|---|---|---|---|
+| ❄️ Ledo | ledo kristalai | ramus, ištikimas | gaudyti gniūžtes |
+| 🔥 Ugnies | aitrieji pipirai | padūkęs, greitai išalksta | gaudynės |
+| 🌊 Vandens | žuvys | žaismingas, greitai nuobodžiauja | burbulai |
+| 🌿 Augalų | uogos | drovus | slėpynės |
+
+12 judesių iš eilės: letenos smūgis, šūvis (kiekvienam savas), greitas šuolis, uodegos kirtis, skydas, skrydis, sustabdymas (kiekvienam savas), slėpimasis, gydymas, trigubas šūvis, riaumojimas, audra (kiekvienam sava).
+
+---
+
 ## 3. Karalystės
 
 | Karalystė | Spalvos ir vieta | Karalienė | Kareiviai / sargai | Drakonai | Kiti gyviai |
@@ -68,7 +91,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 | Ledo karalienė | ❓ | ✅ Visus prižiūri |
 | Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
 | **Ledo žudikas** (gyvūnėlis) | ❓ | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
-| **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, 🔎 todėl padeda kaip šuo |
+| **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, ✅ padeda kaip šuo |
 
 ### 🔥 Ugnies karalystė
 
@@ -120,6 +143,7 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 |---|---|
 | Milžino su gitara gyvybės | 10 ✅ |
 | Vienas smūgis atima | 1 gyvybę ✅ |
+| Drakono judesių | 12 ✅ |
 | Visa kita | ❓ parinksime kurdami |
 
 ---
@@ -130,17 +154,17 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 
 | Nr. | Klausimas | A | B | C | Atsakymas |
 |---|---|---|---|---|---|
-| 1 | Kaip matome žaidimą? | Iš viršaus, vaikštome po pasaulį | Iš šono, bėgame ir šokinėjame | | |
-| 2 | Kuo žaidžiame? | Karalystės lyderiu | Drakonu | Pasirenkame patys | |
-| 3 | Nuo kurios karalystės pradedame? | Ledo | Ugnies | Gamtos | |
-| 4 | Kaip auginame gyvūną? | Maitiname | Maitiname ir žaidžiame | Maitiname, žaidžiame ir treniruojame | |
-| 5 | Kas kovoja? | Mes patys | Mūsų gyvūnai | Visi kartu | |
+| 1 | Kaip matome žaidimą? | Iš viršaus, vaikštome po pasaulį | Iš šono, bėgame ir šokinėjame | | **Iš drono, 3D pasaulis, galima vaikščioti** ✅ |
+| 2 | Kuo žaidžiame? | Karalystės lyderiu | Drakonu | Pasirenkame patys | **C**: lyderiu, o drakoną galima perimti ✅ |
+| 3 | Nuo kurios karalystės pradedame? | Ledo | Ugnies | Gamtos | **Ten, kur pasirinktas lyderis** ✅ |
+| 4 | Kaip auginame gyvūną? | Maitiname | Maitiname ir žaidžiame | Maitiname, žaidžiame ir treniruojame | **C**, mokome po vieną judesį, iš viso 12 ✅ |
+| 5 | Kas kovoja? | Mes patys | Mūsų gyvūnai | Visi kartu | **Kartais tik drakonai, kartais tik lyderiai** ✅ |
 
 ### Ar teisingai išgirdome?
 
 | Nr. | Įraše | Mes supratome | Atsakymas |
 |---|---|---|---|
-| 6 | „galėsite nužudyti kaip šunį“ (kiškis) | „**naudoti** kaip šunį“: jis užuodžia ir padeda ieškoti | |
+| 6 | „galėsite nužudyti kaip šunį“ (kiškis) | „**naudoti** kaip šunį“: jis užuodžia ir padeda ieškoti | **Taip, padeda kaip šuo** ✅ |
 | 7 | „pjaudosi ledu“ (ledo žudikas) | „**spjaudosi** ledu“ | |
 | 8 | „rudaplūdžiai“ (gamtos kareiviai) | „**rudaplaukiai**“ | |
 | 9 | „persimantantys“ (vandens kareiviai) | „**permatomi**“ | |
@@ -161,15 +185,15 @@ Gauni gyvūną → Rūpiniesi ir augini → Jis išmoksta galią → Kova → Su
 
 ## 7. Planas
 
-💡 Tai pasiūlymas. Jis gali keistis pagal atsakymus. Čia parašyta, jei pradėtume nuo ledo.
+💡 Tai pasiūlymas, jis gali keistis.
 
 | Versija | Ką jau galima daryti | Ko reikia iš vaikų |
 |---|---|---|
-| **V1. Ledo žudikas** | Vaikštai po sniegą, renki ledą, maitini gyvūnėlį, jis išmoksta spjaudytis ledu ir sustingdo priešus | 1–5 klausimai |
-| **V2. Ledo karalystė** | Atsiranda karalienė, kareiviai, ledo drakonas ir sniego kiškis, kuris slepiasi | 6, 7, 11, 16 |
-| **V3. Gamtos sala** | Kova su milžinu, kuris groja gitara: pasidarai būgnus, groji, 10 smūgių | 8, 10 |
-| **V4. Ugnis, vanduo, vėjas** | Trys naujos karalystės su savo drakonais | 9, 14 |
-| **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 12, 13 |
+| **V1. Lyderis ir drakonas** (padaryta) | 4 karalystės, 4 lyderiai, 4 drakonai, maitinimas, žaidimai, 12 judesių, drakonų ir lyderių kovos | išbandyti |
+| **V2. Gyvi kaimynai** | Sniego kiškis padeda ieškoti, ledo žudikas spjaudosi ledu, atsiranda karalienės ir kareiviai | 7, 8, 9, 11 |
+| **V3. Milžinas su gitara** | Pasidarai būgnus, groji, 10 smūgių | 10 |
+| **V4. Kelionės** | Iš vienos karalystės keliauji į kitą, atsiranda vėjo karalystė | 12, 14 |
+| **V5. Blogio vartai** | Piktosios raganos, tamsos karalius, taikos arba karo pabaiga | 13 |
 
 ---
 
@@ -192,3 +216,13 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Dar gamtiniai augalų bus. Augalų atrodys taip. Karalienė bus taip kaip tokia žemė. Nu, ir jinai bus iš augalų. Jeigu jos nebėra, tai reiškia, kad augalai dingsta. Tai jie turi labai saugoti savo karalienę kareiviai. Kareiviai bus rudaplūdžiai, nes jie gyvena tokioj kaip saloj. Kur daug medžių ir jie turi užsimaskuoti medžiuose. Jo. Ir jie turės tokias kepures, kurios atrodys kaip tipo, kad galėtų pasislėpti krūmuose. Ir jų ginklai bus tokie labai dideli kirviai, kurie bus su žaliai žaliai žaliomis rankenomis. Tu pradėsi su augalais. Ką? E, tada jų drakonai bus žali su tokiais kaip žiedais ant kai kurių žvynų. Kad galėtų taip pat užsimaskuoti gamtoje. Visi visi gyvūnai mistiniai turi būti panašūs į aplinką dėl to, kad galėtų užsimaskuoti, kad jų priešai ne nepamatytų. Bet patys galėtų prisėlinti.
 >
 > O dar vienas. Gamtos dar bus toksai iš žemės milžinas. Jisai bus iš žemių. Akmenų. Jo, ir akmenų ir jo jis jo pirštai tenais visokie bus iš šaknų. Kai kurie bus su tokiais, nu, yra vienas toks milžinas ir jis turės taip tokius ilgus plaukus ir turės gitarą. Ir jeigu jisai groja, jie nu tie, kurie jos klausosi tos muzikos, jie kaip užsinuodija tą muziką. Ir užsihipnotizuoja ir tampa tarsi jo įpėdiniai ir jam paklūsta, ką jis sako. Taip. Bet kaip nu galėtų tą milžiną? Tiesiog reikia, nu, tu, jeigu tu ten esi, tau reikia visada gamtoje sukurti savo instrumentą. Geriausia būtų būgnai. Ir kai jis groja, tu groji jam. Jis nebegirdi savo muzikos ir tada jis užsihipnotizuoja nu tavo muzika ir tada tu gali jį nužudyti. Am, kai nu kaip jį nužudyt? Tai visi veikėjai turės savo smūgiavimą, tai tiesiog su smūgiavimu jį reikia nužudyti. Jis turi 10 gyvybių, tai 10 kartų reikia jį smūgiuoti. Tai tiek apie stichijas. Bye bye.
+
+### Trečias įrašas: atsakymai į klausimus
+
+> 1. iš drono vaizdo, pasaulis 3d po kurį galima vaikščioti.
+> 2. pasirenkame. Lyderiai yra skirtingi pagal karalystes Vandens, Ledo, Ugnies ir Augalų. Drakonas yra kaip palydovas, kuris padeda ir galima ji pasirinkti ir tada jį valdyti. Drakonai irgi yra pagal karalystes.
+> 3. pradedame ten kur koks lyderis yra pasirenkamas kaip žaidėjas.
+> 4. reikės maitinti, žaisti ir treniruoti. Tam kad su jai būtų galima kariauti. Pačioje pradžioje kai drakoną gausime tai reikės mokinti po vieną judesį. Jis gali išmokti iš viso 12 judesių (Skills). Nuo drakono tipo priklauso kaip su juo reikia elgtis, visi skirtingi. Ir valgys kitokį maistą.
+> 5. Kartais tik drakonai kovojo, kartais tik lyderiai.
+>
+> Snigo kiškis padeda kaip šuo.
