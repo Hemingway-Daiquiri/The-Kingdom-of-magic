@@ -46,34 +46,34 @@ function kurkZioga() {
   const z = sanaris(k, 0, .65, 0); dalis(z, 'rut', zal, 0, .15, -.15, .24, .25, .6, -.2); const galva = sanaris(z, 0, .42, .42); dalis(galva, 'rut', zal, 0, 0, 0, .25, .28, .24);
   for (const p of [-1, 1]) { dalis(galva, 'rut', ak, .17 * p, .07, .13, .09); dalis(galva, 'cil', zal2, .1 * p, .42, .1, .02, .5, .02, .3, 0, -.3 * p); dalis(galva, 'rut', zal2, .18 * p, .66, .18, .05); dalis(z, 'cil', zal2, .32 * p, .3, -.25, .05, .75, .05, -.6, 0, 0); dalis(z, 'cil', zal2, .33 * p, .12, -.6, .04, .8, .04, .7, 0, 0); dalis(z, 'rut', sp, .1 * p, .38, -.35, .1, .05, .55, .15); }
   const rankos = [-1, 1].map(p => { const r = sanaris(z, .2 * p, .2, .25); dalis(r, 'cil', zal2, .04 * p, -.05, .15, .04, .4, .04, 1.1); return r; }); dalis(rankos[0], 'cil', medziaga(0xb58a5a), -.05, .15, .35, .035, 1.5, .035, .5); dalis(rankos[0], 'kri', medziaga(0x7fb4ff, { emissive: 0x1a4a9a }), -.05, .85, .72, .1, .26, .1, .5);
-  g.userData = { rusis: 'j', k, z, galva, rankos }; return g;
+  g.userData = { rusis: 'j', k, z, galva, rankos }; return sulipdyk(g, 'ziogas', { lastele: .04, minksta: .35 });
 }
 function judinkZioga(o, n, eina, smugis) { const u = o.userData; u.k.position.y = 1 + Math.sin(laikas * 2 + n) * .15; u.z.position.y = .65 + Math.abs(Math.sin(laikas * 4 + n)) * (.08 + eina * .3) + Math.sin(smugis * Math.PI) * .9; u.k.rotation.x = Math.sin(smugis * Math.PI) * .4; u.galva.rotation.y = Math.sin(laikas * 1.3 + n) * .3; }
 
 // Permatoma boružėlė, kuri išsirita iš kiaušinio
 function kurkBoruzele() {
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), per = medziaga(0xff4058, { transparent: true, opacity: .5 }), tas = medziaga(0x3a3a5c, { transparent: true, opacity: .6 }), spar = medziaga(0xe6f4ff, { transparent: true, opacity: .5 }), gal = medziaga(0x56567c, { transparent: true, opacity: .75 }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), per = medziaga(0xff4058, { transparent: true, opacity: .62, roughness: .08, envMapIntensity: 1.4 }), tas = medziaga(0x3a3a5c, { transparent: true, opacity: .7 }), spar = medziaga(0xe6f4ff, { transparent: true, opacity: .5 }), gal = medziaga(0x56567c, { transparent: true, opacity: .75 }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
   dalis(k, 'rut', per, 0, .5, -.05, .46, .38, .55); for (const [x, y, z] of [[-.24, .78, .1], [.24, .78, .1], [-.3, .68, -.28], [.3, .68, -.28], [0, .88, -.12]]) dalis(k, 'rut', tas, x, y, z, .1, .06, .1);
   const galva = sanaris(k, 0, .5, .5); dalis(galva, 'rut', gal, 0, 0, 0, .29); for (const p of [-1, 1]) { dalis(galva, 'rut', b, .13 * p, .08, .2, .12); dalis(galva, 'rut', ak, .14 * p, .08, .29, .065); dalis(galva, 'cil', gal, .1 * p, .35, .02, .02, .3, .02, .2, 0, -.35 * p); dalis(galva, 'rut', gal, .16 * p, .5, .05, .05); }
   const sparnai = [-1, 1].map(p => { const s = sanaris(k, .2 * p, .8, 0); dalis(s, 'rut', spar, .35 * p, 0, -.12, .42, .03, .25); return s; }), kojos = [];
   const lizdas = sanaris(g, 0, 0, 0), sia = medziaga(0xc9a05a); for (let i = 0; i < 10; i++) { const a = i * .628; dalis(lizdas, 'cil', sia, Math.sin(a) * .62, .14, Math.cos(a) * .62, .09, .6, .09, 1.5, a + 1.3); } const kiausinis = sanaris(lizdas, 0, .15, 0); dalis(kiausinis, 'rut', medziaga(0xf3f0ff), 0, .55, 0, .48, .64, .48); for (let i = 0; i < 7; i++) dalis(kiausinis, 'rut', medziaga(0xff9fb0), Math.sin(i * 2.1) * .42, .35 + i * .09, Math.cos(i * 2.1) * .42, .09);
-  g.userData = { k, galva, kojos, sparnai, lizdas, kiausinis }; return g;
+  g.userData = { k, galva, kojos, sparnai, lizdas, kiausinis }; return sulipdyk(g, 'boruzele', { lastele: .035 });
 }
 
 // Mėlynas arklys žydrais plaukais
-function kurkArkli() {
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), mel = medziaga(0x2f62d8), tam = medziaga(0x1f3f96), zyd = medziaga(0x8fe6ff, { emissive: 0x1a5a7a }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
+function kurkArkli() { if (SKAICIAI.naujaGrafika) return kurkTikraArkli();
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), mel = medziaga(0x2f62d8), tam = medziaga(0x1f3f96), zyd = medziaga(0x8fe6ff, SKAICIAI.naujaGrafika ? {} : { emissive: 0x1a5a7a }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
   dalis(k, 'rut', mel, 0, 1.45, 0, .55, .55, 1); dalis(k, 'cil', mel, 0, 2, .85, .27, 1.15, .32, .55); const galva = sanaris(k, 0, 2.55, 1.2); dalis(galva, 'rut', mel, 0, 0, .05, .3, .33, .38); dalis(galva, 'rut', mel, 0, -.15, .45, .2, .21, .36); dalis(galva, 'rut', tam, 0, -.18, .7, .17, .17, .15);
   for (const p of [-1, 1]) { dalis(galva, 'kug', mel, .16 * p, .4, -.05, .09, .32, .07); dalis(galva, 'rut', b, .23 * p, .08, .26, .1); dalis(galva, 'rut', ak, .27 * p, .08, .31, .06); }
   const karciai = []; for (let i = 0; i < 7; i++) karciai.push(dalis(k, 'rut', zyd, (i % 2 ? .1 : -.1), 2.75 - i * .17, .98 - i * .13, .17, .32, .2)); dalis(galva, 'rut', zyd, 0, .32, .2, .14, .2, .2); // karčiai
   const uodega = sanaris(k, 0, 1.75, -.95); for (let i = 0; i < 5; i++) dalis(uodega, 'rut', zyd, 0, -i * .25, -.12 - i * .07, .2 - i * .015, .27, .18);
   const kojos = [[-.3, .6], [.3, .6], [-.3, -.6], [.3, -.6]].map(([x, z]) => { const j = sanaris(k, x, 1.15, z); dalis(j, 'cil', mel, 0, -.24, 0, .14, .52, .155); dalis(j, 'rut', mel, 0, -.5, 0, .135, .13, .145); dalis(j, 'cil', mel, 0, -.7, 0, .115, .42, .125); dalis(j, 'cil', zyd, 0, -.85, 0, .16, .16, .17); dalis(j, 'cil', tam, 0, -1.02, .02, .17, .2, .19); return j; });
-  g.userData = { k, galva, kojos, keliai: sulenk(kojos, -.49), uodega, karciai }; return g;
+  g.userData = { k, galva, kojos, keliai: sulenk(kojos, -.49), uodega, karciai }; return sulipdyk(g, 'arklys', { rastas: 'kailis', lastele: .05, minksta: .5, kailis: { ilgis: .03, sluoksniu: 6, tankis: 130, toli: 11 }, akys: ['#2a1a10', '#7a5230'] });
 }
 
 function kurkVejoPasauli(kar) {
   laukiniai = []; malunai = []; kurkZirga(kar); if (kar !== 'vejas') return; const g = pasaulis.grupe;
-  for (let i = 0; i < 4; i++) { const o = kurkVejoPauksti(); o.scale.setScalar(1.5); g.add(o); laukiniai.push(o); } // danguje skraido kiti vėjo paukščiai
+  for (let i = 0; i < 4; i++) { const o = kurkDrakona('vejas'); o.scale.setScalar(1.5); g.add(o); laukiniai.push(o); } // danguje skraido kiti vėjo paukščiai
   for (const [x, z] of [[-16, 6], [17, -12], [-20, -20], [44, 40], [-46, 34]]) { // vėjo malūnai
     const m = new THREE.Group(), b = medziaga(0xfaf6ff), st = medziaga(0x7a6ff0), sp = medziaga(0xffffff); dalis(m, 'cil', b, 0, 2, 0, .9, 4, .9); dalis(m, 'kug', st, 0, 4.6, 0, 1.25, 1.5, 1.25); dalis(m, 'kub', st, 0, .8, .85, .6, 1.3, .2);
     const s = sanaris(m, 0, 3.6, 1.05); for (let i = 0; i < 4; i++) { const r = sanaris(s, 0, 0, 0); r.rotation.z = i * 1.571; dalis(r, 'kub', sp, .1, 1.2, 0, .55, 2, .07); } dalis(s, 'rut', st, 0, 0, .1, .22); m.position.set(x, aukstis(x, z), z); m.rotation.y = Math.atan2(-x, -z); g.add(m); malunai.push(s); pasaulis.kliutys = pasaulis.kliutys.filter(q => Math.hypot(q.x - x, q.z - z) > .1); pasaulis.kliutys.push({ x, z, r: 1.1 });

@@ -7,7 +7,7 @@ const visosZvaigzdes = () => Object.keys(KARALYSTES).reduce((n, k) => n + Math.m
 const arPrieLentos = () => !!lenta && atstumas(zaidejas.kas, LENTA) < 4.5;
 
 function kurkLenta(k) {
-  lenta = uzdavinys = null; if (!arKaralyste(k) || !arPoPabaigos()) return; const g = new THREE.Group(), med = medziaga(0x7a5232), pop = medziaga(0xf6ecd2), zn = zenklas('📜', 1.8);
+  lenta = uzdavinys = null; if (!arKaralyste(k) || !arPoPabaigos()) return; const g = new THREE.Group(), med = medziaga(0x7a5232, { rastas: 'zieve' }), pop = medziaga(0xf6ecd2), zn = zenklas('📜', 1.8);
   for (const p of [-1, 1]) dalis(g, 'cil', med, .95 * p, 1.1, 0, .11, 2.2, .11); dalis(g, 'kub', med, 0, 1.75, 0, 2.3, 1.3, .12); for (const [x, y, r] of [[-.6, 1.85, .06], [.05, 1.7, -.05], [.65, 1.82, .08]]) dalis(g, 'kub', pop, x, y, .08, .5, .7, .03, 0, 0, r);
   zn.position.y = 3.6; g.add(zn); g.position.set(LENTA.x, aukstis(LENTA.x, LENTA.z), LENTA.z); g.rotation.y = Math.PI - .9; pasaulis.grupe.add(g); pasaulis.kliutys.push({ ...LENTA, r: 1 }); lenta = { o: g, zn };
 }

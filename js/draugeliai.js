@@ -8,8 +8,8 @@ function kurkLapiuka() {
   const ausys = [-1, 1].map(p => { const a = sanaris(galva, .22 * p, .22, -.03); dalis(a, 'kug', or, 0, .2, 0, .15, .5, .1); dalis(a, 'kug', t, 0, .36, 0, .075, .22, .07); dalis(galva, 'rut', b, .22 * p, -.08, .2, .15, .13, .13); dalis(galva, 'rut', ak, .15 * p, .07, .29, .055, .075, .04); return a; });
   const kojos = [[-.19, .36], [.19, .36], [-.19, -.34], [.19, -.34]].map(([x, z]) => { const j = sanaris(k, x, .45, z); dalis(j, 'cil', or, 0, -.13, 0, .085, .3, .085); dalis(j, 'rut', t, 0, -.34, .03, .1, .1, .13); return j; });
   const uodega = sanaris(k, 0, .75, -.55), liepsnos = []; for (const [x, y, z, r, h, c] of [[0, .25, -.18, .3, .75, 0], [0, .62, -.3, .26, .8, 1], [0, .95, -.3, .16, .6, 2], [.17, .55, -.2, .13, .5, 0], [-.17, .55, -.2, .13, .5, 1]]) liepsnos.push(dalis(uodega, 'kug', l[c], x, y, z, r, h, r, -.25));
-  const lauzas = sanaris(g, 0, 0, 0), med = medziaga(0x5b3626); for (let i = 0; i < 5; i++) { const a = i * 1.257; dalis(lauzas, 'cil', med, Math.sin(a) * .5, .16, Math.cos(a) * .5, .12, 1.1, .12, 1.25, a); liepsnos.push(dalis(lauzas, 'kug', l[i % 3], Math.sin(a) * .42, .5, Math.cos(a) * .42, .2, .8, .2)); }
-  g.userData = { k, galva, ausys, kojos, keliai: sulenk(kojos, -.2), uodega, liepsnos, slepykla: lauzas }; return g;
+  const lauzas = sanaris(g, 0, 0, 0), med = medziaga(0x5b3626, { rastas: 'zieve' }); for (let i = 0; i < 5; i++) { const a = i * 1.257; dalis(lauzas, 'cil', med, Math.sin(a) * .5, .16, Math.cos(a) * .5, .12, 1.1, .12, 1.25, a); liepsnos.push(dalis(lauzas, 'kug', l[i % 3], Math.sin(a) * .42, .5, Math.cos(a) * .42, .2, .8, .2)); }
+  g.userData = { k, galva, ausys, kojos, keliai: sulenk(kojos, -.2), uodega, liepsnos, slepykla: lauzas }; return sulipdyk(g, 'lapiukas', { liepsnos: true, rastas: 'kailis', lastele: .032, minksta: .45, kailis: { ilgis: .05, sluoksniu: 9, tankis: 130, svyra: .5, toli: 12 } });
 }
 function kurkVezliuka() {
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), kia = medziaga(0x1f8f86), dem = medziaga(0x74d6b0), kr = medziaga(0xf2dca0), oda = medziaga(0x8fd46a), ak = medziaga(0x14202c), b = medziaga(0xffffff), kor = medziaga(0xff7f8e);
@@ -19,7 +19,7 @@ function kurkVezliuka() {
   for (const p of [-1, 1]) { dalis(galva, 'rut', b, .18 * p, .3, .38, .12); dalis(galva, 'rut', ak, .2 * p, .31, .47, .07); dalis(galva, 'rut', kor, .22 * p, .1, .44, .06); } dalis(galva, 'rut', ak, 0, .06, .53, .1, .025, .03);
   const kojos = [[-.6, .45], [.6, .45], [-.55, -.5], [.55, -.5]].map(([x, z]) => { const j = sanaris(k, x, .3, z); dalis(j, 'rut', oda, Math.sign(x) * .16, -.14, .05, .3, .1, .19); return j; });
   const uodega = sanaris(k, 0, .3, -.8); dalis(uodega, 'kug', oda, 0, 0, -.12, .1, .35, .1, -1.57);
-  g.userData = { k, galva, kojos, uodega }; return g;
+  g.userData = { k, galva, kojos, uodega }; return sulipdyk(g, 'vezliukas', { rastas: 'zvynai', lastele: .035, minksta: .35, akys: ['#2a5a1c', '#b6dc7a'], med: { zvynai: { t: 3.2 } } });
 }
 
 const DRAUGELIAI = {

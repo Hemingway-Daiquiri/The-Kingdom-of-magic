@@ -13,14 +13,14 @@ const RASTAI = { // (u, v) → [aukštis, šviesumas, blizgumas]
   ledas: (u, v) => { const q = pfb(u, v, 4, 4), [a, b] = lasteles(u + q * .16, v + q * .1, 5), [c, d] = lasteles(u - q * .1, v + q * .12, 13), t = 1 - sklandu((b - a) * 16), s = (1 - sklandu((d - c) * 13)) * sklandu((q - .42) * 7); return [.5 - t * .25 + q * .3, .36 + t * .42 + s * .22 + (q - .48) * .55, .2 + q * .5]; }
 };
 const detale = (vardas, N = 256) => nulipdyk('R' + vardas, () => { // raštas → paviršiaus nelygumai
-  const H = new Float32Array(N * N), d = new Uint8Array(N * N * 4), q = { zvynai: 15, audinys: 5, oda: 5, odine: 7, kailis: 6, sniegas: 16, uola: 10, ledas: 4 }[vardas]; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const [h, a, r] = RASTAI[vardas](i / N, j / N), k = j * N + i; H[k] = h; d[k * 4 + 2] = riboj(a, 0, 1) * 255; d[k * 4 + 3] = riboj(r, 0, 1) * 255; }
+  const H = new Float32Array(N * N), d = new Uint8Array(N * N * 4), q = { zvynai: 15, audinys: 5, oda: 5, odine: 7, kailis: 6, sniegas: 16, uola: 10, ledas: 4, zole: 8, smelis: 7, zieve: 9, lava: 6, bangos: 9, debesis: 9, plyta: 9 }[vardas]; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const [h, a, r] = RASTAI[vardas](i / N, j / N), k = j * N + i; H[k] = h; d[k * 4 + 2] = riboj(a, 0, 1) * 255; d[k * 4 + 3] = riboj(r, 0, 1) * 255; }
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, a = (H[j * N + (i + 1) % N] - H[j * N + (i + N - 1) % N]) * q / 2, b = (H[(j + 1) % N * N + i] - H[(j + N - 1) % N * N + i]) * q / 2; d[k * 4] = riboj(.5 - a * .5, 0, 1) * 255; d[k * 4 + 1] = riboj(.5 - b * .5, 0, 1) * 255; }
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 });
-// Medžiaga su raštu. t – kiek kartų raštas telpa į metrą, n – nelygumai, a – dėmėtumas, sn – kiek apsnigta, dyd – raštas nesitempia su forma, lygis – tik iš viršaus
-function tikra(rastas, { spalva = 0xffffff, t = 1, n = 1, a = 1, sn = 0, dyd = 0, kr = 0x9fc8f0, ks = .12, per = 0, ...kita } = {}) {
+// Medžiaga su raštu. t – kiek kartų raštas telpa į metrą, n – nelygumai, a – dėmėtumas, sn – kiek apsnigta, sam – kiek apsamanojusi, sv – kiek švyti raudonos vietos, dyd – raštas nesitempia su forma, lygis – tik iš viršaus
+function tikra(rastas, { spalva = 0xffffff, t = 1, n = 1, a = 1, sn = 0, sam = 0, sv = 0, dyd = 0, kr = 0x9fc8f0, ks = .12, per = 0, ...kita } = {}) {
   const m = svelni(spalva, { kr, ks, roughness: .75, envMapIntensity: .6, ...kita }), senas = m.onBeforeCompile;
-  m.onBeforeCompile = s => { senas(s); Object.assign(s.uniforms, { zT: { value: detale(rastas) }, zK: { value: new THREE.Vector4(t, n, a, sn) }, zR: { value: per } });
+  m.onBeforeCompile = s => { senas(s); Object.assign(s.uniforms, { zT: { value: detale(rastas) }, zK: { value: new THREE.Vector4(t, n, a, sn || sam) }, zR: { value: per } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; varying mat3 zM;').replace('#include <begin_vertex>', `#include <begin_vertex>
 zP = position; zN = normal; mat3 zb = mat3(1.);
 #ifdef USE_SKINNING
@@ -35,9 +35,9 @@ zM = normalMatrix * zb; zM /= max(1e-4, length(zM[1]));`);
 vec3 zw = pow(abs(normalize(zN)), vec3(5.)); zw /= zw.x + zw.y + zw.z; vec3 zq = zP * zK.x; vec4 zx = texture2D(zT, zq.yz), zy = texture2D(zT, zq.xz), zz = texture2D(zT, zq.xy);
 zA = zx * zw.x + zy * zw.y + zz * zw.z; zD = zw.x * vec3(0., zx.xy * 2. - 1.) + zw.y * vec3(zy.x * 2. - 1., 0., zy.y * 2. - 1.) + zw.z * vec3(zz.xy * 2. - 1., 0.); zS = 0.;
 diffuseColor.rgb *= mix(vec3(1.), vec3(zA.b * 2.2), zK.z);`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (zA.a - .5) * .35 * zK.z, .05, 1.);').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-${sn ? 'vec3 zg = inverseTransformDirection(normal, viewMatrix); zS = smoothstep(.0, .22, zg.y - 1. + zK.w + (zA.b - .4) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), zS); roughnessFactor = mix(roughnessFactor, .9, zS);' : ''}
-normal = normalize(normal + zM * zD * zK.y * (1. - zS * .6));`).replace('#include <opaque_fragment>', `${per ? 'outgoingLight += diffuseColor.rgb * vec3(.35, .75, 1.) * zR * pow(saturate(1. - abs(dot(normal, normalize(vViewPosition)))), 1.5);' : ''}\n#include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per; return m;
+${sn || sam ? 'vec3 zg = inverseTransformDirection(normal, viewMatrix); zS = smoothstep(.0, .22, zg.y - 1. + zK.w + (zA.b - .4) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, ' + (sam ? 'vec3(.11, .17, .035) * (.5 + zA.b * 1.3)' : 'vec3(.86, .92, 1.)') + ', zS); roughnessFactor = mix(roughnessFactor, .9, zS);' : ''}
+normal = normalize(normal + zM * zD * zK.y * (1. - zS * .6));`).replace('#include <opaque_fragment>', `${per ? 'outgoingLight += diffuseColor.rgb * vec3(.35, .75, 1.) * zR * pow(saturate(1. - abs(dot(normal, normalize(vViewPosition)))), 1.5);' : ''}${sv ? `outgoingLight += vColor.rgb * smoothstep(.3, .75, vColor.r - vColor.b * 1.5) * ${sv.toFixed(2)};` : ''}\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per + !!sam + sv; return m;
 }
 
 // ----- Kailis: daug plonų sluoksnių su plaukeliais -----

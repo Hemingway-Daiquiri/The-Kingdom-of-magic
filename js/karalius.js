@@ -9,7 +9,7 @@ const KARALIAUS_KLAUSIMAI = [
   { k: 'O jeigu aš vėl supyksiu? Ką tada darysite?', a: ['Pasikalbėsime ir padėsime', 'Užrakinsime tave pilyje', 'Pabėgsime kuo toliau'], gerai: 'Su manimi dar niekas taip gražiai nekalbėjo.', blogai: 'Ir vėl liksiu vienas!' }
 ];
 
-function kurkKaraliu(geras) {
+function kurkKaraliu(geras, veidas = geras ? 'sutaikytas' : 'tamsusKaralius') { if (SKAICIAI.naujaGrafika) return kurkTikraKaraliu(veidas);
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), sar = medziaga(geras ? 0x6a58a8 : 0x2a2140), tams = medziaga(geras ? 0x4a3d80 : 0x171122), aps = medziaga(geras ? 0xc2487e : 0x6b1230), oda = medziaga(geras ? 0xb9a8d8 : 0x8a7fa0), auk = medziaga(0xffc933, { emissive: 0x4a3000 }), ak = medziaga(geras ? 0x6df0ff : 0xff3344, { emissive: geras ? 0x1a8aa0 : 0xd01020 }), met = medziaga(geras ? 0xe8eef5 : 0x7a5cb0, { emissive: geras ? 0 : 0x3a1470 });
   dalis(k, 'kug', sar, 0, 1.25, 0, .8, 1.9, .65); dalis(k, 'rut', sar, 0, 1.75, 0, .62, .6, .46); dalis(k, 'cil', auk, 0, 1.15, 0, .55, .16, .48); dalis(k, 'kri', ak, 0, 1.75, .46, .14, .2, .08);
   dalis(k, 'kug', aps, 0, 1.15, -.42, 1, 2.3, .35, .16); dalis(k, 'rut', aps, 0, 2.15, -.1, .6, .2, .42);

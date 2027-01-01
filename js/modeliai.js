@@ -4,8 +4,10 @@ const FORMOS = {
   cil: new THREE.CylinderGeometry(1, 1, 1, 10), kri: new THREE.OctahedronGeometry(1)
 };
 const LYGIOS = { rut: new THREE.SphereGeometry(1, 24, 16), kug: new THREE.ConeGeometry(1, 1, 20), cil: new THREE.CylinderGeometry(1, 1, 1, 20) }; // minkštesnės formos naujai išvaizdai
-const lygu = () => typeof pasaulis !== 'undefined' && (grazu(pasaulis.kar) || pasaulis.kar === 'vanduo');
-const medziaga = (spalva, kita) => lygu() ? svelni(spalva, { ks: .22, ...kita }) : new THREE.MeshLambertMaterial({ color: spalva, flatShading: true, ...kita });
+const lygu = () => SKAICIAI.naujaGrafika;
+const medziaga = (spalva, kita) => lygu() ? tikrasDazas(spalva, kita) : new THREE.MeshLambertMaterial({ color: spalva, flatShading: true, ...kita });
+
+function tikrasDazas(spalva, { rastas, atskirai, ...kita } = {}) { if (spalva === 0xffc933 || spalva === 0xffd34d) { const a = metaloAuksas(); a.userData.atskirai = 1; return a; } const m = tikra(rastas || 'oda', { spalva, dyd: 1, ks: .14, ...({ plyta: { t: .22, n: .9, a: .9, roughness: .9 }, zieve: { t: .8, n: .9, a: .8, roughness: .9 } }[rastas] || { t: 1.6, n: .3, a: .35, roughness: .6 }), ...kita }); if (rastas) m.userData.rastas = rastas; if (atskirai) m.userData.atskirai = 1; return m; }
 
 function dalis(tevas, forma, med, x, y, z, sx, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) {
   const o = new THREE.Mesh(lygu() && LYGIOS[forma] || FORMOS[forma] || forma, med);
@@ -21,7 +23,7 @@ function sparnoForma(puse) {
 }
 
 function kurkDrakona(kar, tamsus) {
-  if (kar === 'vejas') return kurkVejoPauksti(); if (tamsus ? grazu(pasaulis.kar) : grazu(kar)) return kurkTikraDrakona(tamsus, tamsus);
+  if (SKAICIAI.naujaGrafika) return kar !== 'vejas' ? kurkTikraDrakona(tamsus, tamsus, kar) : tamsus ? kurkTikraDrakona(true, true, 'ledas') : kurkTikraPauksti(); if (kar === 'vejas') return kurkVejoPauksti();
   const s = KARALYSTES[kar].drakonas, g = new THREE.Group(), k = sanaris(g, 0, 0, 0);
   const kunas = medziaga(tamsus ? 0x37294d : s.kunas), pilvas = medziaga(tamsus ? 0x57427a : s.pilvas),
     puos = medziaga(tamsus ? 0x8a4bd0 : s.puosmena, { emissive: tamsus ? 0x2a0f45 : kar === 'ugnis' ? 0x8a2a00 : 0 }),
@@ -65,7 +67,7 @@ function kurkDrakona(kar, tamsus) {
 }
 
 function kurkLyderi(kar, tamsus, toli) {
-  if (kar === 'vejas') return kurkVejoLydere(); if (tamsus ? grazu(pasaulis.kar) : grazu(kar)) return kurkTikraLyderi(toli || tamsus, tamsus);
+  if (SKAICIAI.naujaGrafika) return kurkTikraLyderi(toli || tamsus, tamsus, tamsus && kar === 'vejas' ? 'ledas' : kar); if (kar === 'vejas') return kurkVejoLydere();
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0);
   const S = { ledas: [0xf6fbff, 0x2c8fd6, 0xffdcc2, 0x6b4a33], ugnis: [0xb92a1c, 0xffa51f, 0xe8b08c, 0x2a1a18],
     vanduo: [0x1c93a4, 0xa5f0ea, 0xbfeee9, 0x0f6a80], augalai: [0x4b8f3a, 0x8a5a34, 0xd9a47c, 0x6a3f22] }[kar];

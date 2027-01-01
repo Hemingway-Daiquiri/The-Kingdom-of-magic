@@ -10,11 +10,12 @@ const PILIU_ISVAIZDA = {
 let pilaite = null;
 
 // Sudeda daug mažų formų į vieną, kad telefonas pieštų greitai
-function lydinys() {
-  const dalys = { m: [], s: [], k: [] }, o = new THREE.Object3D(), c = new THREE.Color();
+function lydinys(lapuota) { // lapuota – kurios spalvos kamuoliukus pakeičia tikri lapai
+  const dalys = { m: [], s: [], k: [] }, lapai = [], o = new THREE.Object3D(), c = new THREE.Color();
   return {
-    dek(forma, sp, x, y, z, sx, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0, kur = 'm') { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(sx, sy, sz); o.updateMatrix(); const g = (typeof forma === 'string' ? FORMOS[forma] : forma), q = (g.index ? g.toNonIndexed() : g.clone()).applyMatrix4(o.matrix); dalys[kur].push([q, sp]); },
+    dek(forma, sp, x, y, z, sx, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0, kur = 'm') { o.position.set(x, y, z); o.rotation.set(rx, ry, rz, 'YXZ'); o.scale.set(sx, sy, sz); o.updateMatrix(); if (lapuota && forma === 'rut' && lapuota.includes(sp)) return void lapai.push(o.matrix.clone()); const g = (typeof forma === 'string' ? FORMOS[forma] : forma), q = (g.index ? g.toNonIndexed() : g.clone()).applyMatrix4(o.matrix); dalys[kur].push([q, sp]); },
     sukurk(tevas, med) {
+      if (lapai.length) { const p = lapuPav('miskas', MISKO_ZALIA), q = new THREE.InstancedMesh(nulipdyk('stogoLapai', () => lapijosForma(31, [[0, 0, 0, 1, .9]], telefonas ? 20 : 34, .36)), lapuMedziaga(p, {}, .01), lapai.length); lapai.forEach((m, i) => q.setMatrixAt(i, m)); q.castShadow = q.receiveShadow = true; q.customDepthMaterial = lapuSeselis(p); q.frustumCulled = false; tevas.add(q); }
       for (const k in dalys) { if (!dalys[k].length) continue; const n = dalys[k].reduce((a, [g]) => a + g.attributes.position.count, 0), P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let i = 0;
         for (const [g, sp] of dalys[k]) { P.set(g.attributes.position.array, i * 3); N.set(g.attributes.normal.array, i * 3); c.set(sp); for (let j = 0; j < g.attributes.position.count; j++) c.toArray(C, (i + j) * 3); i += g.attributes.position.count; g.dispose(); }
         const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N, 3)); G.setAttribute('color', new THREE.BufferAttribute(C, 3)); const m = new THREE.Mesh(G, med[k]); m.castShadow = k === 'm'; m.receiveShadow = k !== 's'; tevas.add(m); pilaite.formos.push(G); }
@@ -24,9 +25,9 @@ function lydinys() {
 
 function kurkPilaite(kar) {
   const I = PILIU_ISVAIZDA[kar], V = KARALIENES_VIETA, y0 = aukstis(V.x, V.z), R = PILAITE.spindulys, a = atsitiktinis(kar.length * 31 + 7), tk = grazu(kar), ren = l => l[Math.floor(a() * l.length)];
-  const med = { m: tk ? tikra('uola', { vertexColors: true, t: .5, n: .8, a: .7, sn: .32, per: .12, roughness: .5, envMapIntensity: .9 }) : medziaga(0xffffff, { vertexColors: true }), s: new THREE.MeshBasicMaterial({ vertexColors: true }), k: new THREE.MeshLambertMaterial({ vertexColors: true }) };
+  const med = { m: tk ? tikra({ augalai: 'zieve', vejas: 'debesis' }[kar] || 'uola', { vertexColors: true, t: .5, n: .8, a: .7, ...(kar === 'ledas' ? { sn: .32, per: .12, roughness: .5, envMapIntensity: .9 } : { roughness: .85, envMapIntensity: .5 }) }) : medziaga(0xffffff, { vertexColors: true }), s: new THREE.MeshBasicMaterial({ vertexColors: true }), k: new THREE.MeshLambertMaterial({ vertexColors: true }) };
   pilaite = { gabalai: [], veliavos: [], formos: [], x: V.x, z: V.z, y: y0 };
-  const gabalas = (x, z, r, h, f) => { const g = new THREE.Group(), L = lydinys(); f(L); L.sukurk(g, med); pasaulis.grupe.add(g); pilaite.gabalai.push({ g, x, z, r, h: y0 + h }); return g; };
+  const gabalas = (x, z, r, h, f) => { const g = new THREE.Group(), L = lydinys(tk && kar === 'augalai' ? I.stogas : null); f(L); L.sukurk(g, med); pasaulis.grupe.add(g); pilaite.gabalai.push({ g, x, z, r, h: y0 + h }); return g; };
   const vieta = (k, r = R) => [V.x + Math.sin(k) * r, V.z + Math.cos(k) * r];
   const plyta = (L, x, y, z, w, h, d, ry) => { // viena plyta: ledo luitas, bazaltas, smiltainis, rąstas arba debesėlis
     const sp = ren(I.plytos), t = I.tarpas;
@@ -38,7 +39,7 @@ function kurkPilaite(kar) {
     if (kar === 'vanduo') for (let i = 0; i < 7; i++) { const f = i / 7, rr = r * 1.12 * (1 - f * .9); L.dek('rut', I.stogas[i % 2], x + Math.sin(i * 1.3) * .1, y + f * h * .95, z + Math.cos(i * 1.3) * .1, rr, h * .12, rr); } // kriauklė
     else if (kar === 'augalai') { for (let e = 0; e < 4; e++) { const rr = r * (1.25 - e * .28); for (let i = 0; i < 7 - e; i++) { const k = i / (7 - e) * 6.283 + e; L.dek('rut', ren(I.stogas), x + Math.sin(k) * rr * .62, y + e * h * .2, z + Math.cos(k) * rr * .62, rr * .55, h * .17, rr * .55); } } lapai(L, x, y + h * .2, z, r * .9, 4); }
     else { L.dek('kug', I.stogas[0], x, y + h / 2 - .1, z, r * 1.24, h, r * 1.24); for (let i = 1; i < 4; i++) { const f = i / 4; L.dek('cil', I.stogas[1], x, y + h * f - .1, z, r * 1.24 * (1 - f) + .07, .1, r * 1.24 * (1 - f) + .07); } L.dek('rut', I.apvadas, x, y + h, z, .17); }
-    if (tk) for (let i = 0; i < 5; i++) { const k = i * 1.257; L.dek(kristaloForma.index ? kristaloForma : kristaloForma, 0xdff4ff, x + Math.sin(k) * r * 1.12, y - .2, z + Math.cos(k) * r * 1.12, .22, 1, .22); }
+    if (tk && kar === 'ledas') for (let i = 0; i < 5; i++) { const k = i * 1.257; L.dek(kristaloForma.index ? kristaloForma : kristaloForma, 0xdff4ff, x + Math.sin(k) * r * 1.12, y - .2, z + Math.cos(k) * r * 1.12, .22, 1, .22); }
   };
   const bokstas = (k, r, h, stogoH, rr = R) => {
     const [x, z] = vieta(k, rr); pasaulis.kliutys.push({ x, z, r: r + .15 });

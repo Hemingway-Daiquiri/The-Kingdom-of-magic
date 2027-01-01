@@ -12,7 +12,7 @@ function veidas(g, y, z, oda, akiu, d = 1) { dalis(g, 'rut', oda, 0, y, z, .42 *
 
 function kurkKaraliene(kar) {
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), ak = medziaga(0x14202c), auksas = medziaga(0xffc933, { emissive: 0x4a3000 });
-  if (kar === 'vejas') return kurkDebesuKaraliu(); if (grazu(kar)) return kurkTikraKaraliene();
+  if (kar === 'vejas') return sulipdyk(kurkDebesuKaraliu(), 'debesuKaralius', { rastas: 'debesis', lastele: .06, minksta: .4 }); if (grazu(kar) && kar !== 'vanduo') return kurkTikraKaraliene(kar);
   if (kar === 'vanduo') { const v = kurkVandensKareivi(true); g.add(v); g.userData = { k: v.userData.k, galva: v.userData.galva, vanduo: v }; return g; }
   if (kar === 'augalai') { // visa iš žemių ir augalų
     const zem = medziaga(0x7a5232), l1 = medziaga(0x3b9440), l2 = medziaga(0x74c24a), zied = [0xff7fb8, 0xffd93b, 0xffffff, 0xff9a4a].map(c => medziaga(c));
@@ -36,8 +36,8 @@ function kurkKaraliene(kar) {
 }
 
 // Pusiau žuvis, pusiau drakonas, permatomas. Karalienė tokia pat, tik didesnė ir su dantimis
-function kurkVandensKareivi(karaliene) {
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), sk = { transparent: true, opacity: karaliene ? .85 : .6 }, kun = medziaga(0x3fb8d0, sk), pil = medziaga(0xd6fbf7, sk), pel = medziaga(0x1b7f9e, sk), ak = medziaga(0x14202c), b = medziaga(0xffffff);
+function kurkVandensKareivi(karaliene) { if (SKAICIAI.naujaGrafika) return kurkTikraVandeni(karaliene);
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), sk = SKAICIAI.naujaGrafika ? {} : { transparent: true, opacity: karaliene ? .85 : .6 }, kun = medziaga(0x3fb8d0, sk), pil = medziaga(0xd6fbf7, sk), pel = medziaga(0x1b7f9e, sk), ak = medziaga(0x14202c), b = medziaga(0xffffff);
   dalis(k, 'rut', kun, 0, 1.25, 0, .5, .85, .45); dalis(k, 'rut', pil, 0, 1.2, .17, .38, .68, .33); dalis(k, 'kug', kun, 0, .45, -.1, .38, 1.1, .34, Math.PI - .25);
   const uod = sanaris(k, 0, .15, -.15); for (const p of [-1, 1]) dalis(uod, 'kug', pel, .3 * p, 0, -.1, .2, .75, .07, 0, 0, 1.9 * p);
   const galva = sanaris(k, 0, 2.1, .05); dalis(galva, 'rut', kun, 0, 0, 0, .42, .38, .46); dalis(galva, 'kug', kun, 0, .03, .58, .3, .6, .24, 1.57); dalis(galva, 'rut', pil, 0, -.16, .3, .28, .15, .36);
@@ -45,19 +45,19 @@ function kurkVandensKareivi(karaliene) {
   dalis(k, 'kug', pel, 0, 1.75, -.5, .08, .95, .45, -.7);
   const rankos = [-1, 1].map(p => { const r = sanaris(k, .48 * p, 1.65, 0); dalis(r, 'kug', pel, .28 * p, -.25, .05, .25, .9, .09, 0, 0, 2.3 * p); return r; });
   if (karaliene) { for (let i = -3; i < 4; i++) dalis(galva, 'kug', b, i * .075, -.17, .74 - Math.abs(i) * .09, .05, .2, .05, Math.PI); const au = medziaga(0xffc933, { emissive: 0x4a3000 }); dalis(galva, 'cil', au, 0, .38, 0, .28, .1, .28); for (let i = 0; i < 6; i++) dalis(galva, 'kug', au, Math.sin(i * 1.047) * .25, .55, Math.cos(i * 1.047) * .25, .07, .3, .07); g.scale.setScalar(1.65); }
-  g.userData = { rusis: 'v', k, galva, rankos, uod }; return g;
+  g.userData = { rusis: 'v', k, galva, rankos, uod }; return sulipdyk(g, 'vandenskareivis' + (karaliene ? 'K' : ''), { rastas: 'zvynai', lastele: .045, minksta: .45, akys: ['#0f8f8a', '#d4fff0'], med: { zvynai: { roughness: .25, envMapIntensity: 1, t: 2.8 } } });
 }
-function kurkZuvi() { // karalienės sargas: žuvis su drakono sparnais
+function kurkZuvi() { if (SKAICIAI.naujaGrafika) return kurkTikraZuvi(); // karalienės sargas: žuvis su drakono sparnais
   const g = new THREE.Group(), k = sanaris(g, 0, 1.5, 0), kun = medziaga(0xff9a3c), pil = medziaga(0xffe3b0), pel = medziaga(0xe2602d), spar = medziaga(0x1b7f9e, { side: THREE.DoubleSide }), ak = medziaga(0x14202c), b = medziaga(0xffffff);
   dalis(k, 'rut', kun, 0, 0, 0, .45, .58, .85); dalis(k, 'rut', pil, 0, -.14, .1, .36, .45, .68); dalis(k, 'kug', pel, 0, .65, -.1, .07, .55, .4, -.4);
   for (const p of [-1, 1]) { dalis(k, 'rut', b, .33 * p, .14, .52, .15); dalis(k, 'rut', ak, .39 * p, .14, .61, .085); }
   const uod = sanaris(k, 0, 0, -.8); for (const p of [-1, 1]) dalis(uod, 'kug', pel, 0, .3 * p, -.3, .07, .8, .25, -2.2 * p);
   const sparnai = [-1, 1].map(p => { const s = sanaris(k, .35 * p, .3, 0); dalis(s, sparnoForma(p), spar, 0, 0, 0, .75); return s; });
-  g.userData = { rusis: 'z', k, uod, sparnai }; return g;
+  g.userData = { rusis: 'z', k, uod, sparnai }; return sulipdyk(g, 'sargeZuvis', { rastas: 'zvynai', lastele: .045, minksta: .4, akys: ['#b87a14', '#ffe88a'] });
 }
 
-function kurkSosta(kar, g) { if (grazu(kar)) return kurkLedoSosta(g);
-  const sp = { ledas: [0xbfe9ff, 0x6cc7f5], ugnis: [0x3a2830, 0xff6a1a], vanduo: [0xf3dca0, 0xff7f8e], augalai: [0x7a5232, 0x3b9440], vejas: [0xe3dcff, 0xffffff] }[kar], pg = medziaga(sp[0]), pu = medziaga(sp[1], { emissive: kar === 'ugnis' ? 0xb23000 : kar === 'ledas' ? 0x124a70 : 0 });
+function kurkSosta(kar, g) { if (kar === 'ledas' && grazu(kar)) return kurkLedoSosta(g); if (!g.sulipdyta) { g.sulipdyta = 1; kurkSosta(kar, g); return void sulipdyk(g, 'sostas' + kar, { rastas: { ugnis: 'uola', vanduo: 'oda', augalai: 'zieve', vejas: 'debesis' }[kar], lastele: .1, minksta: .35 }); }
+  const sp = { ledas: [0xbfe9ff, 0x6cc7f5], ugnis: [0x3a2830, 0xff6a1a], vanduo: [0xf3dca0, 0xff7f8e], augalai: [0x7a5232, 0x3b9440], vejas: [0xe3dcff, 0xffffff] }[kar], pg = medziaga(sp[0]), pu = medziaga(sp[1], { ...(kar === 'augalai' && SKAICIAI.naujaGrafika && { rastas: 'kailis' }), emissive: kar === 'ugnis' ? 0xb23000 : kar === 'ledas' ? 0x124a70 : 0 });
   dalis(g, 'cil', pg, 0, .15, 0, 3, .3, 3); dalis(g, 'cil', pg, 0, .4, 0, 2.3, .3, 2.3);
   for (let i = -3; i < 4; i++) { const h = 4.6 - Math.abs(i) * .75, x = i * .62, z = -1.5 + Math.abs(i) * .22;
     if (kar === 'ledas') dalis(g, 'kri', pu, x, h / 2, z, .42, h / 1.7, .42, 0, i, -i * .1);

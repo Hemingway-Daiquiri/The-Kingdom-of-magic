@@ -294,7 +294,7 @@ Ką parinkome patys 💡
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 | **V6. Sunkumas, nauda ir jojimas** (padaryta) | Skridimas ant drakonų, lapė, alpaka, ryklys, kolibris, povandeninė karalystė | išbandyti |
-| **V7. Tikroviška grafika** (pradėta) | ✅ Ledo karalystė perpiešta pirmoji: lyderis, drakonas, lapė, sniego kiškis, ledo žudikas, karalienė, eglės, kalnai ir užšalę ežerai. Kitos karalystės – paeiliui | kurią karalystę perpiešti toliau |
+| **V7. Tikroviška grafika** (padaryta) | ✅ Visos karalystės perpieštos tikroviškai: ledo, ugnies, vandens, augalų, vėjo, Gėrio ir Blogio – gamta, pilys, lyderiai, drakonai, karalienės, sargai ir gyvūnai. |
 
 ---
 
@@ -498,3 +498,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > komos metu man nereikia gyvybės juostos virš galvos. ji yra tik priešams.
 
 (Padaryta: ✅ virš galvos gyvybių juosta rodoma tik priešams, mūsų gyvybės – tik kampe. Tai pakeičia ankstesnį įrašą.)
+
+### Trisdešimt penktas įrašas: visos karalystės tikroviškos
+
+> visas perpiešti tikroviškai. jeigu baigsis tokenai, tai tęsti kai vėl pasipildys nuo 11:10pm
+
+> kai baigsi pahosting ant netlify per githubą
+
+(Padaryta: ✅ tikroviškai perpieštos visos karalystės, ne tik ledo. 💡 Gėrio ir Blogio karalystes perpiešti kartu, veikėjų drabužių spalvas, pelekus, ragus ir gėles ant drakonų, skydų ženklus ir karalių rūbus parinko Claude. Išliko tai, ką sugalvojo vaikai: lapų kepurė ir žolės stiebas su pjūklu, balta beretė, labai ilgi plaukai ir teptukas, persišviečiantys vandens gyventojai, karalienė iš žemių ir augalų, debesų karalius.)

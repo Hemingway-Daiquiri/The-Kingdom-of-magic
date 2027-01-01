@@ -5,10 +5,12 @@ const GERIO_VARTAI = [{ x: -31, z: -27, r: 4 }, { x: -17, z: -39, r: 4 }, { x: 0
 const arKaralyste = k => Object.keys(KARALYSTES).includes(k); // ar tai viena iš lyderių karalysčių
 
 function kurkGerioKaraliu() { // toks pat kaip tamsos karalius, tik šviesus
+  if (SKAICIAI.naujaGrafika) return kurkKaraliu(1, 'gerasKaralius');
   const o = kurkKaraliu(1), S = { 0x6a58a8: 0xffffff, 0x4a3d80: 0xf0e6d2, 0xc2487e: 0x3f86e0, 0xb9a8d8: 0xffdcc2, 0x6df0ff: 0x3a6fb0 };
   o.traverse(d => { if (!d.material || d.material.sviesi) return; const s = S[d.material.color.getHex()]; d.material.sviesi = true; if (s !== undefined) { d.material.color.setHex(s); d.material.emissive.setHex(0); } }); return o;
 }
 function kurkBurtininke(i) {
+  if (SKAICIAI.naujaGrafika) return kurkTikraBurtininke(i);
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), rub = medziaga([0xffc2dd, 0xbfe3ff, 0xd9f2c0][i % 3]), b = medziaga(0xffffff), auk = medziaga(0xffd34d, { emissive: 0x5a3a00 }), oda = medziaga(0xffdcc2), pl = medziaga([0xf2d08a, 0xe9e4f2, 0xa8623a][i % 3]), ak = medziaga(0x2b4a8a), roz = medziaga(0xff9fb5);
   dalis(k, 'kug', rub, 0, 1.15, 0, .85, 2.3, .8); dalis(k, 'cil', b, 0, .12, 0, .84, .18, .8); dalis(k, 'rut', rub, 0, 1.9, 0, .36, .4, .3); dalis(k, 'cil', auk, 0, 1.55, 0, .33, .12, .31); for (let n = 0; n < 6; n++) dalis(k, 'kri', auk, Math.sin(n * 1.047) * .62, .55 + n % 2 * .3, Math.cos(n * 1.047) * .58, .08, .1, .05);
   const galva = sanaris(k, 0, 2.5, 0); dalis(galva, 'rut', oda, 0, 0, 0, .36); dalis(galva, 'rut', pl, 0, .06, -.11, .39, .38, .34); for (const p of [-1, 1]) { dalis(galva, 'rut', ak, .13 * p, .03, .33, .055, .07, .04); dalis(galva, 'rut', roz, .21 * p, -.1, .28, .06); dalis(galva, 'kug', pl, .3 * p, -.5, -.06, .15, 1.2, .17, Math.PI); } dalis(galva, 'rut', roz, 0, -.14, .33, .08, .03, .03);
@@ -19,7 +21,7 @@ function kurkBurtininke(i) {
 }
 
 function kurkGeri(kar) {
-  geris = null; if (kar !== 'geris') return; if (arPoPabaigos()) issaugota.geris = 2; /* pasaka jau žinoma, vartai visada atviri */ const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xfff6e4, { emissive: 0x4a4234 }), sien2 = medziaga(0xf3dcb4, { emissive: 0x40341c }), st = medziaga(0x4f8fe6), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xd9a05a), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
+  geris = null; if (kar !== 'geris') return; if (arPoPabaigos()) issaugota.geris = 2; /* pasaka jau žinoma, vartai visada atviri */ const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xf4ead4, { rastas: 'plyta' }), sien2 = medziaga(0xe0c9a0, { rastas: 'plyta' }), st = medziaga(0x3f74c0, { rastas: 'zvynai', t: .45, n: .9, a: .9 }), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xb98348, { rastas: 'zieve' }), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
   for (let x = -58; x <= 58; x += 4) { if (Math.abs(x) < 6) continue; const y = aukstis(x, W); dalis(g, 'kub', Math.abs(x) % 8 ? sien : sien2, x, y + 1.4, W, 4.05, 5.6, 2); for (const d of [-1, 1]) dalis(g, 'kub', sien2, x + d, y + 4.6, W, 1, .9, 2); }
   for (let x = -58; x <= 58; x += 2) if (Math.abs(x) > 4) pasaulis.kliutys.push({ x, z: W, r: 1.4 });
   const siena = [0, -2.6, 2.6].map(x => ({ x, z: W, r: 1.8 })), y = aukstis(0, W); pasaulis.kliutys.push(...siena);

@@ -6,7 +6,7 @@ function kurkMilziniuka(kar) {
   const o = kurkMilzina(), u = o.userData, V = MILZINO_VIETA, rastas = pas.milziniukas; o.scale.setScalar(.27); u.galva.scale.setScalar(1.5); // maža figūrėlė su didele galva
   const daigas = sanaris(u.galva, 0, 1, 0), lap = medziaga(0x8fe04a); dalis(daigas, 'cil', lap, 0, .35, 0, .07, .8, .07); for (const p of [-1, 1]) dalis(daigas, 'rut', lap, .38 * p, .85, 0, .42, .1, .22, 0, 0, .5 * p);
   u.akys.forEach(a => { a.material.color.setHex(0x14202c); a.scale.setScalar(.17); dalis(u.galva, 'rut', medziaga(0xffffff), a.position.x, a.position.y, a.position.z - .16, .27); });
-  u.plaukai.forEach((p, i) => { p.scale.set(.8, .72, .8); if (i < 2 || i > 14) p.visible = false; }); // kad matytųsi veidelis
+  u.plaukai.forEach((p, i) => { p.scale.set(.8, .72, .8); if (i < 2 || i > 14) p.scale.setScalar(.01); }); // kad matytųsi veidelis
   const zenklelis = zenklas('🌱', 1.8); pasaulis.grupe.add(zenklelis);
   pasaulis.grupe.add(o); milziniukas = { zenklelis, o, x: rastas ? -2.4 : V.x, z: rastas ? -1.5 : V.z, r: 0, eina: 0, ilsisi: 0, groja: 0, nata: 0, islindo: rastas ? 1 : 0 };
 }
