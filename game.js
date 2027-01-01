@@ -5,7 +5,7 @@ let pramoga = null, treniruote = null, garsasOn = true;
 const klavisai = {}, vairas = { x: 0, y: 0 };
 
 // ----- Saugojimas naršyklėje -----
-const nauja = () => ({ maistas: 0, sotumas: 35, dziaugsmas: 35, moka: 0, lygis: { d: 0, l: 0 }, maitinta: 0, zaista: 0, kiskis: 0, zudikas: 0, pilvas: 0, pasiruoses: false, rastai: 0, lapai: 0, bugnai: 0, milziniukas: 0, karNr: 0, karMatyta: 0, atverti: 0, atsisake: 0, taika: 0 });
+const nauja = () => ({ maistas: 0, sotumas: 35, dziaugsmas: 35, moka: 0, lygis: { d: 0, l: 0 }, maitinta: 0, zaista: 0, kiskis: 0, zudikas: 0, pilvas: 0, pasiruoses: false, rastai: 0, lapai: 0, bugnai: 0, milziniukas: 0, karNr: 0, karMatyta: 0, atverti: 0, atsisake: 0, taika: 0, draugelis: 0 });
 function skaityk(k) { try { const s = JSON.parse(localStorage.getItem('karalyste-' + k)); return s ? { ...nauja(), ...s } : nauja(); } catch (e) { return nauja(); } }
 const atmintis = {}, gauk = k => atmintis[k] = atmintis[k] || skaityk(k); // visų karalysčių būsena
 function saugok() { try { localStorage.setItem('karalyste-' + kar, JSON.stringify(issaugota)); if (pas !== issaugota) localStorage.setItem('karalyste-' + pasaulis.kar, JSON.stringify(pas)); } catch (e) { /* naršyklė neleidžia saugoti */ } }
@@ -57,6 +57,7 @@ function uzduotis() {
   if (draugai && !pas.zudikas) return 'Netoliese gyvena ledo žudikas. Surask jį!';
   if (draugai && !pas.kiskis) return 'Sniege slepiasi kiškis. Surask jį!';
   if (draugai && draugai.kiskis.tikslas) return 'Sek paskui kiškį! 🐰';
+  if (draugelisLaukia()) return draugelis.D.uzduotis;
   if (arDygsta()) return 'Milžino aikštėje kažkas dygsta! Eik pažiūrėti. 🌱';
   if (milzinas && !pas.lygis.m) {
     const n = SKAICIAI.bugnamsReikia; if (pas.bugnai) return 'Eik pas milžiną su būgnais! 🥁';
@@ -79,7 +80,7 @@ let raktas = '';
 function perpiesk() { raktas = ''; }
 function piesMygtukus() {
   const i = issaugota, d = zaidejas.kas === drakonas, rat = !kova && !pramoga && arPrieRato(), s = KARALYSTES[kar];
-  const vt = !kova && !pramoga && arPrieVartu(), r = [kar, vt && vt.k, pasaulis.kar, pas.maistas > 0, d, !!kova, !!pramoga, rat, i.moka, i.maistas > 0, galiTreniruotis(), uzduotis(), pas.kiskis, pas.zudikas, pas.pilvas, pas.pasiruoses, !!draugai && !!draugai.kiskis.tikslas, pas.milziniukas, !!milziniukas && milziniukas.ilsisi > 0, !!arPrieKaralienes(), arPrieKaraliaus()].join(); if (r === raktas) return; raktas = r;
+  const vt = !kova && !pramoga && arPrieVartu(), r = [kar, vt && vt.k, pasaulis.kar, pas.maistas > 0, d, !!kova, !!pramoga, rat, i.moka, i.maistas > 0, galiTreniruotis(), uzduotis(), pas.kiskis, pas.zudikas, pas.pilvas, pas.pasiruoses, !!draugai && !!draugai.kiskis.tikslas, pas.milziniukas, !!milziniukas && milziniukas.ilsisi > 0, !!arPrieKaralienes(), arPrieKaraliaus(), pas.draugelis, !!draugelis && draugelis.ilsisi > 0].join(); if (r === raktas) return; raktas = r;
   $('uzduotis').textContent = uzduotis(); $('kas').textContent = d ? `${s.vardas} drakonas` : `${s.vardas} lyderis`;
   const m = [];
   if (vt) m.push(mygtukas(KARALYSTES[vt.k].zenklas, 'Keliauti', 'Enter', veiksmai.kova, 'svarbus'));
@@ -97,8 +98,9 @@ function piesMygtukus() {
       if (pas.zudikas) m.push(mygtukas('👾', `Ledas ${pas.pilvas}/${SKAICIAI.zudikoPilvas}`, 'F', veiksmai.zudikas, pas.maistas && pas.pilvas < SKAICIAI.zudikoPilvas ? '' : 'blankus'));
       if (pas.kiskis && !draugai.kiskis.tikslas) m.push(mygtukas('🐰', 'Ieškok!', 'G', veiksmai.kiskis));
     }
+    if (draugelis && pas.draugelis && !d) m.push(mygtukas(draugelis.D.zenklas, draugelis.D.taikoje, 'F', veiksmai.zudikas, draugelis.ilsisi > 0 ? 'blankus' : ''));
     if (milziniukas && pas.milziniukas && !d) m.push(mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : ''));
-  } else m.push(...(kova && 'rt'.includes(kova.tipas) ? [mygtukas(d ? '🧍' : '🐲', d ? 'Būti lyderiu' : 'Būti drakonu', 'Q', veiksmai.keisti)] : []), ...(kova && milziniukas && pas.milziniukas ? [mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && draugai && pas.pasiruoses ? [mygtukas('👾', `Spjauti ledu ${pas.pilvas}`, 'F', veiksmai.zudikas, 'svarbus')] : []), mygtukas('🚪', 'Baigti', 'Esc', veiksmai.baigti));
+  } else m.push(...(kova && 'rt'.includes(kova.tipas) ? [mygtukas(d ? '🧍' : '🐲', d ? 'Būti lyderiu' : 'Būti drakonu', 'Q', veiksmai.keisti)] : []), ...(kova && milziniukas && pas.milziniukas ? [mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && draugelis && pas.draugelis ? [mygtukas(draugelis.D.zenklas, draugelis.D.kovoje, 'F', veiksmai.zudikas, draugelis.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && draugai && pas.pasiruoses ? [mygtukas('👾', `Spjauti ledu ${pas.pilvas}`, 'F', veiksmai.zudikas, 'svarbus')] : []), mygtukas('🚪', 'Baigti', 'Esc', veiksmai.baigti));
   $('mygtukai').replaceChildren(...m);
   $('judesiai').replaceChildren(...(d ? JUDESIAI.slice(0, i.moka).map((j, n) => { const b = mygtukas(j.zenklas, '', '1234567890-='[n], () => darykJudesi(n)); b.title = judesioVardas(j, kar); b.setAttribute('aria-label', b.title); b.append(document.createElement('i')); return b; }) : []));
 }
@@ -115,7 +117,7 @@ const laisva = () => vyksta && !treniruote && !pokalbis && !keliauja, veiksmai =
   smugis() { if (!laisva()) return; if (zaidejas.kas === drakonas) darykJudesi(0); else lyderioSmugis(); },
   keisti() { if (laisva() && (!kova || 'rt'.includes(kova.tipas) && zaidejas.varle <= 0) && !pramoga) valdyk(zaidejas.kas === lyderis ? 'd' : 'l'); },
   kova() { const vt = arPrieVartu(); if (vt && laisva() && !kova && !pramoga) return keliauk(vt.k); if (arPrieKaraliaus()) return veiksmai.karaliene(); const t = arPrieRato(); if (!laisva() || kova || pramoga || !t) return; if (t === 'm') return pradekMilzina(); if (t === 'r') return pradekRaganas(); if (t === 'd' && !issaugota.moka) return zinute('Pirma išmokyk drakoną bent vieno judesio!'); pradekKova(t); },
-  zudikas() { if (!laisva() || pramoga) return; if (kova) spjaukLedu(); else pamaitinkZudika(); },
+  zudikas() { if (!laisva() || pramoga) return; if (draugelis) return draugelioTriukas(); if (kova) spjaukLedu(); else pamaitinkZudika(); },
   karaliene() { if (laisva() && !kova && !pramoga) arPrieKaraliaus() ? kalbekKaraliui() : kalbekis(); },
   pagrok() { if (laisva() && !pramoga) pagrok(); },
   bugnai() { if (laisva() && !kova && !pramoga) darykBugnus(); },
@@ -227,7 +229,7 @@ function zingsnis(dt) {
       m.o.userData.v.rotation.y = laikas * 1.6; m.o.userData.v.position.y = .8 + Math.sin(laikas * 2.5 + m.x) * .15;
       if (atstumas(m, v) < 1.8 && !kova) { m.o.visible = false; m.laukia = 12; pas.maistas += uoguUzKrumeli(); garsas('paima'); pabirk(m.x, aukstis(m.x, m.z) + 1, m.z, KARALYSTES[pasaulis.kar].suvis, 8); saugok(); perpiesk(); }
     }
-    atnaujinkDraugus(dt); atnaujinkMilzina(dt); atnaujinkMilziniuka(dt); atnaujinkKaraliene(dt); atnaujinkBlogi(dt); atnaujinkKaraliu(dt); atnaujinkKova(dt, laikas);
+    atnaujinkDraugus(dt); atnaujinkMilzina(dt); atnaujinkMilziniuka(dt); atnaujinkDraugeli(dt); atnaujinkKaraliene(dt); atnaujinkBlogi(dt); atnaujinkKaraliu(dt); atnaujinkKova(dt, laikas);
   } else if (treniruote) treniruote.t += dt;
 }
 
@@ -240,7 +242,7 @@ function rodykVeikejus(dt) {
     v.o.scale.setScalar((d ? dyd : 1) * (1 + v.zalojamas * .5)); judink(v.o, laikas, v.eina, v.smugis, ore);
     v.o.visible = !(d && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
-  rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(drakonas.x, aukstis(drakonas.x, drakonas.z) + 1.4, drakonas.z);
+  rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
   for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
@@ -250,6 +252,7 @@ function rodykKelia() { // geltona rodyklė veda ten, kur reikia
     if (blogis) t = pas.atverti ? (pas.taika ? null : KARALIAUS_VIETA) : RAGANU_VIETA;
     else if (draugai && draugai.kiskis.tikslas) t = draugai.kiskis;
     else if (draugai && i.zaista && !pas.zudikas) t = draugai.zudikas; else if (draugai && i.zaista && !pas.kiskis) t = draugai.kiskis;
+    else if (i.zaista && draugelisLaukia()) t = draugelis;
     else if (arDygsta()) t = milziniukas;
     else if (milzinas && i.zaista && !pas.lygis.m) t = pas.bugnai ? MILZINO_VIETA : milzinas.daiktai.filter(m => m.laukia <= 0 && pas[m.rusis] < SKAICIAI.bugnamsReikia).sort((a, b) => atstumas(a, v) - atstumas(b, v))[0];
     else if (i.lygis.d && i.lygis.l && karalieneLaukia()) t = karaliene;

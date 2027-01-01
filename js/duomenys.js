@@ -34,6 +34,12 @@ const SKAICIAI = {
   milziniukoDziaugsmas: 20,   // kiek drakoną pralinksmina milžiniuko muzika (iš 100)
   milziniukoPoilsis: 25,      // kiek sekundžių milžiniukas ilsisi po grojimo
   sokioLaikas: 4,             // kiek sekundžių visi šoka, kai jis groja
+  draugelioPoilsis: 20,       // kiek sekundžių ilsisi ugnies lapiukas ir burbulų vėžliukas
+  lapiukoDziaugsmas: 20,      // kiek drakoną pralinksmina lapiuko šuolis (iš 100)
+  karstosKojos: 2.5,          // kiek sekundžių priešai šokinėja, kai lapiukas padega jiems kojas
+  vezliukoZuvys: 3,           // kiek žuvų parneša vėžliukas
+  burbuloLaikas: 6,           // kiek sekundžių saugo vėžliuko burbulas
+  burbuloSirdeles: 2,         // kiek širdelių grąžina burbulas
   karalienesGyvybes: 16,      // kiek širdelių turi karalienė, kai ją ginate
   karalienesPriesai: 4,       // kiek tamsos karių puola karalienę pirmą kartą
   karalienesNera: 7,          // kiek sekundžių karalienės nėra, jei nepavyko apginti

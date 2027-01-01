@@ -33,7 +33,7 @@ function pradekKova(tipas) {
     p.luitas = new THREE.Mesh(FORMOS.kub, new THREE.MeshLambertMaterial({ color: KARALYSTES[kar].suvis, transparent: true, opacity: .45 }));
     p.luitas.position.y = 1.3; p.luitas.scale.set(1.9, 2.7, tipas === 'd' ? 3 : 1.7); p.luitas.visible = false; p.o.add(p.luitas);
   }
-  kova = { tipas, priesai, t: 0 }; pastatykDraugus(a); pastatykMilziniuka(a); kameraKampas = 0;
+  kova = { tipas, priesai, t: 0 }; pastatykDraugus(a); pastatykMilziniuka(a); pastatykDraugeli(a); kameraKampas = 0;
   if (tipas !== 'k') zinute(tipas === 'd' ? 'Kovoja drakonai!' : 'Kovoja lyderiai!'); garsas('kova'); perpiesk();
 }
 
