@@ -45,7 +45,15 @@ const SKAICIAI = {
   dovanuMaistas: 5,           // kiek maisto yra gerųjų burtininkių krepšyje
   zenkluReikia: 4,            // kiek karalysčių ženklų atrakina Blogio vartus
   skridimoAukstis: 5,         // kaip aukštai skrendame ant vėjo paukščio
-  arklioGreitis: 12,          // kaip greitai bėga mėlynas arklys
+  skristiReikiaJudesiu: 3,    // kiek judesių turi mokėti drakonas, kad lyderis galėtų ant jo skristi
+  drakonoSkrydis: 13,         // kaip greitai skrendame ant drakono (vėjo paukštis greitesnis)
+  arklioGreitis: 12,          // kaip greitai bėga mėlynas arklys ir mėlynoji lapė
+  alpakosGreitis: 13.5,       // kaip greitai bėga deganti alpaka
+  ryklioGreitis: 13.5,        // kaip greitai plaukia ryklys
+  ryklioAukstis: 2.6,         // kaip aukštai virš dugno plaukia ryklys
+  kolibrioGreitis: 14,        // kaip greitai skrenda didelis kolibris
+  kolibrioAukstis: 4.5,       // kaip aukštai skrenda kolibris
+  pergalesMaistas: 1,         // kiek maisto gauname už pergalę (prisideda karalystės sunkumas ir priešų stiprumas)
   boruzelesDovana: 3,         // kiek saulėgrąžų atneša boružėlė
   boruzelesDziaugsmas: 20,    // kiek boružėlė pralinksmina paukštį (iš 100)
   nematomumas: 5,             // kiek sekundžių boružėlė mus paslepia kovoje
@@ -72,29 +80,36 @@ const SKAICIAI = {
 
 // Kiekvienas drakonas kitoks: kitas maistas, kitas žaidimas, kitas būdas.
 // alksta, liudi: kiek sotumo ir linksmumo dingsta per minutę
+// sunkumas: 1 – lengva, 3 – sunku. Kur sunkiau, ten didesnė nauda:
+// suvioJega – kiek gyvybių atima šūvis, gydo – kas kiek sekundžių kovoje grįžta širdelė, sirdeles – kiek širdelių daugiau
 const KARALYSTES = {
   ledas: { vardas: 'Ledo', zenklas: '❄️', spalva: '#2c8fd6', maistas: 'Ledo kristalai', maistoZenklas: '🧊',
     budas: 'Ledo drakonas ramus ir ištikimas. Mėgsta ledo kristalus ir gaudyti sniego gniūžtes.',
+    sunkumas: 1, nauda: 'du pagalbininkai kovoje',
     zaidimas: 'gniuzte', zaidimoZenklas: '⚪', zaidimoVardas: 'Mesti gniūžtę', alksta: 8, liudi: 8,
     dangus: 0xa9d8f2, zeme: 0xf3f9fd, zeme2: 0xcfe6f3, jura: 0x4aa3d1,
     drakonas: { kunas: 0xf4faff, pilvas: 0xcdeafa, sparnai: 0x9fd6f5, puosmena: 0x6cc7f5 }, suvis: 0x8fe0ff },
   ugnis: { vardas: 'Ugnies', zenklas: '🔥', spalva: '#d8391f', maistas: 'Aitrieji pipirai', maistoZenklas: '🌶️',
     budas: 'Ugnies drakonas padūkęs ir greitai išalksta. Mėgsta aitriuosius pipirus ir gaudynes.',
+    sunkumas: 2, nauda: 'šūviai dvigubai stipresni', suvioJega: 2,
     zaidimas: 'gaudynes', zaidimoZenklas: '🏃', zaidimoVardas: 'Gaudynės', alksta: 13, liudi: 8,
     dangus: 0xf3a76b, zeme: 0x6a4038, zeme2: 0x45292a, jura: 0xff5a1c,
     drakonas: { kunas: 0xd42a1c, pilvas: 0xffb347, sparnai: 0xff7a1f, puosmena: 0xffa51f }, suvis: 0xff7a1f },
   vanduo: { vardas: 'Vandens', zenklas: '🌊', spalva: '#0c8f9c', maistas: 'Žuvys', maistoZenklas: '🐟',
     budas: 'Vandens drakonas žaismingas ir greitai nuobodžiauja. Mėgsta žuvis ir burbulus.',
+    sunkumas: 2, nauda: 'kovoje vanduo grąžina širdeles', gydo: 9,
     zaidimas: 'burbulai', zaidimoZenklas: '🫧', zaidimoVardas: 'Burbulai', alksta: 8, liudi: 13,
     dangus: 0x8fe0e6, zeme: 0xf0dca4, zeme2: 0x7fc7b4, jura: 0x18a3b4,
     drakonas: { kunas: 0x2aa7b8, pilvas: 0xc5f2ee, sparnai: 0x1b7f9e, puosmena: 0x11617f }, suvis: 0x3fd0ff },
   augalai: { vardas: 'Augalų', zenklas: '🌿', spalva: '#2f8a3c', maistas: 'Uogos', maistoZenklas: '🍓',
     budas: 'Augalų drakonas drovus ir moka slėptis. Mėgsta uogas ir slėpynes.',
+    sunkumas: 3, nauda: 'dviem širdelėmis daugiau ir didelis derlius', sirdeles: 2,
     zaidimas: 'slepynes', zaidimoZenklas: '🙈', zaidimoVardas: 'Slėpynės', alksta: 6, liudi: 10,
     dangus: 0xbfe6c0, zeme: 0x7cc257, zeme2: 0x4f9a42, jura: 0x3a8fc0,
     drakonas: { kunas: 0x46a63e, pilvas: 0xd9f0a3, sparnai: 0x2f7d34, puosmena: 0xff8cc6 }, suvis: 0xa6e04a },
   vejas: { vardas: 'Vėjo', zenklas: '💨', spalva: '#7a6ff0', maistas: 'Saulėgrąžos', maistoZenklas: '🌻',
     budas: 'Vėjo paukštis didelis ir laisvas, ant jo galima skraidyti. Mėgsta saulėgrąžas ir vaikytis debesėlius.',
+    sunkumas: 2, nauda: 'skrendate iš karto ir greičiausiai',
     zaidimas: 'burbulai', zaidimoZenklas: '☁️', zaidimoVardas: 'Debesėliai', alksta: 9, liudi: 9,
     dangus: 0xaecbff, zeme: 0xd3f0dc, zeme2: 0x9fd9c6, jura: 0xffffff,
     drakonas: { kunas: 0xcfe4ff, pilvas: 0xffffff, sparnai: 0x7fa8f5, puosmena: 0xffffff }, suvis: 0xc9dcff }

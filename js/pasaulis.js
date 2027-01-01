@@ -62,7 +62,7 @@ function kurkPasauli(kar) {
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);
 
-  if (!grazu(kar)) {
+  if (!grazu(kar) && kar !== 'vanduo') {
   const zf = new THREE.PlaneGeometry(R * 2 + 24, R * 2 + 24, 76, 76).toNonIndexed(); zf.rotateX(-Math.PI / 2);
   const p = zf.attributes.position, sp = new Float32Array(p.count * 3), c1 = new THREE.Color(s.zeme), c2 = new THREE.Color(s.zeme2), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) p.setY(i, aukstis(p.getX(i), p.getZ(i)));
@@ -73,7 +73,7 @@ function kurkPasauli(kar) {
   zf.setAttribute('color', new THREE.BufferAttribute(sp, 3)); zf.computeVertexNormals();
   const zeme = new THREE.Mesh(zf, new THREE.MeshLambertMaterial({ vertexColors: true })); zeme.receiveShadow = true; g.add(zeme);
   const jura = new THREE.Mesh(new THREE.CircleGeometry(230, 40), new THREE.MeshLambertMaterial({ color: s.jura, emissive: kar === 'ugnis' ? 0xc23000 : 0, transparent: true, opacity: .82 }));
-  jura.rotation.x = -Math.PI / 2; jura.position.y = kar === 'vanduo' ? .55 : -.9; g.add(jura); pasaulis.jura = jura;
+  jura.rotation.x = -Math.PI / 2; jura.position.y = -.9; g.add(jura); pasaulis.jura = jura;
   }
 
   const a = atsitiktinis({ ledas: 11, ugnis: 23, vanduo: 37, augalai: 51, blogis: 67, vejas: 83, geris: 97 }[kar]);
@@ -97,12 +97,7 @@ function kurkPasauli(kar) {
     sodink(u, 'kug', ak, 1.3, 1.3, 3.2, 1.2); sodink(u, 'kug', zar, 2.75, .42, .75, .4); sodink(u, 'kug', ak, .6, .8, 1.7, .8, .2, 1.1);
     sodink(m, 'cil', ak, 1.3, .17, 2.6, .17); sodink(m, 'kug', ak, 2.5, .13, 1.7, .13, .8); sodink(m, 'kug', ak, 2.3, .13, 1.6, .13, -.8);
     sodink(l, 'cil', zar, .03, 1.3, .12, .9);
-  } else if (kar === 'vanduo') {
-    const u = vietos(45, .9), p1 = vietos(42, .3), d = vietos(55, 0);
-    sodink(u, 'rut', medziaga(0x6f8f95), .4, 1.2, 1, 1); sodink(u, 'rut', medziaga(0xff7f8e), 1.3, .25, 1, .25); sodink(u, 'rut', medziaga(0xffb95e), 1.2, .22, .8, .22, .5, .5);
-    sodink(p1, 'cil', medziaga(0xa5774a), 2, .2, 4.2, .2); const lp = medziaga(0x35a35a);
-    for (const r of [-1, -.35, .35, 1]) sodink(p1.map(t => ({ ...t, r: t.r + r * 1.5 })), 'rut', lp, 4.1, .35, .12, 1.7, r * .45, r * .5);
-    sodink(d, 'kug', medziaga(0x1f9a7a), .7, .1, 1.7, .25);
+  } else if (kar === 'vanduo') { kurkPovandeni(g, vietos);
   } else if (kar === 'vejas') { // sala virš debesų
     const m = vietos(48, .5), dm = vietos(26, 0), ge = vietos(120, 0), b = medziaga(0xffffff), b2 = medziaga(0xe3dcff), b3 = medziaga(0xffdfee), zl = medziaga(0x6fc0a0);
     sodink(m, 'cil', medziaga(0xb79a86), 1.3, .2, 2.8, .2); sodink(m, 'rut', b, 3.2, 1.1, .8, 1.05); sodink(m, 'rut', b2, 3, .75, .6, .75, 0, .85); sodink(m, 'rut', b3, 3.8, .7, .55, .7, 0, .25); // debesų medžiai

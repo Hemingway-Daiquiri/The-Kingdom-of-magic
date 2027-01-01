@@ -95,6 +95,29 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - 💡 Pro vartus patenki prie penkių stebuklingų vartų, vieni veda į pasirinkto lyderio karalystę.
 - 💡 Kiekvienas lyderis čia prasideda vieną kartą. Vėliau žaidimas tęsiasi namuose, o į Gėrio karalystę galima grįžti pro vartus.
 
+### Sunkumas ir nauda (padaryta)
+
+✅ Karalystės ir veikėjai skirtingi, todėl žaisti nevienodai sunku. Kur sunkiau, ten turi būti nauda. 💡 Pačią naudą parinkome mes:
+
+| Karalystė | Sunkumas | Kodėl | Nauda |
+|---|---|---|---|
+| ❄️ Ledo | ⭐ | drakonas ramus | du pagalbininkai kovoje (kiškis ir ledo žudikas) |
+| 💨 Vėjo | ⭐⭐ | didelis paukštis, reikia surinkti debesėlius | skrenda iš karto ir greičiausiai |
+| 🔥 Ugnies | ⭐⭐ | drakonas greitai išalksta, reikia pagauti | šūviai dvigubai stipresni |
+| 🌊 Vandens | ⭐⭐ | drakonas greitai nuobodžiauja | kovoje vanduo grąžina po širdelę kas 9 sekundes |
+| 🌿 Augalų | ⭐⭐⭐ | pirma reikia pasidaryti būgnus ir nugalėti milžiną | dviem širdelėmis daugiau, dvigubas derlius |
+
+💡 Už laimėtą kovą gauname maisto: kuo sunkesnė karalystė ir stipresni priešai, tuo daugiau.
+
+### Jojimas ir skridimas (padaryta)
+
+- ✅ Ant drakono irgi galima skristi. 💡 Kai jis moka 3 judesius. Vėjo paukštis neša iš karto.
+- ✅ Ledo karalystė: joti ant didelės mėlynos lapės. Uodegos galiukas, pėdutės ir snukutis balti.
+- ✅ Ugnies karalystė: joti ant degančios ugnies alpakos.
+- ✅ Vandens karalystė: joti ant ryklio, jis plaukia. Visa karalystė yra po vandeniu.
+- ✅ Augalų karalystė: skristi ant didelio kolibrio.
+- ✅ Vėjo karalystė: mėlynas arklys.
+
 ### Blogio vartai (padaryta)
 
 - ✅ Kelias į Blogio karalystę atsirakina surinkus keturis ženklus 👑.
@@ -270,6 +293,8 @@ Ką parinkome patys 💡
 | **V4.2. Gėrio karalystė** (padaryta) | Žaidimo pradžia: karalius, gerosios burtininkės, dovana ir vartai | išbandyti |
 | **V5. Blogio vartai** (padaryta) | Keturi ženklai atrakina kelią, nugali tris raganas ir atidarai vartus | išbandyti |
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
+| **V6. Sunkumas, nauda ir jojimas** (padaryta) | Skridimas ant drakonų, lapė, alpaka, ryklys, kolibris, povandeninė karalystė | išbandyti |
+| **V7. Tikroviška grafika** (pradėta) | Ledo karalystė perpiešta pirmuoju, multfilmo stiliumi. Toliau viskas taps tikroviška | kokie turi būti veikėjai |
 
 ---
 
@@ -362,3 +387,14 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 ### Aštuonioliktas įrašas: grafika
 
 > kada bus galima prieiti prie grafikos? nes dabar veikėjai ir aplinka iš figūrėlių sudėti
+
+### Devynioliktas įrašas: kokia grafika ir ar teisinga žaidimo logika
+
+> norėsiu, kad būtų tikroviškas. bet pradžiai klausimas ar neverta peržiūrėti ar visa žaidimo logika teisinga? visos karalystės skirtingos ir veikėjai skirtingi, nes skiriasi sudėtingumas kaip žaisti su drakonais ar paukščiu. Tai yra gerai, bet reikia įvertinti jeigu sudėtinga yra žaisti, tai kažkur turi būti nauda. Tada vėjo karalystėje yra net du gyvunai ant kurių galima joti arba skristi, tai reikia ir ant drakono galėti skristi ir reikia papildomų gyvunų į kitas karalystes ant kurių galima skristi arba joti.
+
+### Dvidešimtas įrašas: ant ko jojame
+
+> Ledo - joti ant didelės lapės, kuri bus mėlyna su baltu uodegos galiuku. Jos pedutės ir snukutis balti.
+> Ugnies - joti ant Ugnies alpaka. Kuri degs.
+> vandens - joti ant ryklio, kuris plauks (Man reikia, kad vandens karalystė būtų po vandeniu).
+> Augalų - skristi ant didelio kolibrio.

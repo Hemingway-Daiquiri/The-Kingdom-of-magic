@@ -4,7 +4,7 @@ const FORMOS = {
   cil: new THREE.CylinderGeometry(1, 1, 1, 10), kri: new THREE.OctahedronGeometry(1)
 };
 const LYGIOS = { rut: new THREE.SphereGeometry(1, 24, 16), kug: new THREE.ConeGeometry(1, 1, 20), cil: new THREE.CylinderGeometry(1, 1, 1, 20) }; // minkštesnės formos naujai išvaizdai
-const lygu = () => typeof pasaulis !== 'undefined' && grazu(pasaulis.kar);
+const lygu = () => typeof pasaulis !== 'undefined' && (grazu(pasaulis.kar) || pasaulis.kar === 'vanduo');
 const medziaga = (spalva, kita) => lygu() ? svelni(spalva, { ks: .22, ...kita }) : new THREE.MeshLambertMaterial({ color: spalva, flatShading: true, ...kita });
 
 function dalis(tevas, forma, med, x, y, z, sx, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) {

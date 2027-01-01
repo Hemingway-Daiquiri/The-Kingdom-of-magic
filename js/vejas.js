@@ -72,21 +72,21 @@ function kurkArkli() {
 }
 
 function kurkVejoPasauli(kar) {
-  arklys = null; laukiniai = []; malunai = []; if (kar !== 'vejas') return; const g = pasaulis.grupe;
+  laukiniai = []; malunai = []; kurkZirga(kar); if (kar !== 'vejas') return; const g = pasaulis.grupe;
   for (let i = 0; i < 4; i++) { const o = kurkVejoPauksti(); o.scale.setScalar(1.5); g.add(o); laukiniai.push(o); } // danguje skraido kiti vėjo paukščiai
   for (const [x, z] of [[-16, 6], [17, -12], [-20, -20], [44, 40], [-46, 34]]) { // vėjo malūnai
     const m = new THREE.Group(), b = medziaga(0xfaf6ff), st = medziaga(0x7a6ff0), sp = medziaga(0xffffff); dalis(m, 'cil', b, 0, 2, 0, .9, 4, .9); dalis(m, 'kug', st, 0, 4.6, 0, 1.25, 1.5, 1.25); dalis(m, 'kub', st, 0, .8, .85, .6, 1.3, .2);
     const s = sanaris(m, 0, 3.6, 1.05); for (let i = 0; i < 4; i++) { const r = sanaris(s, 0, 0, 0); r.rotation.z = i * 1.571; dalis(r, 'kub', sp, .1, 1.2, 0, .55, 2, .07); } dalis(s, 'rut', st, 0, 0, .1, .22); m.position.set(x, aukstis(x, z), z); m.rotation.y = Math.atan2(-x, -z); g.add(m); malunai.push(s); pasaulis.kliutys = pasaulis.kliutys.filter(q => Math.hypot(q.x - x, q.z - z) > .1); pasaulis.kliutys.push({ x, z, r: 1.1 });
   }
-  const o = kurkArkli(), zn = zenklas('🐴', 1.8), t = { x: -14, z: -7 }, r = pas.arklys; if (!r) stumk(t, 1.5); g.add(o, zn); arklys = { o, zn, x: r ? 2.5 : t.x, z: r ? -3 : t.z, r: 0, eina: 0 };
 }
 const arklysLaukia = () => !!arklys && !pas.arklys;
 
-// ----- Skridimas ant paukščio ir jojimas ant arklio -----
-function jok(kaip) { // 'p' – paukštis, 'a' – arklys
+// ----- Skridimas ant drakono arba paukščio ir jojimas -----
+function jok(kaip) { // 'p' – drakonas arba paukštis, 'a' – karalystės jojamas gyvūnas
   if (!laisva() || kova || pramoga) return; if (zaidejas.joja) return nulipk();
-  if (kaip === 'p' ? kar !== 'vejas' : !arklys || !pas.arklys) return; valdyk('l'); zaidejas.joja = kaip; if (kaip === 'a') lyderis.r = arklys.r; garsas(kaip === 'p' ? 'kelione' : 'bugnas');
-  const v = kaip === 'p' ? drakonas : arklys; pabirk(v.x, aukstis(v.x, v.z) + 1, v.z, 0xffffff, 20, 5); zinute(kaip === 'p' ? 'Skrendame! Laikykis tvirtai! 🦅' : 'Nagi, jojam! 🐴', 1.8); perpiesk();
+  if (kaip === 'p' && !galiSkristi()) return zinute(`Drakonas dar mažas. Išmokyk jį ${SKAICIAI.skristiReikiaJudesiu} judesių, ir galėsite skristi! 🪽`, 3);
+  if (kaip === 'a' && (!arklys || !pas.arklys)) return; valdyk('l'); zaidejas.joja = kaip; if (kaip === 'a') lyderis.r = arklys.r; garsas(kaip === 'p' ? 'kelione' : 'bugnas');
+  const v = kaip === 'p' ? drakonas : arklys; pabirk(v.x, aukstis(v.x, v.z) + 1, v.z, 0xffffff, 20, 5); zinute(kaip === 'p' ? `${pasaulis.kar === 'vanduo' ? 'Plaukiame aukštyn' : 'Skrendame'}! Laikykis tvirtai! ${kar === 'vejas' ? '🦅' : '🐲'}` : arklys.D.joja, 1.8); perpiesk();
 }
 function nulipk() {
   const k = zaidejas.joja; if (!k) return; zaidejas.joja = ''; stumk(lyderis, .7); const v = k === 'p' ? drakonas : arklys;
@@ -97,20 +97,19 @@ function atnaujinkVeja(dt) {
   if (zaidejas.joja && (kova || pramoga || zaidejas.kas !== lyderis || zaidejas.joja === 'a' && !arklys)) nulipk();
   if (zaidejas.joja === 'p') Object.assign(drakonas, { x: lyderis.x, z: lyderis.z, r: lyderis.r, eina: lyderis.eina });
   const a = arklys; if (!a) return; const v = zaidejas.kas;
-  if (!pas.arklys) { a.r = Math.sin(laikas * .3) * .8 + 1; a.eina = 0; if (!kova && !pramoga && atstumas(a, v) < 4.5) { pas.arklys = 1; zinute('Mėlynas arklys nori su tavimi draugauti! Galite joti. 🐴', 4); garsas('pergale'); pabirk(a.x, aukstis(a.x, a.z) + 2, a.z, 0x8fe6ff, 34, 6); saugok(); perpiesk(); } return; }
+  if (!pas.arklys) { a.r = Math.sin(laikas * .3) * .8 + 1; a.eina = 0; if (!kova && !pramoga && atstumas(a, v) < 4.5) { pas.arklys = 1; zinute(a.D.radai, 4); garsas('pergale'); pabirk(a.x, aukstis(a.x, a.z) + 2, a.z, 0x8fe6ff, 34, 6); saugok(); perpiesk(); } return; }
   if (zaidejas.joja === 'a') return void Object.assign(a, { x: lyderis.x, z: lyderis.z, r: lyderis.r, eina: lyderis.eina });
   if (kova) { const V = kovosVieta(kova.tipas); if (atstumas(a, V) < SKAICIAI.arenosDydis + 2) { a.x = V.x + 5; a.z = V.z - SKAICIAI.arenosDydis - 3; a.r = 0; } return eik(a, 0, 0, 0, dt); }
   const ks = Math.sin(kameraKampas), kc = Math.cos(kameraKampas); kvieskPaskui(a, { x: v.x + kc * 4.6 + ks * .8, z: v.z - ks * 4.6 + kc * .8 }, dt, 1, 8.5);
 }
-const balnas = () => zaidejas.joja === 'p' ? drakonas.aukstai + 1.15 * drakonoDydis() : zaidejas.joja === 'a' ? 1.25 : 0; // kaip aukštai sėdi lyderė
+const balnas = () => zaidejas.joja === 'p' ? drakonas.aukstai + (kar === 'vejas' ? 1.15 * drakonoDydis() : 1.62 * drakonoDydis() - .68) : zaidejas.joja === 'a' ? arklys.D.balnas + arklys.aukstai : 0; // kaip aukštai sėdi lyderė
 function rodykVeja() {
   const u = lyderis.o && lyderis.o.userData; if (!u) return; const j = zaidejas.joja;
-  if (j) { lyderis.o.position.y += balnas() + (j === 'a' ? Math.abs(Math.sin(laikas * 9)) * .25 * lyderis.eina : 0); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = -.9); } else u.kojos.forEach(n => n.rotation.z = 0);
+  if (kar !== 'vejas') drakonas.o.userData.k.children.forEach(n => { if (n.isMesh && Math.abs(n.position.x) < .05 && n.position.y > 1.45 && n.position.z > -.3 && n.position.z < .8) n.visible = j !== 'p'; }); // atlaisvina vietą balnui
+  if (j) { lyderis.o.position.y += balnas() + (j !== 'a' ? 0 : arklys.D.skrenda ? Math.sin(laikas * 2.2) * .12 + .15 : Math.abs(Math.sin(laikas * 9)) * .25 * lyderis.eina); u.k.position.y = 0; u.kojos.forEach((n, i) => { n.rotation.x = -.5; n.rotation.z = (i ? 1 : -1) * .9; }); u.rankos.forEach(r => r.rotation.x = -.9); } else u.kojos.forEach(n => n.rotation.z = 0);
   if (u.plaukai) u.plaukai.forEach((p, i) => { p.rotation.x = (i ? .05 : .16) + (lyderis.eina * (j === 'p' ? .2 : .13)) + Math.sin(laikas * 4 - i * .7) * .05; p.rotation.z = Math.sin(laikas * 2.3 - i * .6) * .07; });
   laukiniai.forEach((o, i) => { const a = laikas * (.13 + i * .02) + i * 1.6, R = 30 + i * 8; o.position.set(Math.sin(a) * R, 15 + i * 2.5 + Math.sin(laikas + i), Math.cos(a) * R); o.rotation.y = a + 1.571; judink(o, laikas * .45 + i, 0, 0, true); });
-  malunai.forEach((s, i) => s.rotation.z = laikas * (.8 + i * .1)); const a = arklys; if (!a) return;
-  const w = a.o.userData, f = laikas * (zaidejas.joja === 'a' ? 13 : 10); a.o.position.set(a.x, aukstis(a.x, a.z) + Math.abs(Math.sin(laikas * 9)) * .25 * a.eina, a.z); a.o.rotation.y = a.r; w.kojos.forEach((n, i) => n.rotation.x = Math.sin(f + (i % 3 ? 3.14 : 0)) * .75 * a.eina);
-  w.galva.rotation.x = pas.arklys ? Math.sin(laikas * 1.5) * .07 : .5 + Math.sin(laikas * 2) * .12; w.uodega.rotation.z = Math.sin(laikas * 2.5) * .25; w.uodega.rotation.x = .25 + a.eina * .6; a.zn.visible = !pas.arklys && !kova && vyksta; a.zn.position.set(a.x, aukstis(a.x, a.z) + 4.6 + Math.sin(laikas * 3) * .2, a.z);
+  malunai.forEach((s, i) => s.rotation.z = laikas * (.8 + i * .1)); rodykZirga();
 }
 
 // Vėjo karalystėje drakoną atstoja paukštis, o karalienę – karalius, todėl pritaikome žodžius
