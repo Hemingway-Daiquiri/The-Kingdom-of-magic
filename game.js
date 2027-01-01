@@ -134,6 +134,7 @@ const laisva = () => vyksta && !treniruote && !pokalbis && !keliauja, veiksmai =
   zudikas() { if (!laisva() || pramoga) return; if (draugelis) return draugelioTriukas(); if (kova) spjaukLedu(); else pamaitinkZudika(); },
   skristi() { jok('p'); },
   joti() { jok('a'); },
+  zemelapis() { didinkZemelapi(); },
   karaliene() { if (laisva() && !kova && !pramoga) arPrieGerio() ? kalbekGeryje() : arPrieKaraliaus() ? kalbekKaraliui() : kalbekis(); },
   pagrok() { if (laisva() && !pramoga) pagrok(); },
   bugnai() { if (laisva() && !kova && !pramoga) darykBugnus(); },
@@ -282,7 +283,7 @@ function rodykKelia() { // geltona rodyklė veda ten, kur reikia
     else if (i.moka >= 2 && !i.lygis.d) t = ARENOS.d; else if (i.moka >= 2 && !i.lygis.l) t = ARENOS.l;
   }
   if (t && t === karaliene && uzSienos(v)) t = pilaitesVartai(); // pirma veda prie pilaitės vartų
-  rodykle.visible = !!t && atstumas(t, v) > 3; if (!rodykle.visible) return;
+  zemTikslas = t; rodykle.visible = !!t && atstumas(t, v) > 3; if (!rodykle.visible) return;
   const a = Math.atan2(t.x - v.x, t.z - v.z), x = v.x + Math.sin(a) * 2.4, z = v.z + Math.cos(a) * 2.4; rodykle.position.set(x, aukstis(x, z) + .5, z); rodykle.rotation.y = a;
 }
 function kameros(dt, is) {
@@ -303,7 +304,7 @@ function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
 function kadras(t) {
   requestAnimationFrame(kadras); const dt = Math.min(.05, (t - pries) / 1000 || 0); pries = t;
   if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else { laikas += dt; atnaujinkDulkes(dt); }
-  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykGyvybes(); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
+  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykZemelapi(dt); rodykGyvybes(); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
 }
 
 // ----- Klaviatūra, pelė ir lietimas -----
@@ -313,7 +314,7 @@ addEventListener('keydown', e => {
   if (klausiame) { const b = $('tkAtsakymai').children, n = +e.code.slice(-1) - 1; if (e.code === 'Escape') { if (pas.taika || !$('tkSirdys').textContent.includes('💜💜💜')) baikKaraliausPokalbi(); } else if (e.code.startsWith('Digit') && b[n]) b[n].click(); else if (/^(Enter|Space)$/.test(e.code) && (b.length === 1 || b[0].className)) b[0].click(); return; }
   if (pokalbis) { if (e.code === 'Escape') baikPokalbi(); if (e.code === 'Enter' || e.code === 'Space') $('kGinti').hidden ? baikPokalbi() : ginkKaraliene(); return; }
   if (treniruote) { if (e.code === 'Space' || e.code === 'Enter') spauskTreniruote(); if (e.code === 'Escape') veiksmai.baigti(); return; }
-  const f = { Space: 'smugis', KeyE: 'maitinti', KeyR: 'zaisti', KeyT: 'treniruoti', KeyF: 'zudikas', KeyG: 'kiskis', KeyB: 'bugnai', KeyM: 'pagrok', KeyK: 'karaliene', KeyV: 'skristi', KeyJ: 'joti', KeyQ: 'keisti', KeyN: 'toliau', KeyU: 'lenta', Enter: 'kova', Escape: 'baigti' }[e.code]; if (f) return veiksmai[f]();
+  const f = { Space: 'smugis', KeyE: 'maitinti', KeyR: 'zaisti', KeyT: 'treniruoti', KeyF: 'zudikas', KeyG: 'kiskis', KeyB: 'bugnai', KeyM: 'pagrok', KeyK: 'karaliene', KeyV: 'skristi', KeyJ: 'joti', KeyQ: 'keisti', KeyN: 'toliau', KeyU: 'lenta', KeyZ: 'zemelapis', Enter: 'kova', Escape: 'baigti' }[e.code]; if (f) return veiksmai[f]();
   const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal'].indexOf(e.code); if (n >= 0 && zaidejas.kas === drakonas) spauskJudesi(n);
 });
 addEventListener('keyup', e => { klavisai[e.code] = false; });
@@ -349,6 +350,7 @@ for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElem
 $('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) pradekGeryje(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
 $('isNaujo').addEventListener('click', () => { $('isNaujo').blur(); klauskIsNaujo(); });
 $('namo').addEventListener('click', () => { if (treniruote) baikTreniruote(); if (klausiame) baikKaraliausPokalbi(); if (pokalbis) baikPokalbi(); if (pramoga) baikPramoga(false); if (kova) baikKova(); saugok(); iPradzia(); });
+$('zemelapis').addEventListener('pointerdown', e => { e.preventDefault(); didinkZemelapi(); });
 $('garsas').addEventListener('click', () => { garsasOn = !garsasOn; $('garsas').textContent = garsasOn ? '🔊' : '🔇'; $('garsas').blur(); });
 $('tSpausti').addEventListener('pointerdown', e => { e.preventDefault(); spauskTreniruote(); }); $('tBaigti').addEventListener('click', baikTreniruote);
 $('kGerai').addEventListener('click', baikPokalbi); $('kGinti').addEventListener('click', ginkKaraliene);

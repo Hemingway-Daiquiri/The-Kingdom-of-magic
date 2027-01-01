@@ -105,3 +105,10 @@ em{font-style:normal}
   .lietimas #mygtukai .iseiti{top:calc(10px + var(--sv));right:calc(122px + var(--sd));min-height:48px}.lietimas #mygtukai .iseiti em{display:none}.lietimas #uzduotis{left:calc(250px + var(--sk));right:calc(190px + var(--sd))}}
 @media(max-height:350px){.lietimas{--d:.86}.lietimas #mygtukai .veiksmai{right:calc(234px + var(--sd))}}
 
+/* ----- Žemėlapis: mažas po būsenos lentele, paspaustas – didelis viduryje ----- */
+#zemelapis{position:fixed;left:10px;top:128px;width:156px;height:156px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);background:#9fd0ea;cursor:pointer;touch-action:none}
+#zemelapis[hidden]{display:none}
+.lietimas #zemelapis{top:calc(124px + var(--sv));left:calc(10px + var(--sk));width:118px;height:118px}
+@media(max-width:900px){#zemelapis,.lietimas #zemelapis{top:calc(186px + var(--sv,0px));width:104px;height:104px}}
+@media(max-height:460px){#zemelapis,.lietimas #zemelapis{top:calc(116px + var(--sv,0px));width:76px;height:76px;border-width:2px}}
+#zemelapis.didelis2,.lietimas #zemelapis.didelis2{--z:min(92vw,calc(100vh - 40px),620px);width:var(--z);height:var(--z);left:calc(50% - var(--z)/2);top:calc(50% - var(--z)/2);border-width:5px;z-index:5}

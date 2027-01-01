@@ -462,3 +462,15 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padaryk, kad gyvybės matytūsi priešininkams virš galvų kaip gyvybių juosta.
 
 (Padaryta: ✅ kai kovoja lyderis, drakonas ir visi gyvūnai padeda patys; kai kovoja drakonas, padeda gyvūnai. Tai pakeičia seną taisyklę „kartais kovoja tik lyderiai“. ✅ Drakonas šauna išsižiojęs. ✅ Priešai turi gyvybių juostas. 💡 Ką moka kiekvienas gyvūnas ir kiek dėl pagalbos sustiprėja priešai, parinko Claude.)
+
+### Trisdešimtas įrašas: savos ikonos, karalienės jausmai, gyvūnų užsiėmimai ir žemėlapis
+
+> daug kur naudojis kažkokias tipines ikonas prie mygtukų ar virš karalienės ar virš vartų, net menu. Sukur autentiškas iconas šitam žaidimui
+
+> kai puolama karalienė, tai padaryk, kad ji turi jausmus ir bijo ar gūžiasi ir dengiasi, nes dabar tiesiog stovi kaip įkalta
+
+> kai aš stoviu dabar juda tik lapė, padaryk, kad kiti gyvūnai irgi judėtų ir kažką sau veiktų
+
+> mini map dar reikia, kad oreantuotis kur esu
+
+(Padaryta: ✅ 97 savos ikonos visur, kur buvo įprasti ženkliukai. ✅ Puolama karalienė bijo, pritupia, dreba, dengiasi rankomis ir prašo pagalbos, o apginta džiaugiasi ir padėkoja. ✅ Kai stovime, visi gyvūnai ir drakonas turi ką veikti. ✅ Kampe yra mažas žemėlapis; paspaudus arba su klavišu Z jis padidėja. 💡 Ikonų išvaizdą, karalienės žodžius ir gyvūnų užsiėmimus parinko Claude. Kiškis dabar slepiasi ne visada, kai stovime, o tik kartais.)
