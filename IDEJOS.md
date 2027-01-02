@@ -694,3 +694,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Ugnies karalystėje turi būti didesni ugnikalniai.
 
 (Padaryta: ✅ vėjo karalystė yra ant didelio debesies danguje, o žemė matyti giliai apačioje; ✅ augalų karalystėje daugiau medžių, krūmų ir gėlių; ✅ ugnies karalystėje ugnikalniai daug didesni. 💡 Parinko Claude: langai debesyje, pro kuriuos matyti žemė, kitos debesų salos aplink, žydintys krūmai, aguonos ir violetinės gėlės, trys milžiniški ugnikalniai už lavos jūros.)
+
+### Šešiasdešimt antras įrašas: ugnies lyderio šarvai pagal piešinį
+
+> aukštyn kojom čia nuotraukas. Apversk ir panaudok šią aprangą ugnies lyderiui.
+
+(Vaikų piešinys „Ugnies lyderio šarvai“: raudonas šarvas be rankovių su oranžinėmis smailėmis ir smailiais pečiais; oranžinės kelnės; batai iki kelių su raudonomis smailėmis ir liepsnų nosimis; raudonas šalmas su oranžinėmis bangomis, smailiais skruostų galais ir ilga oranžine plunksna. Padaryta: ✅ viskas pagal piešinį, vietoj ankstesnio palto ir kepurės. 💡 Kardas ir skydas palikti tokie, kokie buvo, nes piešinyje jų nėra; taip pat apsirengę ir ugnies sargai bei priešai.)
