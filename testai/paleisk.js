@@ -99,6 +99,12 @@ const TESTAI = {
     turi(await yra(() => issaugota.moka === 2 && issaugota.lygis.d === 1 && $('zaisti').textContent === 'Tęsti'), 'uždarius ir vėl atidarius pažanga dingsta'); await baik(p); return 'nuo karaliaus iki kelionės, pažanga išliko';
   },
 
+  async orai() { // vėjo karalystė: audroje žaibuoja ir sutemsta, išėjus vėl šviesu
+    const p = await atidaryk({ laikrodis: false, pazanga: { 'karalyste-vejas': { karNr: 3, geris: 2, maitinta: 1, zaista: 1 } } }); await p.click('#korteles [data-k=vejas]'); await p.waitForFunction(() => kar === 'vejas'); await pasiruoses(p); await p.click('#zaisti'); await atvykom(p);
+    const r = await p.evaluate(() => { suk(1); const giedra = saule.intensity; let z = 0, b = false; for (let i = 0; i < 100; i++) { Object.assign(lyderis, { x: ORU_VIETOS.audra.x, z: ORU_VIETOS.audra.z }); suk(.2); const d = orai.zaibas.visible; if (d && !b) z++; b = d; } const audra = saule.intensity; for (let i = 0; i < 40; i++) { Object.assign(lyderis, { x: 0, z: 10 }); suk(.2); } return { giedra, audra, po: saule.intensity, z }; });
+    turi(r.z >= 2, `per 20 sekundžių trenkė tik ${r.z} žaibai`); turi(r.audra < r.giedra * .7, 'audroje nesutemsta'); turi(Math.abs(r.po - r.giedra) < .1, 'išėjus iš audros lieka tamsu'); await baik(p); return `žaibų per 20 s: ${r.z}`;
+  },
+
   async pazanga() { // seni ir sugadinti įrašai
     for (const [v, pz] of Object.entries(PAZANGOS)) {
       const p = await atidaryk({ pazanga: pz, laikrodis: false });

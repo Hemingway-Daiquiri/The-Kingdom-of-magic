@@ -124,7 +124,7 @@ const KARALYSTES = {
     budas: 'Vėjo paukštis didelis ir laisvas, ant jo galima skraidyti. Mėgsta saulėgrąžas ir vaikytis debesėlius.',
     sunkumas: 2, nauda: 'skrendate iš karto ir greičiausiai',
     zaidimas: 'burbulai', zaidimoZenklas: '☁️', zaidimoVardas: 'Debesėliai', alksta: 9, liudi: 9,
-    dangus: 0xaecbff, zeme: 0xd3f0dc, zeme2: 0x9fd9c6, jura: 0xffffff,
+    dangus: 0xaecbff, zeme: 0xe6edfc, zeme2: 0xb7c8ee, jura: 0x8ab9f0,
     drakonas: { kunas: 0xcfe4ff, pilvas: 0xffffff, sparnai: 0x7fa8f5, puosmena: 0xffffff }, suvis: 0xc9dcff }
 };
 

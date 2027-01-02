@@ -694,3 +694,27 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Ugnies karalystėje turi būti didesni ugnikalniai.
 
 (Padaryta: ✅ vėjo karalystė yra ant didelio debesies danguje, o žemė matyti giliai apačioje; ✅ augalų karalystėje daugiau medžių, krūmų ir gėlių; ✅ ugnies karalystėje ugnikalniai daug didesni. 💡 Parinko Claude: langai debesyje, pro kuriuos matyti žemė, kitos debesų salos aplink, žydintys krūmai, aguonos ir violetinės gėlės, trys milžiniški ugnikalniai už lavos jūros.)
+
+### Šešiasdešimt antras įrašas: ugnies lyderio šarvai pagal piešinį
+
+> aukštyn kojom čia nuotraukas. Apversk ir panaudok šią aprangą ugnies lyderiui.
+
+(Vaikų piešinys „Ugnies lyderio šarvai“: raudonas šarvas be rankovių su oranžinėmis smailėmis ir smailiais pečiais; oranžinės kelnės; batai iki kelių su raudonomis smailėmis ir liepsnų nosimis; raudonas šalmas su oranžinėmis bangomis, smailiais skruostų galais ir ilga oranžine plunksna. Padaryta: ✅ viskas pagal piešinį, vietoj ankstesnio palto ir kepurės. 💡 Kardas ir skydas palikti tokie, kokie buvo, nes piešinyje jų nėra; taip pat apsirengę ir ugnies sargai bei priešai.)
+
+### Šešiasdešimt trečias įrašas: vėjo karalystė – tikras dangus
+
+> vėjo karalystė dabar atrodo kaip sniegas. Reikia kad būtų kaip debesys, su debesų kalnais ir medžiai ir augalai iš debesų, gali būti vietomis lietaus debesys, žaibai ir griaustiniai, kažkur giedra ir debesys pūkiniai. Kaip tikras dangus įvairiomis oro salygomis ir iš to pagaminta visa aplinka.
+
+(Padaryta: ✅ pūkuota debesų žemė, debesų kalnai, medžiai, krūmai ir gėlės iš debesų; ✅ vienoje vietoje lyja, kitoje – audra su žaibais ir griaustiniu, kitur giedra ir pūkiniai debesys. 💡 Parinko Claude: lietus ir audra yra tolimajame karalystės gale iš dviejų pusių; prie lietaus šviečia vaivorykštė; žaibai neskaudina; kuo toliau trenkia, tuo vėliau ir tyliau girdisi griaustinis; audroje aplink sutemsta; dalis medžių rausvi, alyviniai ir gelsvi; malūnai ir kovos ratų stulpai irgi iš debesų.)
+
+### Šešiasdešimt ketvirtas įrašas: grąžintas ugnies lyderis
+
+> tinka tik vejo karalystė, lyderį atkeisk atgal nes blogai atrodo. ir viską perkelk į tikrą versiją
+
+(Padaryta: ✅ vėjo karalystės dangus tinka; ✅ ugnies lyderis vėl su ankstesniais drabužiais, šarvai pagal piešinį (62 įrašas) išimti. 💡 Claude suprato, kad kalbama apie ugnies lyderį, nes tik jis buvo pakeistas.)
+
+### Šešiasdešimt penktas įrašas: ugnies lyderio batai ir kelnės
+
+> ugnies veikejo batai nelabai panasus i batus ir per ryskios spalvos dar sutvarkyk kelnes
+
+(Į klausimą, kurį lyderį taisyti, pasirinkta: „Su paltu ir kailiu, kuris yra dabar“. Padaryta: ✅ tikri odiniai batai ir tvarkingos kelnės, ramesnės spalvos. 💡 Parinko Claude: paltas trumpesnis, kad kelnės matytųsi; kailio apvadas nuo batų nuimtas; batai tamsiai rudi, su atlenktu viršumi, diržu, padu ir kulnu; kelnės pilkai rudos; taip pat apsirengę ir ugnies sargai bei priešai.)
