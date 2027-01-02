@@ -152,16 +152,21 @@ const TESTAI = {
   },
 
   async telefonas() { // mygtukai telpa, nesidengia ir veikia pirštu, vairalazdė veda lyderį
-    for (const e of [{ width: 375, height: 667 }, { width: 844, height: 390 }]) {
+    for (const e of [{ width: 375, height: 667 }, { width: 844, height: 390 }, { width: 320, height: 568 }, { width: 568, height: 320 }]) {
       const kur = `${e.width}×${e.height}`, p = await atidaryk({ telefonas: true, ekranas: e, laikrodis: false, pazanga: { 'karalyste-ledas': PAZANGOS['2027 m. sausio']['karalyste-ledas'] } });
       await p.tap('#zaisti'); await atvykom(p); await p.evaluate(() => suk(.5));
-      for (const kas of ['lyderis', 'drakonas', 'kova']) {
-        if (kas === 'drakonas') await p.evaluate(() => { valdyk('d'); suk(.3); }); if (kas === 'kova') await p.evaluate(() => { valdyk('l'); Object.assign(lyderis, ARENOS.l); suk(.1); veiksmai.kova(); suk(.3); });
+      for (const kas of ['lyderis', 'drakonas', 'drakono kova', 'kova']) {
+        if (kas === 'drakonas') await p.evaluate(() => { valdyk('d'); suk(.3); }); if (kas === 'drakono kova') await p.evaluate(() => { Object.assign(drakonas, ARENOS.d); suk(.1); veiksmai.kova(); suk(.3); });
+        if (kas === 'kova') await p.evaluate(() => { veiksmai.baigti(); suk(.5); valdyk('l'); Object.assign(lyderis, ARENOS.l); suk(.1); veiksmai.kova(); suk(.3); });
         const blogai = await p.evaluate(maz => {
           const M = [...document.querySelectorAll('#mygtukai button, #meniu button')].map(b => ({ v: (b.getAttribute('aria-label') || b.textContent).trim(), r: b.getBoundingClientRect(), a: getComputedStyle(b).borderRadius === '50%' })).filter(m => m.r.width && m.r.height), B = []; if (!M.length) B.push('nėra mygtukų');
           for (const { v, r } of M) { if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) B.push(`„${v}“ netelpa ekrane`); if (Math.min(r.width, r.height) < maz) B.push(`„${v}“ per mažas: ${Math.round(r.width)}×${Math.round(r.height)}`); }
           for (let i = 0; i < M.length; i++) for (let j = 0; j < i; j++) { const a = M[i].r, b = M[j].r, x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); const skr = M[i].a && M[j].a; if (skr ? Math.hypot(a.left + a.right - b.left - b.right, a.top + a.bottom - b.top - b.bottom) / 2 < (a.width + b.width) / 2 - 6 : x > 8 && y > 8) B.push(`„${M[i].v}“ dengia „${M[j].v}“`); } return B;
         }, RIBOS.mygtukoDydis); turi(!blogai.length, `${kur}, ${kas}: ${blogai.join('; ')}`);
+        if (kas.startsWith('drakon')) for (let n = 0; n < 12; n++) { // visi 12 judesių matomi iš karto ir kiekvienas veikia pirštu
+          const m = `#mygtukai [data-n="${n}"]`; turi(await p.locator(m).count() === 1, `${kur}, ${kas}: nesimato ${n + 1}-o judesio`);
+          await p.evaluate(() => { drakonas.laukia.fill(0); drakonas.gyv = drakonas.maks(); piesLaukima(); }); await p.tap(m); turi(await p.evaluate(n => drakonas.laukia[n] > 0, n), `${kur}, ${kas}: ${n + 1}-as judesys neveikia`);
+        }
       }
       await p.evaluate(() => { veiksmai.baigti(); suk(.5); }); const c = await p.context().newCDPSession(p), x = e.width * .2, y = e.height * .7, nuo = await p.evaluate(() => [lyderis.x, lyderis.z]);
       await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - 40 }] }); await p.evaluate(() => suk(1)); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
