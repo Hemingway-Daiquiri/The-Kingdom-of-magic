@@ -760,3 +760,10 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > a
 
 (Tai atsakymas į klausimą, per kiek laiko atsiranda „Pradėti“: ✅ A) iki 3 sekundžių. 🔎 Ar telefonas dabar vėsesnis, šeima dar neatsakė.)
+
+### Septyniasdešimt trečias įrašas: nauji vandens lyderio šarvai
+
+> pakeisk vandens lyderio aprangą:
+> kad turetu sviesei melinus sarvus ir melinas kelnes bet kad jos nebutu aptemptos dar jis tures trsaki bus be skido
+
+(Padaryta: ✅ šviesiai mėlyni šarvai, laisvos mėlynos kelnės, trišakis, skydo nebėra. 💡 Parinko Claude: po šarvais tamsiai mėlyni marškiniai, ant krūtinės mėlynas rombas iš ankstesnio piešinio, pelekai ant galvos vietoj rausvų – šviesiai mėlyni, batai tamsiai mėlyni; taip pat apsirengę vandens sargai ir priešai; vietoj smūgio skydu lyderis spiria.)
