@@ -686,3 +686,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Dabar atrodo, kad lagina ir sunkiai užsikrauna. Gal galima stipriai optimizuoti arba perrašyti žaidimą ant kito tech stack, kad būtų optimalu?
 
 (Padaryta: ✅ žaidimas kraunasi ir veikia greičiau, vaizdas liko toks pat. 💡 Parinko Claude: figūros paruoštos iš anksto, nepiešiama tai, ko nesimato, o silpnesniame telefone vaizdas pats palengvėja.)
+
+### Šešiasdešimt pirmas įrašas: dangus, miškas ir ugnikalniai
+
+> vėjo karalystė, turi būti danguje o ne ant žemės.
+> Augalų karalystėje turi būti daugiau medžių ir gėlių ir krūmų.
+> Ugnies karalystėje turi būti didesni ugnikalniai.
+
+(Padaryta: ✅ vėjo karalystė yra ant didelio debesies danguje, o žemė matyti giliai apačioje; ✅ augalų karalystėje daugiau medžių, krūmų ir gėlių; ✅ ugnies karalystėje ugnikalniai daug didesni. 💡 Parinko Claude: langai debesyje, pro kuriuos matyti žemė, kitos debesų salos aplink, žydintys krūmai, aguonos ir violetinės gėlės, trys milžiniški ugnikalniai už lavos jūros.)

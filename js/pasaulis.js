@@ -27,7 +27,7 @@ function zemesAukstis(x, z) {
   h = 1 + (h - 1) * lygu;
   return h - sklandu((Math.hypot(x, z) - SKAICIAI.pasaulioDydis + 1) / 9) * 6;
 }
-const arLaisva = (x, z) => Math.hypot(x, z) > 9 && pasaulis.aikstes.every(a => Math.hypot(x - a.x, z - a.z) > (a.r || SKAICIAI.arenosDydis) + 3);
+const arLaisva = (x, z, r = 0) => Math.hypot(x, z) > 9 + r && pasaulis.aikstes.every(a => Math.hypot(x - a.x, z - a.z) > (a.r || SKAICIAI.arenosDydis) + Math.max(3, r * 1.4 + 1)); // r – kokio storio daiktą statome
 
 // Pasodina daug vienodų dalykų vienu ypu, kad žaidimas nelėtėtų
 function sodink(vietos, forma, med, y, sx, sy, sz, rx = 0, dx = 0) {
@@ -84,7 +84,7 @@ function kurkPasauli(kar) {
     if (kar === 'augalai' && Math.abs(x) < 9 && z < 0) continue; // takas pas milžiną
     if (kar === 'blogis' && z > 22) continue; // čia siena ir pilis
     if (kar === 'geris' && (Math.abs(z - GERIO_SIENA) < 5 || z > 38 && Math.abs(x) < 18)) continue;
-    if (!arLaisva(x, z) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + r + 1.6)) continue;
+    if (!arLaisva(x, z, r) || pasaulis.kliutys.some(t => Math.hypot(t.x - x, t.z - z) < t.r + r + 1.6)) continue;
     const t = { x, z, d: .8 + a() * .6, r: a() * 6.283 }; v.push(t); if (r) pasaulis.kliutys.push({ x, z, r: r * t.d }); } return v; };
 
   if (grazu(kar)) ZEMES[kar](g, vietos); // nauja išvaizda
