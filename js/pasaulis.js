@@ -7,7 +7,7 @@ const dangausSviesa = new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.5), saule 
 saule.castShadow = true; saule.shadow.mapSize.set(1024, 1024); saule.shadow.normalBias = .06;
 Object.assign(saule.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 110 });
 scena.add(dangausSviesa, saule, saule.target);
-if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.min(devicePixelRatio, 2)); }
+if (piesejas) { piesejas.debug.checkShaderErrors = false; /* tikrinimas sustingdydavo vaizdą */ piesejas.shadowMap.enabled = true; }
 
 const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
 const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė kiekvienoje karalystėje
@@ -58,7 +58,7 @@ function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
 }
 
 function kurkPasauli(kar) {
-  if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  if (pasaulis.grupe) { scena.remove(pasaulis.grupe); paleiskPasauli(pasaulis.grupe); }
   pasaulis.aikstes = kar === 'blogis' ? [{ ...RAGANU_VIETA, r: 14 }, { x: 0, z: 42, r: 12 }, BLOGIO_ISEJIMAS] : kar === 'geris' ? [{ x: 0, z: 26, r: 14 }, { x: 0, z: 45, r: 10 }, { x: 0, z: -10, r: 9 }, { ...SCENA, r: 12 }, ...GERIO_VARTAI] : [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, MILZINO_VIETA];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};

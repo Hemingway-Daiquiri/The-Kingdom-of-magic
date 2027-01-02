@@ -18,9 +18,10 @@ function kurkVarle() { if (SKAICIAI.naujaGrafika) return kurkTikraVarle();
   for (const p of [-1, 1]) { dalis(g, 'rut', z, .32 * p, .95, .28, .22); dalis(g, 'rut', b, .32 * p, .99, .38, .16); dalis(g, 'rut', ak, .32 * p, 1, .5, .08); dalis(g, 'rut', z, .6 * p, .28, -.25, .25, .27, .45); dalis(g, 'rut', z, .5 * p, .08, .5, .18, .08, .28); }
   dalis(g, 'cil', medziaga(0xffc933), 0, 1.1, -.05, .2, .16, .2); return g;
 }
-const varle = kurkVarle(); varle.visible = false; scena.add(varle);
+const varle = new THREE.Group(); varle.visible = false; scena.add(varle); // pati varlė sukuriama kartu su pirmąja karalyste
 
 function kurkBlogi(kar) {
+  if (!varle.children.length) { const v = kurkVarle(); Object.assign(varle.userData, v.userData); varle.add(v); }
   blogis = null; const yra = kar === 'blogis', tamsu = yra && !pas.taika; dangausSviesa.intensity = tamsu ? 1.25 : 1.5; saule.intensity = tamsu ? 1.5 : 2.1; saule.color.setHex(tamsu ? 0xc9b0ff : 0xfff3dc); if (!yra) return;
   const g = pasaulis.grupe, akm = medziaga(tamsu ? 0x5a5066 : 0xd9cdea, { rastas: 'plyta' }), akm2 = medziaga(tamsu ? 0x443a50 : 0xb9a8d6, { rastas: 'plyta' }), tams = medziaga(0x2a2230, { rastas: 'zieve' }), rau = tamsu ? medziaga(0xff3344, { emissive: 0xc01020 }) : medziaga(0xffe27a, { emissive: 0x8a6a10 }), vio = medziaga(0xa04cff, { emissive: 0x5a18b0 }), auk = medziaga(0x8a7340);
   const siena = []; // siena su dantimis, viduryje – vartai

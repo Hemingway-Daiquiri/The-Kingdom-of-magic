@@ -656,3 +656,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > taip perkelkime į tikrąją versiją
 
 (Padaryta: ✅ žaidimas perkeltas į tikrąją versiją; telefone yra mygtukas „Per visą ekraną“, o „iPhone“ telefone jis parodo, kaip žaidimą įsidėti į pradžios ekraną. 💡 Ikona – ugnies drakonas, ją parinko Claude.)
+
+### Penkiasdešimt šeštas įrašas: greitesnis žaidimas
+
+> Dabar atrodo, kad lagina ir sunkiai užsikrauna. Gal galima stipriai optimizuoti arba perrašyti žaidimą ant kito tech stack, kad būtų optimalu?
+
+(Padaryta: ✅ žaidimas kraunasi ir veikia greičiau, vaizdas liko toks pat. 💡 Parinko Claude: figūros paruoštos iš anksto, nepiešiama tai, ko nesimato, o silpnesniame telefone vaizdas pats palengvėja.)
