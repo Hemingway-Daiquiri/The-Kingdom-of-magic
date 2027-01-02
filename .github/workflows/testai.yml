@@ -78,7 +78,7 @@ jobs:
         run: |
           for i in $(seq 20); do
             skiriasi=""
-            for f in index.html style.css game.js js/*.js; do curl -fsS "$ADRESAS/$f?v=$GITHUB_SHA" | cmp -s - "$f" || skiriasi="$skiriasi $f"; done
+            for f in index.html style.css game.js js/*.js; do kelias=$f; [ "$f" = index.html ] && kelias=""; curl -fsSL "$ADRESAS/$kelias?v=$GITHUB_SHA" | cmp -s - "$f" || skiriasi="$skiriasi $f"; done
             [ -z "$skiriasi" ] && echo "Tikroji versija atnaujinta" && exit 0
             sleep 20
           done
