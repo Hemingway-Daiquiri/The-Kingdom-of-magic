@@ -76,10 +76,17 @@ jobs:
       - env:
           ADRESAS: https://the-kingdom-of-magic.netlify.app
         run: |
-          for i in $(seq 20); do
-            skiriasi=""
-            for f in index.html style.css game.js js/*.js; do kelias=$f; [ "$f" = index.html ] && kelias=""; curl -fsSL "$ADRESAS/$kelias?v=$GITHUB_SHA" | cmp -s - "$f" || skiriasi="$skiriasi $f"; done
+          # Tikrina iki 8 min. (darbo riba 12), po 8 failus vienu metu. Kas skiriasi, parašo po kiekvieno bandymo.
+          tikrink() {
+            kelias=$1; [ "$1" = index.html ] && kelias=""
+            curl -fsSL --max-time 20 "$ADRESAS/$kelias?v=$GITHUB_SHA" | cmp -s - "$1" || echo "$1"
+          }
+          export -f tikrink
+          while :; do
+            skiriasi=$(printf '%s\n' index.html style.css game.js js/*.js | xargs -P 8 -I{} bash -c 'tikrink {}' | sort | tr '\n' ' ')
             [ -z "$skiriasi" ] && echo "Tikroji versija atnaujinta" && exit 0
-            sleep 20
+            echo "$SECONDS s, dar skiriasi: $skiriasi"
+            [ "$SECONDS" -ge "${RIBA:-480}" ] && break
+            sleep "${PAUZE:-20}"
           done
-          echo "Tikroji versija nesutampa su saugykla:$skiriasi"; exit 1
+          echo "::error::Tikroji versija nesutampa su saugykla: $skiriasi"; exit 1
