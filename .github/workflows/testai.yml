@@ -77,11 +77,18 @@ jobs:
           ADRESAS: https://the-kingdom-of-magic.netlify.app
         run: |
           # Tikrina iki 8 min. (darbo riba 12), po 8 failus vienu metu. Kas skiriasi, parašo po kiekvieno bandymo.
+          # Pradžios puslapio HTML svetainėje skiriasi nuo saugyklos (spėjame, jį papildo „Netlify“), todėl jame lyginama, ar įkeliami tie patys failai ta pačia tvarka.
+          ikeliami() { tr '\n' ' ' | grep -oE '(src|href)=["'"'"']?[^"'"'"' >]+' | sed -E 's/^[a-z]+=["'"'"']?//; s#^(\./|/)##'; }
+          parsiusk() { curl -fsSL --retry 3 --retry-all-errors --max-time 20 "$ADRESAS/$1?v=$GITHUB_SHA"; }
           tikrink() {
-            kelias=$1; [ "$1" = index.html ] && kelias=""
-            curl -fsSL --max-time 20 "$ADRESAS/$kelias?v=$GITHUB_SHA" | cmp -s - "$1" || echo "$1"
+            if [ "$1" = index.html ]; then
+              ikeliami < index.html > /tmp/turi.txt
+              parsiusk "" | ikeliami | grep -Fxf /tmp/turi.txt | cmp -s - /tmp/turi.txt || echo "$1"
+            else
+              parsiusk "$1" | cmp -s - "$1" || echo "$1"
+            fi
           }
-          export -f tikrink
+          export -f tikrink parsiusk ikeliami
           while :; do
             skiriasi=$(printf '%s\n' index.html style.css game.js js/*.js | xargs -P 8 -I{} bash -c 'tikrink {}' | sort | tr '\n' ' ')
             [ -z "$skiriasi" ] && echo "Tikroji versija atnaujinta" && exit 0
