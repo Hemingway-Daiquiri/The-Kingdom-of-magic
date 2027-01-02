@@ -674,3 +674,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > per daug raumeningas vandens lyderis. padaryk labiau lean. Ir visus lyderius irgi pakeisk. Mergaitė turi likti mergaite
 
 (Padaryta: ✅ vandens lyderis lieknas ir atletiškas, ne per daug raumeningas; ugnies, ledo ir augalų lyderiai irgi liekni ir atletiški; vėjo lyderė lieka mergaite. 💡 Parinko Claude: lieknesni paltai su diržu, o sargų ir priešų figūros pasikeitė kartu su lyderiais.)
+
+### Penkiasdešimt devintas įrašas: debesų šarvai
+
+> mergaitė turi būti su debesų šarvais
+
+(Padaryta: ✅ vėjo lyderė vilki debesų šarvus. 💡 Parinko Claude: blizgančios žydros plokštės su purių debesėlių kraštais, debesys ant pečių, auksinis vėjo sūkurys ant krūtinės.)
