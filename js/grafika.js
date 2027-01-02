@@ -20,6 +20,7 @@ function laukas(formos, x, y, z) { let d = 9; for (let i = 0; i < formos.length;
 const SP = new THREE.Color(), SP3 = new THREE.Color();
 // Paverčia formas į lygų paviršių. dazai: [x, y, z, spindulys, spalva, stiprumas]
 function lipdyk(formos, kaulu, lastele = .06, dazai = [], juostos) {
+  const raktas = formosRaktas(formos, kaulu.length, lastele, dazai, juostos), paruosta = paruostaForma(raktas); if (paruosta) return paruosta; if (window.LIPDOMA) LIPDOMA(raktas, kaulu.length, lastele); // iš anksto nulipdyta figūra
   formos = formos.map(ruosk);
   const m = [9, 9, 9], M = [-9, -9, -9]; for (const f of formos) { if (f.neg) continue; const e = [f.x + (f.dx || 0) / 2, f.y + (f.dy || 0) / 2, f.z + (f.dz || 0) / 2], R = f.t > 2 ? [f.R, f.R, f.R] : f.t === 0 ? [f.rx, f.ry, f.rz] : f.t === 1 ? [Math.abs(f.dx) / 2 + Math.max(f.r1, f.r2), Math.abs(f.dy) / 2 + Math.max(f.r1, f.r2), Math.abs(f.dz) / 2 + Math.max(f.r1, f.r2)] : [f.r + f.storis, f.storis, f.r * f.rz + f.storis]; for (let i = 0; i < 3; i++) { m[i] = Math.min(m[i], e[i] - R[i] - .12); M[i] = Math.max(M[i], e[i] + R[i] + .12); } }
   const n = m.map((v, i) => Math.ceil((M[i] - v) / lastele) + 1), [nx, ny, nz] = n, V = new Float32Array(nx * ny * nz), I = (i, j, k) => i + nx * (j + ny * k);
@@ -68,4 +69,4 @@ const ledoMedziaga = () => svelni(0xffffff, { kr: 0xd6f4ff, ks: .7, vertexColors
 function kristalas(tevas, med, x, y, z, r, h, rx = 0, rz = 0, ry = 0) { const o = new THREE.Mesh(kristaloForma, med); o.position.set(x, y, z); o.scale.set(r, h, r); o.rotation.set(rx, ry, rz); o.castShadow = true; tevas.add(o); return o; }
 
 // Uždeda nulipdytą odą ant kaulų
-function apvilk(g, kaulai, dalys) { g.updateMatrixWorld(true); const sk = new THREE.Skeleton(kaulai); for (const [geo, med] of dalys) { const o = new THREE.SkinnedMesh(geo, med); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; g.add(o); o.updateMatrixWorld(true); o.bind(sk, o.matrixWorld); } }
+function apvilk(g, kaulai, dalys) { g.updateMatrixWorld(true); const sk = new THREE.Skeleton(kaulai); for (const [geo, med] of dalys) { const o = new THREE.SkinnedMesh(geo, med); o.castShadow = o.receiveShadow = true; ribok(o); g.add(o); o.updateMatrixWorld(true); o.bind(sk, o.matrixWorld); } }

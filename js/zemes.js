@@ -40,7 +40,7 @@ function kurkJura(g, med, y = -.9) { const o = new THREE.Mesh(new THREE.CircleGe
 function kurkZeme(g, a, b, c, med, { krantas, banga = .22, dem = 1.1 } = {}) {
   const R = SKAICIAI.pasaulioDydis, N = 130, f = new THREE.PlaneGeometry(R * 2 + 24, R * 2 + 24, N, N); f.rotateX(-Math.PI / 2); const p = f.attributes.position, s = new Float32Array(p.count * 3); [a, b, c, krantas] = [a, b, c, krantas || a].map(q => new THREE.Color(q));
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = zemesAukstis(x, z); p.setY(i, h + (kalvos(x * .3, z * .3, 3) - .45) * banga); const d = (zemesAukstis(x + 2, z) + zemesAukstis(x - 2, z) + zemesAukstis(x, z + 2) + zemesAukstis(x, z - 2)) / 4 - h; SP.copy(a).lerp(b, riboj(.15 + d * 1.2 + (kalvos(x * .07, z * .07) - .45) * 2.2 * dem + (kalvos(x * .5, z * .5, 2) - .4) * .5, 0, .92)).lerp(c, riboj(-d * 2 + (kalvos(x * .13 + 40, z * .13) - .55) * 1.6, 0, .8)).lerp(krantas, riboj((.35 - h) * 1.6, 0, 1)); SP.toArray(s, i * 3); }
-  f.setAttribute('color', new THREE.BufferAttribute(s, 3)); f.computeVertexNormals(); const o = new THREE.Mesh(f, med); o.receiveShadow = true; g.add(o); return o;
+  f.setAttribute('color', new THREE.BufferAttribute(s, 3)); f.computeVertexNormals(); const o = new THREE.Mesh(f, med); o.receiveShadow = true; o.renderOrder = 7; g.add(o); return o;
 }
 function kalnai(g, [uo1, uo2], [sv1, sv2], riba = .5, h = 1) { // tolimi kalnai: uolos ir tai, kas ant jų auga ar guli
   const senas = new THREE.Group(); kurkKalnus(senas); const o = senas.children[0], m = o.material, pries = m.onBeforeCompile, V = c => { const k = new THREE.Color(c); return `vec3(${k.r.toFixed(4)}, ${k.g.toFixed(4)}, ${k.b.toFixed(4)})`; };

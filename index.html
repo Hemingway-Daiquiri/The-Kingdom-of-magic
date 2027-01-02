@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="assets/ikona-180.png">
 <link rel="icon" href="assets/ikona-192.png">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="script" href="assets/formos/pradzia.js">
 </head>
 <body>
 <canvas id="ekranas"></canvas>
@@ -23,7 +24,7 @@
   <div id="apacia">
     <p id="aprasymas"></p>
     <div id="korteles"></div>
-    <button id="zaisti" class="didelis">Pradėti</button>
+    <button id="zaisti" class="didelis" disabled>Kraunama…</button>
     <button id="isNaujo" hidden>🔄 Žaisti iš naujo</button>
   </div>
 </section>
@@ -84,8 +85,10 @@
 <script src="js/ikonos.js"></script>
 <script src="assets/three.min.js"></script>
 <script src="js/duomenys.js"></script>
+<script src="js/greitis.js"></script>
 <script src="js/modeliai.js"></script>
 <script src="js/eisena.js"></script>
+<script src="js/formos.js"></script>
 <script src="js/grafika.js"></script>
 <script src="js/tikra.js"></script>
 <script src="js/veidai.js"></script>
