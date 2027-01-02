@@ -18,7 +18,7 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 #aprasymas{background:rgba(255,255,255,.93);border-radius:16px;padding:10px 16px;max-width:600px}
 #korteles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
 #korteles button{display:grid;gap:2px;justify-items:center;padding:8px 4px}
-#korteles span{font-size:30px}
+#korteles span{font-size:30px}#korteles small{font-size:inherit}
 #korteles [aria-pressed=true]{background:var(--spalva);color:#fff}
 
 #virsus{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
@@ -35,7 +35,7 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 .juosta i{display:block;height:100%;width:50%;background:#3bab4a}
 .juosta i.mazai{background:#e2482d;animation:mirksi .7s infinite alternate}
 #meniu{display:flex;gap:8px;pointer-events:auto}
-#meniu button{width:48px;padding:0;font-size:20px}
+#meniu button{width:48px;padding:0;font-size:20px}#daugiau{display:none;place-items:center}#daugiau svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 #uzduotis{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--tamsi);color:#fff;border-radius:16px;padding:9px 16px;max-width:min(430px,calc(100vw - 620px));text-align:center;pointer-events:none}
 #priesai{position:fixed;top:70px;left:50%;transform:translateX(-50%);color:#fff;font-size:20px;text-shadow:0 2px 4px #000;text-align:center;pointer-events:none}
 #zinute{position:fixed;top:32%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;background:#ffd93b;border-radius:18px;padding:12px 20px;font-size:20px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -115,11 +115,8 @@ em{font-style:normal}
 .lietimas #mygtukai .iseiti{position:absolute;top:calc(66px + var(--sv));right:calc(10px + var(--sd));bottom:auto;min-height:44px;padding:4px 12px}
 .lietimas #mygtukai .iseiti em{font-size:14px}
 .lietimas #busena{min-width:176px;font-size:12px;line-height:14px;padding:5px 7px 4px 5px}.lietimas .eil{gap:4px}.lietimas .eil .juosta{width:20px}
-@media(max-width:600px){.lietimas #uzduotis{top:calc(70px + var(--sv))}.lietimas:has(.iseiti) #uzduotis{left:calc(10px + var(--sk));right:calc(122px + var(--sd));transform:none;width:auto;max-width:none}}
 @media(max-width:374px){.lietimas{--d:.92}}
-@media(max-height:460px){.lietimas{--d:.95}.lietimas #mygtukai .veiksmai{right:calc(258px + var(--sd));bottom:calc(16px + var(--sa))}
-  .lietimas #mygtukai .iseiti{top:calc(10px + var(--sv));right:calc(122px + var(--sd));min-height:48px}.lietimas #mygtukai .iseiti em{display:none}.lietimas #uzduotis{left:calc(216px + var(--sk));right:calc(190px + var(--sd))}}
-@media(max-height:460px){.lietimas:has(#visas2:not([hidden])) #mygtukai .iseiti{right:calc(178px + var(--sd))}.lietimas:has(#visas2:not([hidden])):has(.iseiti) #uzduotis{right:calc(238px + var(--sd))}} /* „Baigti“ neuždengia viso ekrano mygtuko */
+@media(max-height:460px){.lietimas{--d:.95}.lietimas #mygtukai .veiksmai{right:calc(258px + var(--sd));bottom:calc(16px + var(--sa))}}
 @media(max-height:350px){.lietimas{--d:.86}.lietimas #mygtukai .veiksmai{right:calc(234px + var(--sd))}}
 
 /* ----- Žemėlapis: mažas po būsenos lentele, paspaustas – didelis viduryje ----- */
@@ -138,3 +135,51 @@ em{font-style:normal}
 #patarimas{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(18,38,58,.55);padding:14px}#patarimas p{font-size:18px}
 @media(max-width:600px){#visas{top:calc(74px + env(safe-area-inset-top,0px))}}
 #zaisti:disabled { opacity: .65; }
+
+/* ----- Telefono ekranas: vaizdas svarbiausia, tekstas – tik pakraščiuose (elgsena – js/telefonas.js) ----- */
+@media(max-width:600px),(max-height:460px){
+  /* Pradžia: veikėjai viduryje, apačioje – viena maža lentelė */
+  .lietimas #pradzia{padding:calc(10px + var(--sv)) calc(10px + var(--sd)) calc(10px + var(--sa)) calc(10px + var(--sk))}
+  .lietimas #pradzia header{align-self:flex-start;text-align:left;min-height:44px;display:flex;align-items:center;padding-right:60px}.lietimas h1{font-size:22px}.lietimas #pradzia header p{display:none}
+  .lietimas #visas{top:calc(10px + var(--sv));right:calc(10px + var(--sd))}
+  .lietimas #apacia{display:grid;grid-template-columns:auto 1fr;gap:8px;max-width:520px}.lietimas #aprasymas,.lietimas #korteles{grid-column:1/-1;grid-row:auto}
+  .lietimas #aprasymas{pointer-events:auto;cursor:pointer;background:rgba(18,38,58,.72);color:#fff;font-size:14px;line-height:18px;padding:7px 14px;border-radius:17px}
+  .lietimas #aprasymas .ilgas{display:none}.lietimas #aprasymas.atviras .ilgas{display:inline}.lietimas #aprasymas:not(.atviras):has(.ilgas)::after{content:' …'}
+  .lietimas #korteles{gap:6px}.lietimas #korteles button{position:relative;min-height:56px;padding:5px 2px;font-size:13px;line-height:16px;gap:1px;border-radius:14px}.lietimas #korteles span{font-size:24px;line-height:28px}
+  .lietimas #korteles small{position:absolute;right:3px;top:0;font-size:15px}
+  .lietimas #zaisti{grid-area:auto;grid-column:2;grid-row:3;width:100%;min-height:50px;font-size:20px;padding:6px 20px}.lietimas #isNaujo{grid-area:auto;grid-column:1;grid-row:3;min-height:50px;font-size:13px;padding:6px 12px}.lietimas #isNaujo[hidden]+*,.lietimas #apacia:has(#isNaujo[hidden]) #zaisti{grid-column:1/-1}
+
+  /* Žaidžiant: užduotis šalia žemėlapio, po kelių sekundžių – tik ❓ */
+  .lietimas #zemelapis:not(.didelis2){top:calc(70px + var(--sv));width:96px;height:96px;border-width:2px}
+  .lietimas #uzduotis{top:calc(72px + var(--sv));left:calc(114px + var(--sk));right:auto;transform:none;width:max-content;max-width:calc(100vw - 124px - var(--sk) - var(--sd));background:rgba(18,38,58,.8);font-size:14px;line-height:18px;padding:9px 13px;border-radius:19px;text-align:left;text-wrap:balance;pointer-events:auto;touch-action:none}
+  .lietimas #zemelapis[hidden]~#uzduotis{left:calc(10px + var(--sk));max-width:calc(100vw - 20px - var(--sk) - var(--sd))}
+  .lietimas #uzduotis.maza{width:40px;height:40px;padding:0;border-radius:50%;font-size:0;text-align:center}.lietimas #uzduotis.maza::before{content:'❓';font-size:21px;line-height:40px}
+  .lietimas #priesai{top:calc(122px + var(--sv));font-size:18px}
+  .lietimas #zinute{top:calc(176px + var(--sv));max-width:min(340px,calc(100vw - 32px));font-size:16px;line-height:20px;padding:8px 14px;border-radius:16px;text-wrap:balance}
+  .lietimas #daugiau{display:grid}.lietimas #meniu{position:relative}.lietimas #meniu button:not(#daugiau){display:none}
+  .lietimas #virsus{z-index:3}.lietimas #meniu.atviras{flex-direction:column-reverse;justify-content:flex-end}.lietimas #meniu.atviras button:not(#daugiau):not([hidden]){display:grid;place-items:center}
+  .lietimas #mygtukai .iseiti{top:calc(10px + var(--sv));right:calc(66px + var(--sd));width:48px;justify-content:center;padding:0;border-radius:16px}.lietimas #mygtukai .iseiti em{display:none}
+
+  .lietimas #muzika{bottom:calc(122px + var(--sa));padding:6px 10px;gap:4px}.lietimas #takelis{height:50px}
+
+  /* Pokalbiai ir treniruotė: žema lentelė apačioje, kalbėtojas lieka matomas, mygtukai po ja pasislepia */
+  .lietimas:has(:is(#karaliene,#karalius,#treniruote):not([hidden])) :is(#zaidimas,#apacia){display:none!important}
+  .lietimas :is(#karaliene,#karalius,#treniruote,#patarimas){place-items:end center;padding:10px calc(10px + var(--sd)) calc(10px + var(--sa)) calc(10px + var(--sk))}
+  .lietimas :is(#karaliene,#karalius,#treniruote){background:none}
+  .lietimas .langas{position:relative;width:min(600px,100%)!important;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:24px 12px 12px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+  .lietimas .langas h2{position:absolute;left:12px;top:-15px;background:var(--tamsi);color:#fff;border-radius:15px;padding:0 13px;font-size:16px;line-height:30px}
+  .lietimas .langas p{flex:0 0 100%;font-size:16px!important;line-height:21px;text-wrap:balance}.lietimas #tAprasymas{font-size:14px!important;line-height:18px}
+  .lietimas .langas>button{flex:1 1 0;min-height:46px;font-size:17px;padding:6px 10px}.lietimas .langas>:is(.tylus,#tBaigti){flex:0 0 auto;order:-1;padding:6px 18px}.lietimas .langas>:is(h2,p,div){order:-2}
+  .lietimas :is(#tkSirdys,#tTaskai){position:absolute;right:12px;top:-15px;background:var(--tamsi);color:#fff;border-radius:15px;padding:0 10px;font-size:17px!important;line-height:30px!important;letter-spacing:2px}
+  .lietimas #tkAtsakymai{display:flex;flex-wrap:wrap;gap:7px}.lietimas #tkAtsakymai button{flex:1 1 auto;min-height:44px;font-size:16px;padding:6px 10px}
+  .lietimas #tJuosta{height:36px}.lietimas #kDovana{padding:5px 10px}
+}
+@media(max-height:460px){
+  .lietimas #apacia{max-width:760px;grid-template-columns:1fr auto auto}.lietimas #aprasymas{justify-self:center}
+  .lietimas #korteles{grid-column:1;grid-row:2}.lietimas #isNaujo{grid-column:2;grid-row:2;max-width:84px}.lietimas #zaisti,.lietimas #apacia:has(#isNaujo[hidden]) #zaisti{grid-column:3;grid-row:2;width:auto}.lietimas #korteles button{min-height:54px}
+  .lietimas #uzduotis,.lietimas #zemelapis[hidden]~#uzduotis{top:calc(10px + var(--sv));left:calc(216px + var(--sk));max-width:calc(100vw - 344px - var(--sk) - var(--sd))}
+  .lietimas #priesai{top:calc(52px + var(--sv))}
+  .lietimas #zinute{top:calc(54px + var(--sv));font-size:15px;padding:6px 14px;max-width:calc(100vw - 420px)}.lietimas #priesai:not(:empty)+#zinute{top:calc(80px + var(--sv))}
+  .lietimas #muzika{bottom:calc(12px + var(--sa));left:calc(164px + var(--sk));right:calc(212px + var(--sd))}
+  .lietimas #meniu.atviras{flex-direction:row}.lietimas #tkAtsakymai{flex-wrap:nowrap}.lietimas #tkAtsakymai button{flex:1 1 0}
+}

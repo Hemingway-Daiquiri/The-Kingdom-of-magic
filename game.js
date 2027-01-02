@@ -86,12 +86,13 @@ function mygtukas(zenkl, tekstas, klav, f, klase = '') {
   const b = document.createElement('button'); b.className = klase; b.dataset.k = klav; b.innerHTML = `<span>${savaIkona(zenkl)}</span><em>${kn(tekstas)}</em><small class="klav">${klav}</small>`;
   b.addEventListener('pointerdown', e => { e.preventDefault(); f(); }); b.addEventListener('click', e => { if (e.detail === 0) f(); }); return b;
 }
+const keistiVardas = d => arLietimas() ? d ? 'Lyderis' : 'Drakonas' : d ? 'Būti lyderiu' : 'Būti drakonu';
 let raktas = '';
 function perpiesk() { raktas = ''; }
 function piesMygtukus() {
   const i = issaugota, d = zaidejas.kas === drakonas, rat = !kova && !pramoga && arPrieRato(), s = KARALYSTES[kar];
   const vt = !kova && !pramoga && arPrieVartu(), r = [kar, ikonosYra, vt && vt.k, pasaulis.kar, pas.maistas > 0, d, !!kova, !!pramoga, rat, i.moka, i.maistas > 0, galiTreniruotis(), uzduotis(), pas.kiskis, pas.zudikas, pas.pilvas, pas.pasiruoses, !!draugai && !!draugai.kiskis.tikslas, pas.milziniukas, !!milziniukas && milziniukas.ilsisi > 0, !!arPrieKaralienes(), arPrieKaraliaus(), arPrieGerio(), arPrieLentos(), issaugota.geris, pas.draugelis, !!draugelis && draugelis.ilsisi > 0, pas.arklys, zaidejas.joja, arLietimas(), puslapis].join(); if (r === raktas) return; raktas = r;
-  $('uzduotis').textContent = kn(uzduotis()); $('kas').textContent = d ? kn(`${s.vardas} drakonas`) : `${s.vardas} ${kar === 'vejas' ? 'lyderė' : 'lyderis'}`;
+  rodykUzduoti(kn(uzduotis())); $('kas').textContent = d ? kn(`${s.vardas} drakonas`) : `${s.vardas} ${kar === 'vejas' ? 'lyderė' : 'lyderis'}`;
   const m = [];
   if (vt) m.push(mygtukas(KARALYSTES[vt.k].zenklas, 'Keliauti', 'Enter', veiksmai.kova, 'svarbus'));
   if (rat) m.push(mygtukas({ d: '🐉', l: '⚔️', m: milzinas && MZ().zenklas, r: '🧙‍♀️' }[rat], 'Pradėti kovą', 'Enter', veiksmai.kova, 'svarbus'));
@@ -106,7 +107,7 @@ function piesMygtukus() {
   if (!kova && !pramoga) {
     m.push(mygtukas(s.maistoZenklas, 'Maitinti', 'E', veiksmai.maitinti, i.maistas ? '' : 'blankus'), mygtukas(s.zaidimoZenklas, s.zaidimoVardas, 'R', veiksmai.zaisti));
     if (i.moka < JUDESIAI.length) m.push(mygtukas('⭐', 'Treniruoti', 'T', veiksmai.treniruoti, galiTreniruotis() ? '' : 'blankus'));
-    m.push(mygtukas(d ? '🧍' : '🐲', d ? 'Būti lyderiu' : 'Būti drakonu', 'Q', veiksmai.keisti));
+    m.push(mygtukas(d ? '🧍' : '🐲', keistiVardas(d), 'Q', veiksmai.keisti));
     if (draugai && !d) { // ledo karalystės draugai
       if (pas.zudikas) m.push(mygtukas('👾', `Ledas ${pas.pilvas}/${SKAICIAI.zudikoPilvas}`, 'F', veiksmai.zudikas, pas.maistas && pas.pilvas < SKAICIAI.zudikoPilvas ? '' : 'blankus'));
       if (pas.kiskis && !draugai.kiskis.tikslas) m.push(mygtukas('🐰', 'Ieškok!', 'G', veiksmai.kiskis));
@@ -115,7 +116,7 @@ function piesMygtukus() {
     if (!d && arklys && pas.arklys && zaidejas.joja !== 'p') m.push(mygtukas(arklys.D.zenklas, zaidejas.joja ? 'Nulipti' : arklys.D.plaukia ? 'Plaukti' : arklys.D.skrenda ? 'Pakilti' : 'Joti', 'J', () => jok('a'), zaidejas.joja ? 'svarbus' : ''));
     if (draugelis && pas.draugelis && !d) m.push(mygtukas(draugelis.D.zenklas, draugelis.D.taikoje, 'F', veiksmai.zudikas, draugelis.ilsisi > 0 ? 'blankus' : ''));
     if (milziniukas && pas.milziniukas && !d) m.push(mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : ''));
-  } else m.push(...(kova && 'rt'.includes(kova.tipas) ? [mygtukas(d ? '🧍' : '🐲', d ? 'Būti lyderiu' : 'Būti drakonu', 'Q', veiksmai.keisti)] : []), ...(kova && milziniukas && pas.milziniukas ? [mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && kova.tipas !== 'm' && draugelis && pas.draugelis ? [mygtukas(draugelis.D.zenklas, draugelis.D.kovoje, 'F', veiksmai.zudikas, draugelis.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && draugai && pas.pasiruoses ? [mygtukas('👾', `Spjauti ledu ${pas.pilvas}`, 'F', veiksmai.zudikas, 'svarbus')] : []), mygtukas('🚪', 'Baigti', 'Esc', veiksmai.baigti));
+  } else m.push(...(kova && 'rt'.includes(kova.tipas) ? [mygtukas(d ? '🧍' : '🐲', keistiVardas(d), 'Q', veiksmai.keisti)] : []), ...(kova && milziniukas && pas.milziniukas ? [mygtukas('🎶', 'Pagrok!', 'M', veiksmai.pagrok, milziniukas.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && kova.tipas !== 'm' && draugelis && pas.draugelis ? [mygtukas(draugelis.D.zenklas, draugelis.D.kovoje, 'F', veiksmai.zudikas, draugelis.ilsisi > 0 ? 'blankus' : 'svarbus')] : []), ...(kova && draugai && pas.pasiruoses ? [mygtukas('👾', `Spjauti ledu ${pas.pilvas}`, 'F', veiksmai.zudikas, 'svarbus')] : []), mygtukas('🚪', 'Baigti', 'Esc', veiksmai.baigti));
   if (koncertas) m.length = 0; // per koncertą lieka tik šokio mygtukai
   if (arLietimas()) { $('judesiai').replaceChildren(); return $('mygtukai').replaceChildren(...delioja(m, d)); }
   $('mygtukai').replaceChildren(...m);
@@ -346,8 +347,8 @@ addEventListener('contextmenu', e => e.preventDefault());
 
 // ----- Pradžia -----
 function rinkis(k) {
-  paruosk(k); const S = KARALYSTES[k]; $('aprasymas').textContent = `${S.budas} Sunkumas: ${'⭐'.repeat(S.sunkumas)} Nauda: ${S.nauda}.`; $('zaisti').textContent = issaugota.maitinta || issaugota.maistas ? 'Tęsti' : 'Pradėti'; $('isNaujo').hidden = !arYraZaidimas();
-  for (const b of $('korteles').children) b.lastChild.textContent = KARALYSTES[b.dataset.k].vardas + (gauk(b.dataset.k).karNr > 2 ? ' 👑' : '');
+  paruosk(k); const S = KARALYSTES[k]; $('aprasymas').innerHTML = `<span class="ilgas">${S.budas} </span><span>Sunkumas: ${'⭐'.repeat(S.sunkumas)}</span> <span>Nauda: ${S.nauda}.</span>`; $('aprasymas').classList.remove('atviras'); $('zaisti').textContent = issaugota.maitinta || issaugota.maistas ? 'Tęsti' : 'Pradėti'; $('isNaujo').hidden = !arYraZaidimas();
+  for (const b of $('korteles').children) b.lastChild.lastChild.textContent = gauk(b.dataset.k).karNr > 2 ? ' 👑' : '';
   for (const b of $('korteles').children) b.setAttribute('aria-pressed', b.dataset.k === k);
 }
 async function iGeri() { // pirmoji kelionė į Gėrio karalystę – už uždangos, kol viskas pasiruošia
@@ -364,7 +365,7 @@ async function pradekKrauti() {
   kameros(0, true); requestAnimationFrame(kadras); window.ZAIDIMAS_PARUOSTAS = true;
   for (const k of ['geris', 'ugnis', 'vanduo', 'augalai', 'vejas', 'priesai', 'blogis']) { await new Promise(r => setTimeout(r, 300)); await gaukPaketa(k); } // kitas karalystes parsisiunčia, kol žaidžiame
 }
-for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<span>${s.zenklas}</span>${s.vardas}`; b.addEventListener('click', () => { if (k !== kar) { garsas('paima'); rinkisKrauk(k); } }); $('korteles').append(b); }
+for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<span>${s.zenklas}</span><em>${s.vardas}<small></small></em>`; b.addEventListener('click', () => { if (k !== kar) { garsas('paima'); rinkisKrauk(k); } }); $('korteles').append(b); }
 $('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) iGeri(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
 $('isNaujo').addEventListener('click', () => { $('isNaujo').blur(); klauskIsNaujo(); });
 $('namo').addEventListener('click', () => { if (treniruote) baikTreniruote(); if (klausiame) baikKaraliausPokalbi(); if (pokalbis) baikPokalbi(); if (pramoga) baikPramoga(false); if (kova) baikKova(); saugok(); iPradzia(); });

@@ -5,6 +5,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const SAKNIS = path.join(__dirname, '..'), NUOTRAUKOS = path.join(__dirname, 'nuotraukos'), RIBOS = require('./ribos'), PAZANGOS = require('./pazangos');
 const VIETOS = ['ledas', 'ugnis', 'vanduo', 'augalai', 'vejas', 'geris', 'blogis'];
+const KLAUSIMAI = [0, 1, 2]; // kiek klausimų turi tamsos karalius
 const turi = (salyga, kas) => { if (!salyga) throw Error(kas); };
 const MB = n => (n / 1048576).toFixed(2) + ' MB';
 
@@ -136,6 +137,25 @@ const TESTAI = {
       await p.evaluate(() => suk(1)); await p.tap('#mygtukai .pagr'); await p.evaluate(() => suk(1 / 30)); turi(await p.evaluate(() => lyderis.smugis > 0), `${kur}: smūgio mygtukas neveikia`); await baik(p);
     }
     return 'stačias ir gulsčias telefonas';
+  },
+
+  async telefonoEkranai() { // tekstai neuždengia vaizdo: pradžioje matyti veikėjai, pokalbiai žemi, užduotis susitraukia
+    for (const e of [{ width: 320, height: 568 }, { width: 390, height: 664 }, { width: 750, height: 342 }]) {
+      const kur = `${e.width}×${e.height}`, p = await atidaryk({ telefonas: true, ekranas: e, laikrodis: false, pazanga: { 'karalyste-ledas': PAZANGOS['2027 m. sausio']['karalyste-ledas'] } });
+      const telpa = (kas, sel, riba) => p.evaluate(([kas, sel, riba]) => { const B = [], L = document.querySelector(sel).getBoundingClientRect(), d = L.height / innerHeight; if (d > riba) B.push(`${kas} užima ${Math.round(d * 100)} % aukščio`); for (const el of document.querySelectorAll(`${sel}, ${sel} button, ${sel} p, ${sel} h2`)) { const r = el.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1)) B.push(`${kas}: „${el.textContent.trim().slice(0, 30)}“ netelpa`); if (r.width && el.scrollWidth > el.clientWidth + 2) B.push(`${kas}: nukirptas tekstas „${el.textContent.trim().slice(0, 30)}“`); } return B; }, [kas, sel, riba]).then(B => turi(!B.length, `${kur}: ${B.join('; ')}`));
+      const veidai = await p.evaluate(() => { kameros(0, true); kamera.updateMatrixWorld(); const r = document.getElementById('apacia').getBoundingClientRect(); return [lyderis, drakonas].map(v => { const q = new THREE.Vector3(v.x, aukstis(v.x, v.z), v.z).project(kamera); return (1 - q.y) / 2 * innerHeight < r.top; }); });
+      turi(veidai.every(Boolean), `${kur}: pradžios lentelė dengia veikėjus`); await telpa('pradžios lentelė', '#apacia', .34);
+      await p.tap('#isNaujo'); await telpa('klausimas pradžioje', '#karalius .langas', .55); await p.evaluate(() => baikKaraliausPokalbi());
+      await p.tap('#zaisti'); await atvykom(p); await p.evaluate(() => suk(.3));
+      turi(await p.evaluate(() => !$('uzduotis').classList.contains('maza')), `${kur}: nauja užduotis nepasirodo`); await p.evaluate(() => isskleiskUzduoti(false)); await p.evaluate(() => suk(.2));
+      turi(await p.evaluate(() => $('uzduotis').offsetWidth <= 44), `${kur}: užduotis nesusitraukia`); await p.tap('#uzduotis'); turi(await p.evaluate(() => $('uzduotis').offsetWidth > 60), `${kur}: paspaudus ❓ užduotis neatsiveria`);
+      turi(await p.evaluate(() => !$('namo').offsetWidth), `${kur}: meniu neturi būti atviras`); await p.tap('#daugiau'); await telpa('meniu', '#meniu', .6); turi(await p.evaluate(() => $('namo').offsetWidth > 36 && $('garsas').offsetWidth > 36), `${kur}: meniu neatsiveria`); await p.tap('#daugiau');
+      await p.evaluate(() => { Object.assign(lyderis, { x: KARALIENES_VIETA.x, z: KARALIENES_VIETA.z - 6 }); suk(.2); veiksmai.karaliene(); }); await telpa('karalienės pokalbis', '#karaliene .langas', .45); await p.tap('#kGerai');
+      for (const K of KLAUSIMAI) { await p.evaluate(i => rodykPokalbi(KARALIAUS_VARDAS, `${i + 1}. ${KARALIAUS_KLAUSIMAI[i].k}`, KARALIAUS_KLAUSIMAI[i].a.map(t => [t, baikKaraliausPokalbi]), '🖤🖤🖤'), K); await telpa('karaliaus klausimas', '#karalius .langas', .5); } await p.evaluate(() => baikKaraliausPokalbi());
+      await p.evaluate(() => { issaugota.moka = 5; issaugota.sotumas = issaugota.dziaugsmas = 90; veiksmai.treniruoti(); }); await telpa('treniruotė', '#treniruote .langas', .5); await p.tap('#tBaigti');
+      turi(await p.evaluate(() => $('zaidimas').offsetWidth >= 0 && $('mygtukai').querySelector('button').offsetWidth > 0), `${kur}: po pokalbio negrįžta mygtukai`); await baik(p);
+    }
+    return 'pradžia, užduotis, meniu, pokalbiai ir treniruotė trijų dydžių ekranuose';
   }
 };
 
