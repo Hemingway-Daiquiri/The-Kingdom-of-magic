@@ -29,12 +29,12 @@ function sujunkGrupe(g, zenklas, O) { // O – dalys, kurios taps vienu kūnu
   });
   const f = new THREE.BufferGeometry(), A = (k, s, d) => f.setAttribute(k, new THREE.BufferAttribute(d, s)); A('position', 3, P); A('normal', 3, N); A('color', 3, C); A('zvP', 3, ZP); A('zvN', 3, ZN); A('skinIndex', 4, KI); A('skinWeight', 4, KS); if (O[0].material.map) A('uv', 2, U); f.setIndex(new THREE.BufferAttribute(id, 1));
   const kunas = new THREE.SkinnedMesh(f, jungtaMedziaga(zenklas, O[0].material)), sk = new THREE.Skeleton(O, inv), j = { g, kunas, O, R, busenos: new Map(), formos: O.map(o => o.geometry), med: O.map(o => o.material), blogai: false }; for (const m of j.med) j.busenos.set(m, daliesBusena(m));
-  sk.update = () => { const D = sk.boneMatrices; for (let i = 0; i < O.length; i++) { const o = O[i]; if (!j.matosi[i]) D.fill(0, i * 16, i * 16 + 16); else { JNG_K.multiplyMatrices(o.matrixWorld, inv[i]).toArray(D, i * 16); } } if (sk.boneTexture) sk.boneTexture.needsUpdate = true; };
+  sk.skaiciuok = () => { const D = sk.boneMatrices; for (let i = 0; i < O.length; i++) if (!j.matosi[i]) D.fill(0, i * 16, i * 16 + 16); else JNG_K.multiplyMatrices(O[i].matrixWorld, inv[i]).toArray(D, i * 16); };
   j.matosi = new Uint8Array(O.length); kunas.castShadow = O.some(o => o.castShadow && o.userData.jR > SUJUNKTA.mazas); kunas.receiveShadow = O[0].receiveShadow; kunas.boundingSphere = new THREE.Sphere(); kunas.userData.jungtas = 1; kunas.matrixAutoUpdate = false; g.add(kunas); kunas.updateMatrixWorld(true); kunas.bind(sk, new THREE.Matrix4()); for (const o of O) o.layers.mask = 0; SUJUNKTA.grupes.push(j); return j;
 }
 function isskirk(j) { for (const o of j.O) o.layers.mask = 1; j.kunas.removeFromParent(); j.kunas.geometry.dispose(); j.kunas.skeleton.dispose(); }
 
-function sujunkNaujus() { // suranda naujai atsiradusius veikėjus
+function sujunkNaujus() { // suranda naujai atsiradusius veikėjus; kviečiama tik kraunant, nes jungimas žaidžiant trumpam sustabdytų vaizdą
   for (const T of [scena, pasaulis.grupe]) if (T) for (const g of T.children) {
     if (SUJUNKTA.matyta.has(g) || g === pasaulis.grupe) continue; SUJUNKTA.matyta.add(g); g.traverse(o => { if (o.isInstancedMesh && !o.geometry.userData.luobas) o.geometry = luobas(o.geometry); }); if (!g.children.length) continue; g.updateWorldMatrix(true, true); const Z = new Map();
     g.traverse(o => { if (!o.isMesh) return; const z = jungimoZenklas(o); if (z === null) return; if (!Z.has(z)) Z.set(z, []); Z.get(z).push(o); }); for (const [z, O] of Z) for (let i = 0; i < O.length; i += 200) { const D = O.slice(i, i + 200); if (D.length > 1) sujunkGrupe(g, z, D); }
@@ -48,4 +48,16 @@ function tikrinkJungtis() { // kas matosi, kas pasikeitė ir kur dabar yra sujun
     if (blogai) { isskirk(j); L.splice(i, 1); continue; }
     j.kunas.visible = !JNG_B.isEmpty(); if (!j.kunas.visible) continue; const s = j.kunas.boundingSphere; JNG_B.getCenter(s.center); const M = g.matrixWorld.getMaxScaleOnAxis() || 1; s.radius = (JNG_B.getSize(JNG_N).length() / 2 + j.R * 1.6 + .6) / M; g.worldToLocal(s.center);
   }
+}
+
+// ----- Kaulai: jų vietas vaizdo plokštei nusiunčiame prieš piešdami ir tik tada, kai jos pasikeitė. Siunčiant piešimo viduryje telefonas kaskart sustoja, ir vaizdas stringa -----
+const KAULAI = { nr: 0, F: new THREE.Frustum(), toli: 56 }; // toli – arčiau šio atstumo kaulai reikalingi ir šešėliams
+{ const tikras = THREE.Skeleton.prototype.update; THREE.Skeleton.prototype.update = function () { if (arTelefone && this.nr === KAULAI.nr) return; this.skaiciuok ? this.skaiciuok() : tikras.call(this); if (this.skaiciuok && this.boneTexture) this.boneTexture.needsUpdate = true; }; }
+function paruoskKaulus() {
+  KAULAI.nr++; KAULAI.F.setFromProjectionMatrix(JNG_K.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse)); const C = saule.target.position;
+  scena.traverseVisible(o => {
+    if (!o.isSkinnedMesh || !o.layers.mask || o.skeleton.nr === KAULAI.nr) return; const e = o.matrixWorld.elements; if (o.frustumCulled && !(o.castShadow && Math.hypot(e[12] - C.x, e[14] - C.z) < KAULAI.toli) && !KAULAI.F.intersectsObject(o)) return;
+    const s = o.skeleton; if (!s.boneTexture) s.computeBoneTexture(); const t = s.boneTexture, versija = t.version; s.update(); s.nr = KAULAI.nr; const M = s.boneMatrices, S = s.siusta; let kinta = !S; if (S) for (let i = 0; i < S.length; i++) if (S[i] !== M[i]) { kinta = true; break; }
+    if (!kinta) { t.version = versija; return; } if (S) S.set(M.subarray(0, S.length)); else s.siusta = M.slice(0, s.bones.length * 16); piesejas.initTexture(t);
+  });
 }

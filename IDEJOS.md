@@ -761,7 +761,13 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 
 (Tai atsakymas į klausimą, per kiek laiko atsiranda „Pradėti“: ✅ A) iki 3 sekundžių. 🔎 Ar telefonas dabar vėsesnis, šeima dar neatsakė.)
 
-### Septyniasdešimt trečias įrašas: nauji vandens lyderio šarvai
+### Septyniasdešimt trečias įrašas: vaizdas turi nedrebėti
+
+> Vis tik blogai su vaizdu dabar viskas yra pabai nesklandziai. Dreba vaizdas. Atrodo kad kratosi ir stringa viskas, nebera grazaus veikimo visai
+
+(Padaryta: ✅ kamera vejasi tolygiai, net kai telefonas vieną vaizdą nupiešia vėliau; ✅ šešėlių kraštai einant nemirga, šešėliai atsinaujina kartu su kiekvienu vaizdu; ✅ telefone einant vėl iki 60 vaizdų per sekundę, o jei telefonas nespėja – lygiai 30; ✅ veikėjų dalys nebejungiamos kovos viduryje ir nebestabdo piešimo. 🔎 Ar telefone dabar sklandu ir ar jis nekaista, turi patikrinti šeima.)
+
+### Septyniasdešimt ketvirtas įrašas: nauji vandens lyderio šarvai
 
 > pakeisk vandens lyderio aprangą:
 > kad turetu sviesei melinus sarvus ir melinas kelnes bet kad jos nebutu aptemptos dar jis tures trsaki bus be skido

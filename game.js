@@ -294,6 +294,15 @@ function rodykKelia() { // geltona rodyklė veda ten, kur reikia
   zemTikslas = t; rodykle.visible = !!t && atstumas(t, v) > 3; if (!rodykle.visible) return;
   const a = Math.atan2(t.x - v.x, t.z - v.z), x = v.x + Math.sin(a) * 2.4, z = v.z + Math.cos(a) * 2.4; rodykle.position.set(x, aukstis(x, z) + .5, z); rodykle.rotation.y = a;
 }
+const SEKA = { greitis: 9, suolis: 4, zi: new THREE.Vector3(), nuo: new THREE.Vector3() }; // greitis – kaip greitai kamera vejasi; suolis – toliau nei tiek metrų per vaizdą reiškia, kad persikėlėme
+function sek(kas, tikslas, buves, dt) { // vejasi vienodai švelniai, nors vaizdai ateina nevienodais tarpais – kitaip vaizdas dreba
+  const e = Math.exp(-dt * SEKA.greitis); if (dt <= 0) return; for (const a of ['x', 'y', 'z']) { const v = (tikslas[a] - buves[a]) / dt / SEKA.greitis, l = Math.abs(tikslas[a] - buves[a]) > SEKA.suolis ? 0 : v; kas[a] = tikslas[a] - l + (kas[a] - (l ? buves[a] : tikslas[a]) + l) * e; } buves.copy(tikslas);
+}
+const SV = [0, 1, 2].map(() => new THREE.Vector3());
+function sekSaule(x, z, dx, dy, dz) { // šešėliai juda tik sveikais savo taškeliais, todėl jų kraštai einant nemirga
+  const [X, Y, K] = SV, c = saule.shadow.camera, w = (c.right - c.left) / saule.shadow.mapSize.x; K.set(dx, dy, dz).normalize(); X.set(0, 1, 0).cross(K).normalize(); Y.copy(K).cross(X); const a = x * X.x + z * X.z, b = x * Y.x + z * Y.z;
+  saule.target.position.set(x, 0, z).addScaledVector(X, Math.round(a / w) * w - a).addScaledVector(Y, Math.round(b / w) * w - b); saule.position.copy(saule.target.position).add(K.set(dx, dy, dz));
+}
 function kameros(dt, is) {
   const v = zaidejas.kas, siauras = innerWidth < innerHeight; let x = v.x, z = v.z, y = aukstis(x, z) + 1.5 + (v === drakonas ? drakonas.aukstai * .6 : zaidejas.joja === 'p' ? drakonas.aukstai : zaidejas.joja === 'a' && arklys ? arklys.aukstai : 0), k = kameraKampas, p = kameraPolinkis, t = kameraToli * (siauras ? 1.45 : 1) * (kova ? 1.2 : 1);
   if (kova && kova.tipas === 'm') { x = (x + milzinas.x) / 2; z = (z + milzinas.z) / 2; y += 1; p = Math.min(p, .55); t *= siauras ? 1.15 : 1; if (innerHeight < 480) { y -= 2; t *= 1.22; } } // matome ir save, ir milžiną
@@ -302,10 +311,10 @@ function kameros(dt, is) {
   if (!vyksta) { x = 1.3; z = 0; y = siauras ? 1.6 : 1.9; y += .3; k = Math.PI + Math.sin(laikas * .3) * .22; p = .14; t = (siauras ? 11.5 : 8.5) * (.75 + drakonoDydis() * .4); }
   const KB = arTelefonas() && kalbetojas();
   if (KB) { k = atstumas(v, KB) > 1 ? Math.atan2(KB.x - x, KB.z - z) : k; const ky = aukstis(KB.x, KB.z) + KB.h; x = (x + KB.x) / 2; z = (z + KB.z) / 2; y = (aukstis(v.x, v.z) + 1.2 + ky) / 2; p = TELEFONAS.kalbosPolinkis; t = TELEFONAS.kalbosAtstumas * (siauras ? 1.45 : 1.15); kameraKampas = k; }
-  const T = new THREE.Vector3(x - Math.sin(k) * Math.cos(p) * t, y + Math.sin(p) * t, z - Math.cos(k) * Math.cos(p) * t), g = is ? 1 : Math.min(1, dt * 9);
-  T.y = Math.max(T.y, aukstis(T.x, T.z) + 1); kamera.position.lerp(T, g); kameros.zi = kameros.zi || new THREE.Vector3(); kameros.zi.lerp(new THREE.Vector3(x, y - (vyksta ? 0 : siauras ? .2 : .9), z), g); if (drebulys > 0) { drebulys -= dt; kamera.position.y += Math.sin(laikas * 90) * drebulys * .4; } kamera.lookAt(kameros.zi);
+  const T = new THREE.Vector3(x - Math.sin(k) * Math.cos(p) * t, y + Math.sin(p) * t, z - Math.cos(k) * Math.cos(p) * t), Z = new THREE.Vector3(x, y - (vyksta ? 0 : siauras ? .2 : .9), z);
+  T.y = Math.max(T.y, aukstis(T.x, T.z) + 1); if (is || !kameros.zi) { kamera.position.copy(T); kameros.zi = (kameros.zi || new THREE.Vector3()).copy(Z); SEKA.nuo.copy(T); SEKA.zi.copy(Z); } else { kamera.position.y -= SEKA.dreba || 0; sek(kamera.position, T, SEKA.nuo, dt); sek(kameros.zi, Z, SEKA.zi, dt); } SEKA.dreba = 0; if (drebulys > 0) { drebulys -= dt; kamera.position.y += SEKA.dreba = Math.sin(laikas * 90) * drebulys * .4; } kamera.lookAt(kameros.zi);
   if (arTelefonas()) pastumkVaizda(KB);
-  if (grazu(pasaulis.kar)) saule.position.set(x + 26, 34, z - 22); else saule.position.set(x + 22, 42, z - 16); saule.target.position.set(x, 0, z);
+  if (grazu(pasaulis.kar)) sekSaule(x, z, 26, 34, -22); else sekSaule(x, z, 22, 42, -16);
 }
 
 let pries = 0;
@@ -385,7 +394,7 @@ $('zemelapis').addEventListener('pointerdown', e => { e.preventDefault(); didink
 $('garsas').addEventListener('click', () => { garsasOn = !garsasOn; $('garsas').textContent = garsasOn ? '🔊' : '🔇'; $('garsas').blur(); });
 $('tSpausti').addEventListener('pointerdown', e => { e.preventDefault(); spauskTreniruote(); }); $('tBaigti').addEventListener('click', baikTreniruote);
 $('kGerai').addEventListener('click', baikPokalbi); $('kGinti').addEventListener('click', ginkKaraliene);
-function dydis() { piesejas.setPixelRatio(ryskumas()); piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); if (baigiaKrauti) piesk(); }
+function dydis() { piesejas.setPixelRatio(ryskumas()); piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); if (pasaulis.grupe) piesk(); } // pakeitus dydį vaizdas išsitrina, todėl iš karto nupiešiame, kad nemirktelėtų
 
 if (piesejas) { if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('lietimas'); addEventListener('resize', dydis); dydis(); pradekKrauti(); }
 else $('aprasymas').textContent = 'Ši naršyklė nemoka rodyti 3D vaizdo. Pabandyk kitą naršyklę arba kitą įrenginį.';
