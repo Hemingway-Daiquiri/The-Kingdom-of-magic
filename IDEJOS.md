@@ -731,7 +731,7 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 
 (Padaryta: ✅ peržiūrėti visi telefono ekranai: visos penkios pradžios, Gėrio ir Blogio karalystės, pokalbiai, kovos, milžinas, koncertas, lentos, žemėlapis, treniruotė. 💡 Parinko Claude: ilgi pokalbiai rodomi po vieną mintį su „Toliau“; pokalbio metu kamera priartėja ir rodo kalbėtoją; gulsčiame telefone pokalbis yra dešinėje; užduotis ir žinutės rodomos toje pačioje vietoje, po vieną; užrašai trumpesni; mygtukų pavadinimai po 6 sekundžių pasislepia, ❓ juos vėl parodo; kovoje slepiasi žemėlapis ir maisto juostelės.)
 
-### Šešiasdešimt aštuntas įrašas: telefonas nebekaista
+### Šešiasdešimt aštuntas įrašas: kad telefonas nekaistų
 
 > Zaidimas degina telefona. Reikia dar labiau viska optimizuoti ir spartinti. Mano baterija iskarto issikrauna ir teefonas tampa labai karstas. Skirk tiek kiek reikia laiko, kad viska sutavrkyti pagal veriausas praktikas
 
