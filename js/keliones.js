@@ -30,7 +30,7 @@ function keliauk(k) {
   if (!arAtrakinta(k)) return zinute(`Šie vartai užrakinti. Reikia karalysčių ženklų: ${visiZenklai().length} iš ${SKAICIAI.zenkluReikia} 👑`, 3.5);
   nulipk(); keliauja = true; saugok(); garsas('kelione'); for (const q in klavisai) klavisai[q] = false; vairuok(0, 0);
   const u = $('uzdanga'); u.style.background = KARALYSTES[k].spalva; u.firstElementChild.textContent = KARALYSTES[k].zenklas; u.classList.add('rodo');
-  setTimeout(() => { atvyk(k); u.classList.remove('rodo'); keliauja = false; }, 650);
+  Promise.all([gaukPaketa(k), new Promise(r => setTimeout(r, 650))]).then(async () => { try { atvyk(k); await paruoskVaizda(); } finally { u.classList.remove('rodo'); keliauja = false; } });
 }
 function atvyk(k) {
   const is = pasaulis.kar; for (const s of suviai.splice(0)) scena.remove(s.o); pastatykKaralyste(k); lyderioBugnai();

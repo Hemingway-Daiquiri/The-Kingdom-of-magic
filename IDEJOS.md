@@ -680,3 +680,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > mergaitė turi būti su debesų šarvais
 
 (Padaryta: ✅ vėjo lyderė vilki debesų šarvus. 💡 Parinko Claude: blizgančios žydros plokštės su purių debesėlių kraštais, debesys ant pečių, auksinis vėjo sūkurys ant krūtinės.)
+
+### Šešiasdešimtas įrašas: greitesnis žaidimas
+
+> Dabar atrodo, kad lagina ir sunkiai užsikrauna. Gal galima stipriai optimizuoti arba perrašyti žaidimą ant kito tech stack, kad būtų optimalu?
+
+(Padaryta: ✅ žaidimas kraunasi ir veikia greičiau, vaizdas liko toks pat. 💡 Parinko Claude: figūros paruoštos iš anksto, nepiešiama tai, ko nesimato, o silpnesniame telefone vaizdas pats palengvėja.)

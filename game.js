@@ -304,15 +304,11 @@ function kameros(dt, is) {
   if (grazu(pasaulis.kar)) saule.position.set(x + 26, 34, z - 22); else saule.position.set(x + 22, 42, z - 16); saule.target.position.set(x, 0, z);
 }
 
-let pries = 0, leti = 0, matuota = 0;
-function saugokGreiti(dt) { // lėtame telefone sumažina paveikslo ryškumą
-  if (document.hidden || dt <= 0) return; matuota += dt; leti++; if (matuota < 3) return;
-  const g = leti / matuota, r = piesejas.getPixelRatio(); matuota = leti = 0; if (g < SKAICIAI.lygintiGreiti && r > .75) { piesejas.setPixelRatio(Math.max(.75, r * .8)); dydis(); }
-}
+let pries = 0;
 function kadras(t) {
-  requestAnimationFrame(kadras); const dt0 = Math.min(.05, (t - pries) / 1000 || 0); pries = t; let dt = dt0; if (sustojo > 0) { sustojo -= dt0; dt *= .12; }
+  requestAnimationFrame(kadras); const tikras = (t - pries) / 1000 || 0, dt0 = Math.min(.05, tikras); pries = t; let dt = dt0; if (sustojo > 0) { sustojo -= dt0; dt *= .12; }
   if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else { laikas += dt; atnaujinkDulkes(dt); }
-  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykZemelapi(dt); rodykGyvybes(); rodykKailius(); piesejas.render(scena, kamera); saugokGreiti(dt);
+  rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykZemelapi(dt); rodykGyvybes(); rodykKailius(); piesk(); saugokGreiti(tikras);
 }
 
 // ----- Klaviatūra, pelė ir lietimas -----
@@ -354,15 +350,29 @@ function rinkis(k) {
   for (const b of $('korteles').children) b.lastChild.textContent = KARALYSTES[b.dataset.k].vardas + (gauk(b.dataset.k).karNr > 2 ? ' 👑' : '');
   for (const b of $('korteles').children) b.setAttribute('aria-pressed', b.dataset.k === k);
 }
-for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<span>${s.zenklas}</span>${s.vardas}`; b.addEventListener('click', () => { if (k !== kar) { rinkis(k); garsas('paima'); } }); $('korteles').append(b); }
-$('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) pradekGeryje(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
+async function iGeri() { // pirmoji kelionė į Gėrio karalystę – už uždangos, kol viskas pasiruošia
+  const u = $('uzdanga'); keliauja = true; u.style.background = KARALYSTES[kar].spalva; u.firstElementChild.textContent = '☀️'; u.classList.add('rodo');
+  await Promise.all([gaukPaketa('geris'), new Promise(r => setTimeout(r, 450))]); try { if (vyksta) { pradekGeryje(); kameros(0, true); await paruoskVaizda(); } } finally { u.classList.remove('rodo'); keliauja = false; }
+}
+let norima = 'ledas'; // paskutinė paspausta karalystė
+async function rinkisKrauk(k) { // pirma parsisiunčia paruoštas figūras, tada parodo karalystę
+  norima = k; for (const b of $('korteles').children) b.setAttribute('aria-pressed', b.dataset.k === k); $('zaisti').disabled = true; $('zaisti').textContent = 'Kraunama…';
+  await Promise.all([gaukPaketa('pradzia'), gaukPaketa(k)]); if (norima !== k) return; rinkis(k); await paruoskVaizda(); if (norima === k) $('zaisti').disabled = false;
+}
+async function pradekKrauti() {
+  await gaukPaketa('pradzia'); if (norima === 'ledas') { rinkis('ledas'); kameros(0, true); await paruoskVaizda(); $('zaisti').disabled = norima !== 'ledas'; } else while (!issaugota) await new Promise(r => setTimeout(r, 50));
+  kameros(0, true); requestAnimationFrame(kadras); window.ZAIDIMAS_PARUOSTAS = true;
+  for (const k of ['geris', 'ugnis', 'vanduo', 'augalai', 'vejas', 'priesai', 'blogis']) { await new Promise(r => setTimeout(r, 300)); await gaukPaketa(k); } // kitas karalystes parsisiunčia, kol žaidžiame
+}
+for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<span>${s.zenklas}</span>${s.vardas}`; b.addEventListener('click', () => { if (k !== kar) { garsas('paima'); rinkisKrauk(k); } }); $('korteles').append(b); }
+$('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) iGeri(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
 $('isNaujo').addEventListener('click', () => { $('isNaujo').blur(); klauskIsNaujo(); });
 $('namo').addEventListener('click', () => { if (treniruote) baikTreniruote(); if (klausiame) baikKaraliausPokalbi(); if (pokalbis) baikPokalbi(); if (pramoga) baikPramoga(false); if (kova) baikKova(); saugok(); iPradzia(); });
 $('zemelapis').addEventListener('pointerdown', e => { e.preventDefault(); didinkZemelapi(); });
 $('garsas').addEventListener('click', () => { garsasOn = !garsasOn; $('garsas').textContent = garsasOn ? '🔊' : '🔇'; $('garsas').blur(); });
 $('tSpausti').addEventListener('pointerdown', e => { e.preventDefault(); spauskTreniruote(); }); $('tBaigti').addEventListener('click', baikTreniruote);
 $('kGerai').addEventListener('click', baikPokalbi); $('kGinti').addEventListener('click', ginkKaraliene);
-function dydis() { piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
+function dydis() { piesejas.setPixelRatio(ryskumas()); piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
 
-if (piesejas) { if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('lietimas'); addEventListener('resize', dydis); dydis(); rinkis('ledas'); kameros(0, true); requestAnimationFrame(kadras); }
+if (piesejas) { if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('lietimas'); addEventListener('resize', dydis); dydis(); pradekKrauti(); }
 else $('aprasymas').textContent = 'Ši naršyklė nemoka rodyti 3D vaizdo. Pabandyk kitą naršyklę arba kitą įrenginį.';
