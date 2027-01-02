@@ -100,7 +100,7 @@ function kalbekis() {
   if (i.karNr < 2 && prasymasDabar(i).gali(i)) { if (!i.karNr) i.maistas -= SKAICIAI.karalieneiMaisto; t += prasymasDabar(i).aciu + ' '; i.karNr++; lyderis.gyv = lyderis.maks(); dovana = 'Dovana: viena širdelė daugiau! ❤️'; garsas('pergale'); pabirk(lyderis.x, aukstis(lyderis.x, lyderis.z) + 2, lyderis.z, 0xff6fa5, 24, 6); }
   if (i.karNr < 2) t += prasymasDabar(i).prasymas(s); else if (i.karNr === 2) { t += 'Artėja tamsos kariai! Ar padėsite sargams mane apginti?'; ginti = true; } else { t += 'Jūs tikri karalystės draugai! Ar dar kartą pasitreniruosite su mano sargais?'; ginti = true; }
   $('kVardas').textContent = `👑 ${K.vardas}`; $('kTekstas').textContent = kn(t); $('kGinti').textContent = kn('Ginti karalienę!'); $('kDovana').textContent = dovana; $('kDovana').hidden = !dovana; $('kGinti').hidden = !ginti; $('kGerai').textContent = ginti ? 'Vėliau' : 'Gerai!'; $('kGerai').className = ginti ? 'tylus' : 'didelis';
-  $('karaliene').hidden = false; pokalbis = true; for (const k in klavisai) klavisai[k] = false; garsas('gerai'); saugok(); perpiesk();
+  $('karaliene').hidden = false; pokalbis = true; pokalbisPoLapa($('karaliene').firstElementChild, $('kTekstas')); for (const k in klavisai) klavisai[k] = false; garsas('gerai'); saugok(); perpiesk();
 }
 function baikPokalbi() { pokalbis = false; $('karaliene').hidden = true; perpiesk(); }
 function ginkKaraliene() { baikPokalbi(); pradekKova('k'); karaliene.gyv = SKAICIAI.karalienesGyvybes; zinute('Apgink karalienę! Sargai tau padės.', 3); }

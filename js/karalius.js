@@ -41,7 +41,7 @@ const arPrieKaraliaus = () => !!tamsosKaralius && !!pas.atverti && atstumas(zaid
 function rodykPokalbi(vardas, tekstas, atsakymai, sirdys = '') { // atsakymai: [užrašas, ką daryti, ar geltonas]
   $('tkVardas').textContent = vardas; $('tkTekstas').textContent = tekstas; $('tkSirdys').textContent = sirdys; $('tkSirdys').hidden = !sirdys;
   $('tkAtsakymai').replaceChildren(...atsakymai.map(([t, f, g], i) => { const b = document.createElement('button'); b.className = g ? 'didelis' : ''; b.textContent = t; b.addEventListener('click', () => { if (klausiame && klausiame.at === atsakymai && performance.now() - klausiame.nuo > 350) f(); }); return b; }));
-  klausiame = { at: atsakymai, nuo: performance.now() }; pokalbis = true; $('karalius').hidden = false; for (const k in klavisai) klavisai[k] = false; vairuok(0, 0); perpiesk();
+  klausiame = { at: atsakymai, nuo: performance.now() }; pokalbis = true; $('karalius').hidden = false; pokalbisPoLapa($('karalius').firstElementChild, $('tkTekstas')); for (const k in klavisai) klavisai[k] = false; vairuok(0, 0); perpiesk();
 }
 function baikKaraliausPokalbi() { klausiame = null; pokalbis = false; $('karalius').hidden = true; perpiesk(); }
 const KARALIAUS_VARDAS = '👑 Tamsos karalius';
