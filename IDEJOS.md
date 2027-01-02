@@ -235,7 +235,7 @@ Ką parinkome patys 💡
 - 💡 Instrumentą pasidarome iš 3 + 3 dalių: ugnies – medis ir žaibai, ledo – ledo klavišai ir žaibai, vandens – lašai ir kriauklės, vėjo – debesys ir plunksnos.
 - 💡 Ugnies milžinas turi 14 gyvybių (kiti po 10) ir kas kelias sekundes trenkia kumščiu: reikia pabėgti iš raudono rato.
 - 💡 Nugalėtą milžiną pasiima žemė, jūra arba dangus, o jo vietoje išdygsta ugnies gėlės, ledo kristalai, koralai arba debesų gėlės ir daugiau maisto.
-- ❓ Ar kitų karalysčių milžinai irgi turi virsti mažais draugais, kaip milžiniukas?
+- ✅ Iš nugalėtų naujųjų milžinų irgi išauga maži milžiniukai draugai. 💡 Jie groja savo mažais instrumentais, ir priešai šoka, kaip nuo augalų milžiniuko muzikos.
 
 ## 5. Taisyklės
 
@@ -547,3 +547,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > iconos drakono ir lyderio yra kaip ledo, nors turi būti pagal karalystę
 
 (Padaryta: ✅ kiekviena karalystė turi savo lyderio ir drakono ikoną. 💡 Kepures, pelekus ir gėles ikonose nupiešė Claude pagal veikėjus.)
+
+### Trisdešimt devintas įrašas: kas išauga iš naujųjų milžinų
+
+> A (iš jų išauga maži milžiniukai draugai, kaip augalų karalystėje)
+
+(Padaryta: ✅ ugnies, ledo, vandens ir vėjo milžiniukai. 💡 Visi penki milžiniukai dabar žengia kojomis.)

@@ -3,7 +3,7 @@ let milzinas = null; // Gėrio ir Blogio karalystėse jo nėra
 
 function kurkMilzina() {
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), zem = medziaga(0x6b4a30, { rastas: 'zieve' }), akm = medziaga(0x8b8a80, { rastas: 'uola' }), sam = medziaga(0x5c9a3c, { rastas: 'kailis' }), sak = medziaga(0xa07a4c, { rastas: 'zieve' }), pl = medziaga(0xa3b048, { rastas: 'kailis' }), med = medziaga(0xb0682a, { rastas: 'zieve', t: .5, n: .3, roughness: .3, atskirai: 1 }), tams = medziaga(0x2a1a10);
-  for (const p of [-1, 1]) { dalis(k, 'rut', zem, .85 * p, .9, 0, .62, 1.1, .65); dalis(k, 'rut', akm, .9 * p, .3, .25, .75, .38, .95); }
+  const kojos = [-1, 1].map(p => { const j = sanaris(k, .85 * p, 1.5, 0); dalis(j, 'rut', zem, 0, -.6, 0, .62, 1.1, .65); dalis(j, 'rut', akm, .05 * p, -1.2, .25, .75, .38, .95); return j; });
   const liemuo = sanaris(k, 0, 1.6, 0);
   dalis(liemuo, 'rut', zem, 0, 1.3, 0, 1.6, 1.65, 1.2); dalis(liemuo, 'rut', akm, -.8, 1.9, .5, .62, .55, .55); dalis(liemuo, 'rut', akm, .7, .9, .65, .6, .5, .5); dalis(liemuo, 'rut', akm, .2, 2.1, .7, .4);
   for (const p of [-1, 1]) { dalis(liemuo, 'rut', akm, 1.55 * p, 2.2, 0, .75, .65, .75); dalis(liemuo, 'rut', sam, 1.5 * p, 2.7, 0, .62, .25, .62); }
@@ -22,7 +22,7 @@ function kurkMilzina() {
   const git = sanaris(liemuo, .1, .75, 1.55); git.rotation.z = -1.15; // gitara
   dalis(git, 'cil', med, 0, -.5, 0, .78, .3, .78, 1.57); dalis(git, 'cil', med, 0, .4, 0, .56, .3, .56, 1.57); dalis(git, 'cil', tams, 0, .05, .14, .25, .06, .25, 1.57);
   dalis(git, 'kub', tams, 0, 1.75, .08, .2, 2.3, .14); dalis(git, 'kub', med, 0, 3, .08, .36, .5, .16); for (const x of [-.06, 0, .06]) dalis(git, 'kub', medziaga(0xf5f0dc), x, 1.1, .2, .018, 3.5, .018);
-  g.userData = { k, liemuo, galva, akys, plaukai, rankos, git }; return sulipdyk(g, 'milzinas', { rastas: 'zieve', lastele: .13, minksta: .5, kailis: { ilgis: .16, sluoksniu: 9, tankis: 26, svyra: .5, toli: 30 } });
+  g.userData = { k, liemuo, galva, akys, plaukai, rankos, kojos, git }; return sulipdyk(g, 'milzinas', { rastas: 'zieve', lastele: .13, minksta: .5, kailis: { ilgis: .16, sluoksniu: 9, tankis: 26, svyra: .5, toli: 30 } });
 }
 function kurkBugnus() {
   const g = new THREE.Group(), med = medziaga(0x8a5a34), lap = medziaga(0x8fd05a), vir = medziaga(0xe8d9a0);

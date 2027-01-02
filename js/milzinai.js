@@ -3,19 +3,19 @@
 const MILZINAI = {
   augalai: { zenklas: '🎸', garsas: 'gitara', kurk: () => kurkMilzina(), akys: [0xffe27a, .17], aukstis: 9.6, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0x8a5a34,
     mano: { zenklas: '🥁', garsas: 'bugnas', vardas: 'Būgnas', daryti: 'Daryti būgnus', padare: 'Pasidarei būgnus!', su: 'su būgnais', savo: 'savo būgnų', surink: 'Būgnams', liepk: 'Mušk būgną', vel: 'Vėl mušk būgnus!', i: 'Pasidaryk būgnus!', kurk: () => kurkBugnus(), vieta: [0, 1.15, .62], poza: 'bugnas' },
-    dalys: ['🪵', '🍃'], dulkes: 0x8fd05a, gabalai: [0x6b4a30, 0x8b8a80, 0x5c9a3c], krito: 'Milžinas subyrėjo!', derlius: 'Žemė pasiėmė milžiną, ir derlius pagerėjo! 🌾🍓' },
+    dalys: ['🪵', '🍃'], dulkes: 0x8fd05a, gabalai: [0x6b4a30, 0x8b8a80, 0x5c9a3c], krito: 'Milžinas subyrėjo!', derlius: 'Žemė pasiėmė milžiną, ir derlius pagerėjo! 🌾🍓', dygsta: '🌱', isaugo: 'Išaugo milžiniukas! Jis nori būti tavo draugas. 💚' },
   ugnis: { zenklas: '🎺', garsas: 'trimitas', kurk: () => ugniesMilzinas(), akys: [0xff2a10, .17], aukstis: 10.4, gyvybes: () => SKAICIAI.ugniesMilzinoGyvybes, lankas: 0x5a2a1c, trenkia: true,
     mano: { zenklas: '🎸', garsas: 'egitara', vardas: 'Gitara', daryti: 'Daryti gitarą', padare: 'Pasidarei elektrinę gitarą!', su: 'su elektrine gitara', savo: 'elektrinės gitaros', surink: 'Elektrinei gitarai', liepk: 'Grok gitara', vel: 'Vėl grok gitara!', i: 'Pasidaryk elektrinę gitarą!', kurk: () => manoGitara(), vieta: [.06, 1.36, .34], poza: 'gitara' },
-    dalys: ['🪵', '⚡'], dulkes: 0xffb12a, gabalai: [0x1c1716, 0x2e2420, 0xff5a10], krito: 'Milžinas užgeso!', derlius: 'Žemė pasiėmė milžiną, ir pražydo ugnies gėlės! 🔥🌶️' },
+    dalys: ['🪵', '⚡'], dulkes: 0xffb12a, gabalai: [0x1c1716, 0x2e2420, 0xff5a10], krito: 'Milžinas užgeso!', derlius: 'Žemė pasiėmė milžiną, ir pražydo ugnies gėlės! 🔥🌶️', dygsta: '🔥', isaugo: 'Iš žarijų išaugo ugnies milžiniukas! Jis nori būti tavo draugas. 🔥' },
   ledas: { zenklas: '🎸', garsas: 'egitara', kurk: () => ledoMilzinas(), akys: [0x2f7fe0, .2], aukstis: 10, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0x7fb8e0,
     mano: { zenklas: '🎹', garsas: 'epianinas', vardas: 'Pianinas', daryti: 'Daryti pianiną', padare: 'Pasidarei elektrinį pianiną!', su: 'su elektriniu pianinu', savo: 'elektrinio pianino', surink: 'Elektriniam pianinui', liepk: 'Grok pianinu', vel: 'Vėl grok pianinu!', i: 'Pasidaryk elektrinį pianiną!', kurk: () => kurkPianina(false), vieta: [0, 1.08, .66], poza: 'pianinas' },
-    dalys: ['🧊', '⚡'], dulkes: 0xbfe9ff, gabalai: [0xffffff, 0xdcefff, 0x4aa6ea], krito: 'Milžinas ištirpo!', derlius: 'Žemė pasiėmė milžiną, ir išdygo ledo kristalai! ❄️🧊' },
+    dalys: ['🧊', '⚡'], dulkes: 0xbfe9ff, gabalai: [0xffffff, 0xdcefff, 0x4aa6ea], krito: 'Milžinas ištirpo!', derlius: 'Žemė pasiėmė milžiną, ir išdygo ledo kristalai! ❄️🧊', dygsta: '❄️', isaugo: 'Iš sniego išaugo ledo milžiniukas! Jis nori būti tavo draugas. ❄️' },
   vanduo: { zenklas: '🥁', garsas: 'vbugnas', kurk: () => vandensMilzinas(), akys: [0x12306e, .21], aukstis: 9.4, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0x2a8fa8,
     mano: { zenklas: '🎹', garsas: 'vpianinas', vardas: 'Pianinas', daryti: 'Daryti pianiną', padare: 'Pasidarei vandens pianiną!', su: 'su vandens pianinu', savo: 'vandens pianino', surink: 'Vandens pianinui', liepk: 'Grok pianinu', vel: 'Vėl grok pianinu!', i: 'Pasidaryk vandens pianiną!', kurk: () => kurkPianina(true), vieta: [0, 1.08, .66], poza: 'pianinas' },
-    dalys: ['💧', '🐚'], dulkes: 0x8fe6ff, gabalai: [0x8fd0f5, 0x5fb0ea, 0x2c6fd0], krito: 'Milžinas ištiško lašais!', derlius: 'Jūra pasiėmė milžiną, ir užaugo koralai! 🐚🐟' },
+    dalys: ['💧', '🐚'], dulkes: 0x8fe6ff, gabalai: [0x8fd0f5, 0x5fb0ea, 0x2c6fd0], krito: 'Milžinas ištiško lašais!', derlius: 'Jūra pasiėmė milžiną, ir užaugo koralai! 🐚🐟', dygsta: '🫧', isaugo: 'Iš lašelių išaugo vandens milžiniukas! Jis nori būti tavo draugas. 🫧' },
   vejas: { zenklas: '🎸', garsas: 'vgitara', kurk: () => vejoMilzinas(), akys: [0x1c2a4a, .15], aukstis: 9.8, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0xc8bcf0,
     mano: { zenklas: '🥁', garsas: 'bugnas', vardas: 'Būgnas', daryti: 'Daryti būgną', padare: 'Pasidarei būgną!', su: 'su būgnu', savo: 'savo būgno', surink: 'Būgnui', liepk: 'Mušk būgną', vel: 'Vėl mušk būgną!', i: 'Pasidaryk būgną!', kurk: () => kurkDebesuBugna(), vieta: [0, 1.02, .66], poza: 'bugnas' },
-    dalys: ['☁️', '🪶'], dulkes: 0xe6dcff, gabalai: [0xffffff, 0xe4e8ff, 0xbfd0f2], krito: 'Milžiną išpūtė vėjas!', derlius: 'Dangus pasiėmė milžiną, ir pražydo debesų gėlės! ☁️🌻' }
+    dalys: ['☁️', '🪶'], dulkes: 0xe6dcff, gabalai: [0xffffff, 0xe4e8ff, 0xbfd0f2], krito: 'Milžiną išpūtė vėjas!', derlius: 'Dangus pasiėmė milžiną, ir pražydo debesų gėlės! ☁️🌻', dygsta: '☁️', isaugo: 'Iš debesėlio išaugo vėjo milžiniukas! Jis nori būti tavo draugas. ☁️' }
 };
 const MZ = () => MILZINAI[pasaulis.kar]; // šios karalystės milžinas
 const arYraMilzinas = k => !!MILZINAI[k];
@@ -72,16 +72,16 @@ function vandensStiklas(c, op) { return new THREE.MeshStandardMaterial({ color: 
 
 // Pirmieji sąnariai visiems milžinams vienodi: k, liemuo, galva, rankos
 function milzinoKaulai(petys = [1.5, 3.9, .1], kaklas = 4.95) {
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), liemuo = sanaris(k, 0, 1.6, 0), galva = sanaris(liemuo, 0, kaklas - 1.6, .15), rankos = DPI.map(p => sanaris(liemuo, petys[0] * p, petys[1] - 1.6, petys[2])); return { g, k, liemuo, galva, rankos, K: [k, liemuo, galva, ...rankos], GY: kaklas };
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), liemuo = sanaris(k, 0, 1.6, 0), galva = sanaris(liemuo, 0, kaklas - 1.6, .15), rankos = DPI.map(p => sanaris(liemuo, petys[0] * p, petys[1] - 1.6, petys[2])), kojos = DPI.map(p => sanaris(k, .8 * p, 1.4, 0)); return { g, k, liemuo, galva, rankos, kojos, K: [k, liemuo, galva, ...rankos, ...kojos], GY: kaklas };
 }
 const milzinoAkys = (galva, A, x, y, z, med = {}) => DPI.map(p => { const o = dalis(galva, 'rut', new THREE.MeshStandardMaterial({ color: A[0], roughness: .12, envMapIntensity: 1, ...med }), x * p, y, z, A[1]); const b = dalis(o, 'rut', new THREE.MeshBasicMaterial({ color: 0xffffff }), -.3, .38, .82, .22); b.castShadow = false; return o; });
 
 // ----- Ugnies milžinas: juodos anglies kūnas, pro kurį šviečia žarijos, liepsnų plaukai, groja trimitu -----
 function ugniesMilzinas() {
-  const { g, k, liemuo, galva, rankos, K, GY } = milzinoKaulai([1.45, 3.95, .05]), J = 0x241d1b, P = 0x16110f, Z = 0xff4a08, Z2 = 0xff8a1a;
+  const { g, k, liemuo, galva, rankos, kojos, K, GY } = milzinoKaulai([1.45, 3.95, .05]), J = 0x241d1b, P = 0x16110f, Z = 0xff4a08, Z2 = 0xff8a1a;
   const kunas = nulipdyk('mUgnis', () => lipdyk([
     elips(0, 0, 1.75, 0, 1, .75, .8, J, .3), elips(1, 0, 2.5, .05, 1.2, 1, .95, J, .4), elips(1, 0, 3.55, 0, 1.55, .85, .98, J, .4), elips(1, 0, 2.35, .72, .62, .58, .42, Z, .2), ...DPI.map(p => elips(1, .62 * p, 3.5, .72, .62, .46, .36, P, .15)), kaps(1, [0, 4, 0], [0, 4.5, .1], .5, .5, J, .25),
-    ...DPI.flatMap((p, i) => [kaps(0, [.62 * p, 1.5, 0], [.85 * p, .8, .1], .58, .5, J, .25), kaps(0, [.85 * p, .8, .1], [.92 * p, .3, .1], .5, .44, Z, .2), elips(0, .95 * p, .22, .35, .55, .28, .8, Z2, .2), // kojos
+    ...DPI.flatMap((p, i) => [kaps(5 + i, [.62 * p, 1.5, 0], [.85 * p, .8, .1], .58, .5, J, .25), kaps(5 + i, [.85 * p, .8, .1], [.92 * p, .3, .1], .5, .44, Z, .2), elips(5 + i, .95 * p, .22, .35, .55, .28, .8, Z2, .2), // kojos
       elips(3 + i, 1.55 * p, 3.95, 0, .72, .62, .68, J, .3), ...(p < 0 ? [kaps(3, [-1.65, 3.7, .1], [-2.1, 2.9, .95], .48, .42, J, .2), kaps(3, [-2.1, 2.9, .95], [-.75, 3.75, 2.05], .42, .34, P, .18), elips(3, -.6, 3.85, 2.15, .4, .36, .4, Z, .15)] : [kaps(4, [1.65, 3.7, .1], [2.3, 2.85, .8], .48, .42, J, .2), kaps(4, [2.3, 2.85, .8], [1.55, 3.35, 2.5], .42, .34, P, .18), elips(4, 1.45, 3.42, 2.65, .42, .38, .42, Z, .15)])]),
     elips(2, 0, GY + .1, .12, .86, .82, .8, J, .2), elips(2, 0, GY + .42, .55, .74, .16, .34, P, .1), elips(2, 0, GY - .42, .38, .62, .42, .55, P, .2), elips(2, 0, GY - .02, .92, .15, .24, .2, P, .08), ...DPI.map(p => elips(2, .62 * p, GY - .12, .6, .24, .2, .26, J, .12)), ...DPI.map(p => isk(elips(2, .33 * p, GY + .2, .88, .2, .15, .2, P, .05))), isk(elips(2, 0, GY - .38, .98, .26, .13, .22, Z, .05)),
     ...[-.45, -.27, -.09, .1, .28, .46].map((x, i) => kaps(2, [x, GY - .55, .72 - Math.abs(x) * .5], [x * 1.1, GY - 1.05 - (i * 3 % 4) * .11, .82 - Math.abs(x) * .5], .15, .045, P, .07)) // varvanti barzda
@@ -91,10 +91,10 @@ function ugniesMilzinas() {
   const plaukai = [], lm = liepsnosMedziaga(), liepsna = (t, x, y, z, r, h, rx, rz, po) => { const s = sanaris(t, x, y, z); s.rotation.set(rx, 0, rz); const o = new THREE.Mesh(liepsnosForma(), lm); o.scale.set(r, h, r); o.position.y = h * .45; o.userData.h = h; s.add(o); s.userData = { rx, rz, po, o }; plaukai.push(s); };
   for (const [x, z, r, h, rz] of [[0, .05, .5, 2.5, 0], [.36, .1, .4, 1.9, -.2], [-.36, .1, .4, 2, .2], [.66, 0, .32, 1.4, -.45], [-.66, 0, .32, 1.35, .45], [.2, -.4, .46, 2.2, -.1], [-.22, -.4, .46, 2.3, .12], [.5, -.45, .36, 1.5, -.35], [-.5, -.45, .36, 1.6, .35], [0, .5, .28, 1.2, 0]]) liepsna(galva, x, .6 - Math.abs(x) * .25, z - .1, r, h, z > .3 ? .15 : -.12, rz, plaukai.length); // liepsnų plaukai
   rankos.forEach((r, i) => { const p = DPI[i]; for (const [x, y, z, a, h, rz] of [[.1, .4, 0, .36, 1.5, -.15], [.42, .3, -.1, .3, 1.1, -.5], [-.2, .42, -.2, .28, 1.1, .1], [.15, .35, .35, .24, .8, -.2]]) liepsna(r, x * p, y, z, a, h, 0, rz * p, plaukai.length); });
-  for (const p of DPI) for (const [x, z, h] of [[.3, .2, .8], [-.25, .3, .7], [0, .85, .6], [.1, -.4, .9]]) liepsna(k, (.95 + x) * p, .28, z + .1, .24, h, z > .5 ? .4 : 0, -x * p * 1.4, plaukai.length); // kojos dega
+  for (const [i, p] of DPI.entries()) for (const [x, z, h] of [[.3, .2, .8], [-.25, .3, .7], [0, .85, .6], [.1, -.4, .9]]) liepsna(kojos[i], (.15 + x) * p, -1.12, z + .1, .24, h, z > .5 ? .4 : 0, -x * p * 1.4, plaukai.length); // kojos dega
   const R = [[-.6, 3.85, 2.15], [1.45, 3.42, 2.65]]; R.forEach(([x, y, z], i) => { for (let n = 0; n < 4; n++) { const o = sanaris(rankos[i], x - 1.45 * DPI[i], y - 3.95, z - .05); liepsna(o, -.22 + n * .15, .16, .16, .11, .5, .5 - n * .1, (n - 1.5) * -.25, plaukai.length); } }); // liepsnų pirštai
   const git = sanaris(liemuo, 0, GY - .42 - 1.6, 1.12), tr = kurkTrimita(); tr.rotation.set(.3, .72, 0); git.add(tr);
-  g.userData = { k, liemuo, galva, akys, plaukai, rankos, git, juda(u, m, uz) {
+  g.userData = { k, liemuo, galva, akys, plaukai, rankos, kojos, git, juda(u, m, uz) {
     for (const s of u.plaukai) { const q = s.userData; q.o.scale.y = q.o.userData.h * (uz ? .6 : 1) * (1 + Math.sin(laikas * 7 + q.po * 1.9) * .14 + Math.sin(laikas * 11.3 + q.po) * .08 + m.plakia * .12); q.o.position.y = q.o.scale.y * .45; s.rotation.z = q.rz + Math.sin(laikas * 3.1 + q.po * 1.3) * .09; s.rotation.x = q.rx + Math.sin(laikas * 2.6 + q.po * 2.1) * .07; }
     const t = m.trenkia > 0 ? Math.sin(Math.min(1, m.trenkia / .55) * Math.PI) : 0, kyla = m.taikosi ? sklandu(1 - m.taikosi.t / SKAICIAI.ugniesTaikymasis) : 0; // pakelia kumštį ir trenkia
     u.rankos[0].rotation.x = uz ? .5 : -m.plakia * .06 - kyla * 1.5 + t * .7; u.rankos[1].rotation.x = uz ? .5 : -m.plakia * .06; u.git.rotation.x = uz ? .7 : -m.plakia * .09; u.git.scale.setScalar(1 + m.plakia * .05);
@@ -113,9 +113,9 @@ function kurkTrimita() { // auksinis trimitas, priekis +z
 
 // ----- Ledo milžinas: sniego kūnas, ledo kristalų karūna, morkos nosis, balta elektrinė gitara su kristalais -----
 function ledoMilzinas() {
-  const { g, k, liemuo, galva, rankos, K, GY } = milzinoKaulai(), S = 0xffffff, M = 0xd8ebfb;
+  const { g, k, liemuo, galva, rankos, kojos, K, GY } = milzinoKaulai(), S = 0xffffff, M = 0xd8ebfb;
   const kunas = nulipdyk('mLedas', () => lipdyk([
-    elips(0, 0, 1.15, 0, 1.85, 1.12, 1.5, S, .4), elips(1, 0, 2.5, 0, 1.65, 1.25, 1.35, S, .45), elips(1, 0, 3.65, 0, 1.4, .85, 1.1, S, .4), elips(1, 0, 4.25, .05, .85, .45, .8, M, .3), ...DPI.map(p => elips(0, .85 * p, .3, .5, .8, .42, 1, S, .3)),
+    elips(0, 0, 1.15, 0, 1.85, 1.12, 1.5, S, .4), elips(1, 0, 2.5, 0, 1.65, 1.25, 1.35, S, .45), elips(1, 0, 3.65, 0, 1.4, .85, 1.1, S, .4), elips(1, 0, 4.25, .05, .85, .45, .8, M, .3), ...DPI.map((p, i) => elips(5 + i, .85 * p, .3, .5, .8, .42, 1, S, .3)),
     ...DPI.flatMap((p, i) => [elips(3 + i, 1.5 * p, 3.85, .05, .78, .7, .74, S, .35), kaps(3 + i, [1.6 * p, 3.7, .1], [2.3 * p, 2.85, .75], .62, .6, S, .3), ...(p < 0 ? [kaps(3, [-2.3, 2.85, .75], [-.95, 2.6, 2], .58, .44, S, .25), elips(3, -.8, 2.6, 2.1, .48, .44, .46, M, .15)] : [kaps(4, [2.3, 2.85, .75], [1.9, 3.05, 1.75], .58, .44, S, .25), elips(4, 1.85, 3.08, 1.85, .46, .46, .44, M, .15)])]),
     elips(2, 0, GY + .12, .1, 1.05, 1, .98, S, .2), ...DPI.map(p => elips(2, .5 * p, GY - .22, .72, .42, .36, .36, S, .2)), ...DPI.map(p => isk(elips(2, .38 * p, GY + .24, 1.06, .21, .22, .16, M, .06))), isk(elips(2, 0, GY - .42, 1.14, .34, .09, .2, M, .06))
   ], K, grub(.09), [[0, GY - .42, 1, .24, 0x1c5fc0, 1], [.5, GY - .1, .95, .22, 0xffc4cf, .5], [-.5, GY - .1, .95, .22, 0xffc4cf, .5], [0, .1, 0, 1.5, 0x9fcdf2, .5]]));
@@ -131,16 +131,16 @@ function ledoMilzinas() {
   const PI = [[-.8 + 1.5, 2.6 - 3.9, 2], [1.85 - 1.5, 3.08 - 3.9, 1.75]]; PI.forEach(([x, y, z], i) => { for (let n = 0; n < 3; n++) i ? kristalas(rankos[1], TL, x - .22 + n * .22, y + .25, z + .25, .24, .6, 1.2, -.1) : kristalas(rankos[0], TL, x + .15, y + .18 - n * .2, z + .15, .25, .75, .5, -1.7 - n * .1); }); // po tris ledo pirštus
   const git = sanaris(liemuo, 0, .95, 1.75); git.rotation.z = -1.25; const e = kurkElektrine(git, tikra('odine', { spalva: 0xffffff, t: .6, n: .03, a: .1, roughness: .14, envMapIntensity: 1.3 }), { grifas: 0xeaf2f8, lenta: 0xbfe0f6 }); e.scale.setScalar(1.05);
   for (const [x, y, z, r, h, rx, rz] of [[.66, .7, .05, .26, .55, .3, -.7], [.72, -.5, .05, .28, .6, .2, -1.5], [.55, -.9, .05, .26, .55, .3, -2.3], [-.6, -.8, .05, .3, .6, .3, 2.2], [-.62, .55, .05, .26, .5, .3, .9], [-.68, -.35, .1, .2, .42, .5, 1.6], [.35, .3, .18, .14, .3, 1.1, -.4], [.16, 3.1, .1, .16, .4, .2, -.5], [-.12, 2.4, .1, .1, .26, .5, .9], [.12, 1.6, .1, .1, .24, .5, -1]]) kristalas(git, TL, x, y, z, r, h, rx, rz); // gitara apaugusi mėlynais kristalais
-  g.userData = { k, liemuo, galva, akys, plaukai, rankos, git, juda: grojaGitara }; return g;
+  g.userData = { k, liemuo, galva, akys, plaukai, rankos, kojos, git, juda: grojaGitara }; return g;
 }
 function grojaGitara(u, m, uz) { u.rankos[0].rotation.x = uz ? .2 : .04 - m.plakia * .12; u.rankos[0].rotation.z = uz ? -.1 : m.plakia * .07; u.rankos[1].rotation.x = uz ? .2 : Math.sin(laikas * 2.1) * .03; u.git.rotation.x = uz ? .12 : 0; }
 
 // ----- Vandens milžinas: vientisas vandens kūnas be kaklo, ilgi mėlyni plaukai, permatomas vandens būgnas -----
 function vandensMilzinas() {
-  const { g, k, liemuo, galva, rankos, K, GY } = milzinoKaulai([1.25, 3.75, .1]), V = 0x9ad4f7, T = 0x6cb8ee;
+  const { g, k, liemuo, galva, rankos, kojos, K, GY } = milzinoKaulai([1.25, 3.75, .1]), V = 0x9ad4f7, T = 0x6cb8ee;
   const kunas = nulipdyk('mVanduo', () => lipdyk([
     elips(1, 0, 2.15, 0, 1.55, 1.35, 1.25, V, .5), elips(1, 0, 3.3, 0, 1.35, 1, 1.08, V, .5), elips(1, 0, 4.1, .05, 1.08, .7, .95, V, .5), elips(2, 0, GY + .2, .12, 1.05, 1.02, .96, V, .4), ...DPI.map(p => elips(2, .5 * p, GY - .25, .68, .4, .32, .34, V, .25)),
-    ...DPI.flatMap((p, i) => [kaps(0, [.72 * p, 1.25, 0], [.8 * p, .5, .05], .62, .56, T, .3), elips(0, .82 * p, .32, .25, .62, .36, .78, T, .25), elips(3 + i, 1.3 * p, 3.7, .1, .5, .48, .5, V, .35), kaps(3 + i, [1.35 * p, 3.65, .15], [1.95 * p, 3, .95], .38, .46, V, .3), elips(3 + i, 1.5 * p, 2.95, 1.75, .56, .42, .8, V, .35)]), // rankos – kaip irklai
+    ...DPI.flatMap((p, i) => [kaps(5 + i, [.72 * p, 1.25, 0], [.8 * p, .5, .05], .62, .56, T, .3), elips(5 + i, .82 * p, .32, .25, .62, .36, .78, T, .25), elips(3 + i, 1.3 * p, 3.7, .1, .5, .48, .5, V, .35), kaps(3 + i, [1.35 * p, 3.65, .15], [1.95 * p, 3, .95], .38, .46, V, .3), elips(3 + i, 1.5 * p, 2.95, 1.75, .56, .42, .8, V, .35)]), // rankos – kaip irklai
     ...DPI.map(p => isk(elips(2, .4 * p, GY + .28, 1.08, .22, .24, .16, T, .06))), isk(elips(2, 0, GY - .3, 1.12, .17, .13, .2, T, .05))
   ], K, grub(.09), [[0, GY - .3, .98, .19, 0x123a86, 1], [0, 2, 1.1, .8, 0xd2f0ff, .5], [.55, GY - .12, .95, .2, 0x7fa8ff, .4], [-.55, GY - .12, .95, .2, 0x7fa8ff, .4]]));
   apvilk(g, K, [[kunas, tikra('bangos', { vertexColors: true, t: .3, n: .55, a: .12, roughness: .08, metalness: .05, envMapIntensity: 1.5, kr: 0x2a6ad8, ks: .75, transparent: true, opacity: .93 })]]);
@@ -150,7 +150,7 @@ function vandensMilzinas() {
   const sr = nulipdyk('mVandensSr', () => lipdyk([...sruoga(0, [[0, 0, 0], [.05, -.6, .06], [-.03, -1.25, .08], [.05, -1.95, .02]], .2, .07, C), ...sruoga(0, [[.16, -.05, .03], [.2, -.7, .1], [.12, -1.35, .06], [.2, -1.75, .05]], .15, .05, C2), ...sruoga(0, [[-.15, -.05, .03], [-.14, -.6, .1], [-.2, -1.2, .05], [-.12, -1.65, .05]], .15, .05, C2)], [0], grub(.055)));
   for (let i = 0; i < 13; i++) { const a = .98 + i * .36, s = sanaris(galva, Math.sin(a) * 1.02, .42 - Math.abs(Math.sin(a * .5)) * .1, Math.cos(a) * .88 - .05), o = new THREE.Mesh(sr, pm); o.rotation.y = a; o.castShadow = true; o.scale.set(1.15, i < 2 || i > 10 ? 1.25 : 1.05, 1); s.add(o); s.userData = { a, po: i }; plaukai.push(s); } // ilgi plaukai abiejose veido pusėse
   const git = sanaris(liemuo, 0, .78, 1.95); git.rotation.x = .12; git.add(vandensBugnas());
-  g.userData = { k, liemuo, galva, akys, plaukai, rankos, git, juda(u, m, uz) {
+  g.userData = { k, liemuo, galva, akys, plaukai, rankos, kojos, git, juda(u, m, uz) {
     u.plaukai.forEach(s => { const q = s.userData, b = Math.sin(laikas * 1.9 + q.po * .8) * .06 + .1; s.rotation.set(-b * Math.cos(q.a) * 1, 0, b * Math.sin(q.a)); }); const ps = m.puse || 0; // plaukai plūduriuoja vandenyje
     u.rankos.forEach((r, i) => { const a = i === ps ? m.plakia : 0; r.rotation.x = uz ? .1 : -.28 - Math.sin(Math.min(1, a) * Math.PI) * .38 + (a > .8 ? .2 : 0); }); u.git.children[0].userData.oda.position.y = .6 - Math.sin(laikas * 22) * m.plakia * .05; u.git.children[0].scale.set(1 + m.plakia * .05, 1 - m.plakia * .06, 1 + m.plakia * .05);
   } }; return g;
@@ -164,14 +164,14 @@ function vandensBugnas() { // permatomas būgnas: viduje vanduo ir burbulai
 
 // ----- Vėjo milžinas: visas iš debesų kamuolių su sūkuriais, gitara iš vėjo -----
 function vejoMilzinas() {
-  const { g, k, liemuo, galva, rankos, K, GY } = milzinoKaulai(), B = 0xffffff, M = 0xdde6fb, D = 0xb9c8ee;
-  const P = [[0, -.72, 1.5, .02, .72, .68, .72, M], [0, .72, 1.5, .02, .72, .68, .72, M], [0, -.8, .68, .12, .58, .56, .62, B], [0, .8, .68, .12, .58, .56, .62, B], [0, -.86, .2, .4, .5, .26, .68, M], [0, .86, .2, .4, .5, .26, .68, M], // kojos
+  const { g, k, liemuo, galva, rankos, kojos, K, GY } = milzinoKaulai(), B = 0xffffff, M = 0xdde6fb, D = 0xb9c8ee;
+  const P = [[5, -.72, 1.5, .02, .72, .68, .72, M], [6, .72, 1.5, .02, .72, .68, .72, M], [5, -.8, .68, .12, .58, .56, .62, B], [6, .8, .68, .12, .58, .56, .62, B], [5, -.86, .2, .4, .5, .26, .68, M], [6, .86, .2, .4, .5, .26, .68, M], // kojos
     [1, -.5, 2.6, .25, .98, .78, .88, B], [1, .58, 2.55, .2, .95, .76, .88, M], [1, 0, 3.55, 0, 1.45, .86, .98, B], [1, 0, 2.9, -.45, 1.2, 1, .7, D], // pilvas ir krūtinė
     [3, -1.58, 3.95, .05, .76, .68, .72, B], [4, 1.58, 3.95, .05, .76, .68, .72, B], [3, -2.1, 3.15, .55, .58, .62, .6, M], [4, 2.15, 3.15, .55, .58, .62, .6, M], [3, -1.55, 2.65, 1.45, .52, .46, .62, B], [4, 2.1, 2.9, 1.4, .5, .46, .6, B], [3, -.85, 2.6, 2.02, .36, .32, .36, M], [4, 1.85, 3.08, 1.85, .34, .32, .34, M],
     [2, 0, GY + .1, .12, 1.02, .92, .92, B], [2, .42, GY - .35, .7, .42, .34, .38, B], [2, -.42, GY - .35, .7, .42, .34, .38, B], [2, 0, GY + .85, .42, .46, .34, .42, M], [2, 0, GY - .12, 1.05, .15, .13, .13, M]];
   const kunas = nulipdyk('mVejas', () => lipdyk([...P.map(([b, x, y, z, a, c, d, sp]) => elips(b, x, y, z, a, c, d, sp, .1)), ...DPI.flatMap(p => [[.5, .9, 0, .46], [.95, .62, -.05, .42], [1.14, .2, .05, .38], [1.1, -.22, .12, .36], [1.24, -.62, .15, .34], [1.12, -1, .2, .3], [1.26, -1.35, .22, .24], [.6, .75, -.55, .5], [.75, .1, -.65, .55], [.7, -.6, -.6, .5]].map(([x, y, z, r], i) => elips(2, x * p, GY + y, z, r, r * .9, r * .95, i % 2 ? M : D, .09))), elips(2, 0, GY + .95, -.1, .6, .4, .6, M, .1)], K, grub(.085)));
   apvilk(g, K, [[kunas, tikra('debesis', { vertexColors: true, t: .35, n: .35, a: .2, emissive: 0x8090c0, emissiveIntensity: .12, roughness: .95, kr: 0xbfd0ff, ks: .45 })]]);
-  const sm = new THREE.MeshStandardMaterial({ color: 0x8fa6dc, roughness: .8, transparent: true, opacity: .9 }), tm = new THREE.MeshStandardMaterial({ color: 0x3a5aa8, roughness: .7 }), T = [k, liemuo, galva, ...rankos], N = [[0, 0, 0], [0, 1.6, 0], [0, GY, .15], [-1.5, 3.9, .1], [1.5, 3.9, .1]], sukuriai = [];
+  const sm = new THREE.MeshStandardMaterial({ color: 0x8fa6dc, roughness: .8, transparent: true, opacity: .9 }), tm = new THREE.MeshStandardMaterial({ color: 0x3a5aa8, roughness: .7 }), T = K, N = [[0, 0, 0], [0, 1.6, 0], [0, GY, .15], [-1.5, 3.9, .1], [1.5, 3.9, .1], [-.8, 1.4, 0], [.8, 1.4, 0]], sukuriai = [];
   const sukurys = (b, x, y, z, r, ry, rx = 0, med = sm, kr = 1) => { const o = new THREE.Mesh(nulipdyk('sukurys', () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 34 }, (_, i) => { const t = i / 33, a = t * 13.5, q = .06 + t * .94; return new THREE.Vector3(Math.cos(a) * q, Math.sin(a) * q, -q * q * .3); })), 110, .055, 6)), med); o.position.set(x - N[b][0], y - N[b][1], z - N[b][2]); o.rotation.set(rx, ry, 0); o.scale.set(r * kr, r, r); T[b].add(o); sukuriai.push(o); };
   for (const [i, kr, ry, rx, m] of [[6, 1, -.2, 0, .6], [7, -1, .25, 0, .6], [10, 1, -.35, -.25, .62], [11, -1, .35, -.25, .62], [12, 1, -.75, .1, .6], [13, -1, .8, .1, .6], [0, 1, -.15, .15, .6], [1, -1, .15, .15, .6], [2, 1, -.1, 0, .6], [3, -1, .1, 0, .6], [21, 1, 0, -.35, .7], [19, -1, .35, .2, .62]]) { const [b, x, y, z, a, c, d] = P[i], ax = Math.sin(ry) * Math.cos(rx), ay = -Math.sin(rx), az = Math.cos(ry) * Math.cos(rx); sukurys(b, x + ax * a * .98, y + ay * c * .98, z + az * d * 1.02 + .04, Math.min(a, c) * m, ry, rx, sm, kr); } // sūkuriai ant kiekvieno kamuolio
   for (const [x, y, z, r, rz] of [[-.35, .32, 1.02, .5, .35], [.4, .28, .98, .5, -.3], [0, .2, 1.05, .42, 0]]) { const o = new THREE.Mesh(nulipdyk('vejoBruksnis', () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-1, .1, -.2], [-.4, -.12, 0], [.3, -.1, 0], [1, .16, -.2]].map(q => new THREE.Vector3(...q))), 24, .07, 6)), tm); o.position.set(x, y, z - .25); o.scale.set(r, r, r); o.rotation.z = rz; liemuo.add(o); } // vėjo brūkšniai tarp liemens ir kojų
@@ -180,7 +180,7 @@ function vejoMilzinas() {
   dalis(git, 'kub', vm, 0, 1.75, .06, .2, 2.1, .13); dalis(git, 'kub', vm, 0, 3, .06, .34, .5, .13); const sk = new THREE.Mesh(new THREE.TorusGeometry(.25, .035, 8, 30), bm); sk.position.set(0, .08, .17); git.add(sk); for (let i = 0; i < 4; i++) dalis(git, 'kub', bm, -.06 + i * .04, 1.15, .2, .014, 3.5, .014);
   const gs = [[0, -.55, .19, .42, 1], [.42, .3, .17, .17, -1], [-.42, .32, .17, .17, 1], [.45, -.85, .17, .2, -1]].map(([x, y, z, r, p]) => { const o = new THREE.Mesh(LIPDINIAI.sukurys, bm); o.position.set(x, y, z); o.scale.set(r * p, r, r * .4); git.add(o); return o; });
   const vejai = [0, 1, 2].map(i => { const o = new THREE.Mesh(nulipdyk('vejoJuosta', () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 20 }, (_, i) => { const a = i / 19 * 4.4; return new THREE.Vector3(Math.cos(a), i / 19 * .5, Math.sin(a) * .5); })), 60, .03, 5)), bm); o.scale.setScalar(.5 + i * .14); git.add(o); return o; }); // vėjas sukasi aplink gitarą
-  g.userData = { k, liemuo, galva, akys, plaukai: [], rankos, git, juda(u, m, uz) { grojaGitara(u, m, uz); gs.forEach((o, i) => o.rotation.z = -laikas * (1.5 + i * .4) * Math.sign(o.scale.x)); vejai.forEach((o, i) => { o.rotation.y = laikas * (2.2 - i * .5) + i * 2; o.position.y = -.8 + i * .9 + Math.sin(laikas * 2 + i) * .1; }); u.liemuo.scale.setScalar(1 + Math.sin(laikas * 1.8) * .015); } }; return g;
+  g.userData = { k, liemuo, galva, akys, plaukai: [], rankos, kojos, git, juda(u, m, uz) { grojaGitara(u, m, uz); gs.forEach((o, i) => o.rotation.z = -laikas * (1.5 + i * .4) * Math.sign(o.scale.x)); vejai.forEach((o, i) => { o.rotation.y = laikas * (2.2 - i * .5) + i * 2; o.position.y = -.8 + i * .9 + Math.sin(laikas * 2 + i) * .1; }); u.liemuo.scale.setScalar(1 + Math.sin(laikas * 1.8) * .015); } }; return g;
 }
 
 // ----- Instrumento dalys, kurias renkame -----

@@ -62,7 +62,7 @@ function uzduotis() {
   if (draugai && draugai.kiskis.tikslas) return 'Sek paskui kiškį! 🐰';
   if (draugelisLaukia()) return draugelis.D.uzduotis;
   if (pasaulis.kar === 'vejas' && zirgoUzduotis()) return arklys.D.uzduotis;
-  if (arDygsta()) return 'Milžino aikštėje kažkas dygsta! Eik pažiūrėti. 🌱';
+  if (arDygsta()) return `Milžino aikštėje kažkas dygsta! Eik pažiūrėti. ${MZ().dygsta}`;
   if (milzinas && !pas.lygis.m) {
     const n = SKAICIAI.bugnamsReikia, { mano: I, dalys: D } = MZ(); if (pas.bugnai) return `Eik pas milžiną ${I.su}! ${I.zenklas}`;
     return arUztenkaBugnams() ? `${I.i} ${I.zenklas}` : `Milžinas užbūrė kareivius! ${I.surink} surink: ${D[0]} ${pas.rastai}/${n} ${D[1]} ${pas.lapai}/${n}`;
