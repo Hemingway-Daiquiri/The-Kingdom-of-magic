@@ -128,6 +128,16 @@ const TESTAI = {
     await baik(p); return 'penki milžinai juda ir puola; karalius – trys fazės';
   },
 
+  async plaukimas() { // vandens karalystėje visi plaukia, o sausumoje vaikšto kaip anksčiau
+    const P = { karNr: 3, geris: 2, maitinta: 1, zaista: 1, moka: 5, lygis: { d: 1, l: 1 }, arklys: 1, draugelis: 1, milziniukas: 1 }, p = await atidaryk({ laikrodis: false, pazanga: { 'karalyste-vanduo': P, 'karalyste-ugnis': P } });
+    await p.click('#korteles [data-k=vanduo]'); await p.waitForFunction(() => kar === 'vanduo'); await pasiruoses(p); await p.click('#zaisti'); await atvykom(p);
+    const matuok = () => p.evaluate(() => { const virs = v => v.o.position.y - aukstis(v.x, v.z), M = { lyderis, drakonas, draugelis, milziniukas }, r = {}; pasaulis.kliutys = []; Object.assign(lyderis, { x: -25, z: -5 }); suk(1); const stovi = virs(lyderis); klavisai.KeyW = true; suk(2); for (const k in M) r[k] = virs(M[k]); const o = { stovi, r, guli: lyderis.o.userData.k.rotation.x }; klavisai.KeyW = false; suk(2); o.po = lyderis.o.userData.k.rotation.x; return o; });
+    const v = await matuok(); turi(v.stovi > .3, 'sustojęs lyderis stovi ant dugno'); turi(v.guli > .9, 'plaukdamas lyderis neatsigula'); turi(v.po < .2, 'sustojęs lyderis lieka gulsčias'); for (const k in v.r) turi(v.r[k] > .6, `${k} neplaukia: pakilęs tik ${v.r[k].toFixed(2)}`);
+    const kovoje = await p.evaluate(() => { const r = {}; for (const t of ['l', 'd']) { Object.assign(zaidejas.kas, ARENOS[t]); suk(.1); pradekKova(t); suk(1.5); const q = gyviPriesai()[0]; r[t] = q.o.position.y - aukstis(q.x, q.z); baikKova(); suk(.5); } jok('a'); suk(1); r.joja = zaidejas.joja === 'a' && lyderis.o.userData.k.rotation.x; nulipk(); suk(.5); return r; });
+    turi(kovoje.l > .2 && kovoje.d > .2, 'priešai neplaukia'); turi(kovoje.joja !== false && kovoje.joja < .3, 'ant ryklio lyderis guli, o ne sėdi');
+    await p.evaluate(() => keliauk('ugnis')); await p.waitForFunction(() => !keliauja && pasaulis.kar === 'ugnis'); const s = await matuok(); turi(Math.abs(s.stovi) < .05 && Math.abs(s.r.lyderis) < .05 && Math.abs(s.r.drakonas) < .05 && s.guli < .4, 'sausumoje veikėjai irgi plaukia'); await baik(p); return 'lyderis, drakonas, draugai ir priešai';
+  },
+
   async pazanga() { // seni ir sugadinti įrašai
     for (const [v, pz] of Object.entries(PAZANGOS)) {
       const p = await atidaryk({ pazanga: pz, laikrodis: false });

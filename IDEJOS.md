@@ -115,6 +115,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - ✅ Ledo karalystė: joti ant didelės mėlynos lapės. Uodegos galiukas, pėdutės ir snukutis balti.
 - ✅ Ugnies karalystė: joti ant degančios ugnies alpakos.
 - ✅ Vandens karalystė: joti ant ryklio, jis plaukia. Visa karalystė yra po vandeniu.
+- ✅ Vandens karalystėje visi plaukia, o ne eina dugnu. Aukštyn ir žemyn pakyla patys, mygtukų tam nereikia.
 - ✅ Augalų karalystė: skristi ant didelio kolibrio.
 - ✅ Vėjo karalystė: mėlynas arklys.
 
@@ -767,14 +768,26 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 
 (Padaryta: ✅ kamera vejasi tolygiai, net kai telefonas vieną vaizdą nupiešia vėliau; ✅ šešėlių kraštai einant nemirga, šešėliai atsinaujina kartu su kiekvienu vaizdu; ✅ telefone einant vėl iki 60 vaizdų per sekundę, o jei telefonas nespėja – lygiai 30; ✅ veikėjų dalys nebejungiamos kovos viduryje ir nebestabdo piešimo. 🔎 Ar telefone dabar sklandu ir ar jis nekaista, turi patikrinti šeima.)
 
-### Septyniasdešimt ketvirtas įrašas: nauji vandens lyderio šarvai
+### Septyniasdešimt ketvirtas įrašas: visi plaukia
+
+> padaryk kad vandens kralystei visi galetu plauti
+
+(„plauti“ supratome kaip „plaukti“. Padaryta: ✅ vandens karalystėje plaukia lyderis, drakonas, vėžliukas, milžiniukas, sargai, milžinas ir priešai, taip pat svečiai iš kitų karalysčių. 💡 Kaip plaukia, parinko Claude: lyderis atsigula, iriasi rankomis ir plaka kojomis, sustojęs mina vandenį, kyla burbuliukai; milžinas prieš smūgį nusileidžia ant dugno. 💡 Kol kas aukštyn ir žemyn pakyla pats, mygtuko nėra.)
+
+### Septyniasdešimt penktas įrašas: kaip plaukti aukštyn
+
+> a
+
+(Tai atsakymas į klausimą, kaip plaukti aukštyn ir žemyn: ✅ A) kaip dabar, pakyla patys. Mygtukų „Aukštyn“ ir „Nerti“ nedarome.)
+
+### Septyniasdešimt šeštas įrašas: nauji vandens lyderio šarvai
 
 > pakeisk vandens lyderio aprangą:
 > kad turetu sviesei melinus sarvus ir melinas kelnes bet kad jos nebutu aptemptos dar jis tures trsaki bus be skido
 
 (Padaryta: ✅ šviesiai mėlyni šarvai, laisvos mėlynos kelnės, trišakis, skydo nebėra. 💡 Parinko Claude: po šarvais tamsiai mėlyni marškiniai, ant krūtinės mėlynas rombas iš ankstesnio piešinio, pelekai ant galvos vietoj rausvų – šviesiai mėlyni, batai tamsiai mėlyni; taip pat apsirengę vandens sargai ir priešai; vietoj smūgio skydu lyderis spiria.)
 
-### Septyniasdešimt penktas įrašas: kitoks trišakis
+### Septyniasdešimt septintas įrašas: kitoks trišakis
 
 > c
 
