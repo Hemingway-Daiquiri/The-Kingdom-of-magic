@@ -188,7 +188,7 @@ em{font-style:normal}
   .lietimas #korteles{grid-column:1;grid-row:2}.lietimas #isNaujo{grid-column:2;grid-row:2}.lietimas #zaisti,.lietimas #apacia:has(#isNaujo[hidden]) #zaisti{grid-column:3;grid-row:2;width:auto}.lietimas #korteles button{min-height:54px}
   .lietimas #uzduotis,.lietimas #zemelapis[hidden]~#uzduotis{top:calc(10px + var(--sv));left:calc(216px + var(--sk));max-width:calc(100vw - 344px - var(--sk) - var(--sd))}
   .lietimas #zinute,.lietimas #zemelapis[hidden]~#zinute{top:calc(10px + var(--sv));left:calc(216px + var(--sk));max-width:calc(100vw - 344px - var(--sk) - var(--sd))}
-  .lietimas #priesai,.lietimas #zemelapis:not([hidden])~#priesai{top:calc(10px + var(--sv));left:calc(220px + var(--sk))}.lietimas #zaidimas:has(#priesai:not(:empty)) :is(#uzduotis,#zinute){top:calc(40px + var(--sv))}
+  .lietimas #priesai,.lietimas #zemelapis:not([hidden])~#priesai{top:calc(10px + var(--sv));left:calc(220px + var(--sk))}.lietimas #zaidimas:has(#priesai:not(:empty)) :is(#uzduotis,#zinute){top:calc(10px + var(--sv));left:calc(330px + var(--sk));max-width:calc(100vw - 458px - var(--sk) - var(--sd))}
   .lietimas #muzika{bottom:calc(12px + var(--sa));left:calc(164px + var(--sk));right:calc(212px + var(--sd))}
   .lietimas #meniu.atviras{flex-direction:row}
   /* Gulsčiame telefone pokalbis – dešinėje: aukščio mažai, todėl kalbėtojas matomas visas kairėje */
