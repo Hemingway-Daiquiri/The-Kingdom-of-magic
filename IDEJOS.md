@@ -742,3 +742,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Zaidimas degina telefona. Reikia dar labiau viska optimizuoti ir spartinti. Mano baterija iskarto issikrauna ir teefonas tampa labai karstas. Skirk tiek kiek reikia laiko, kad viska sutavrkyti pagal veriausas praktikas
 
 (Padaryta: ✅ telefone vaizdas piešiamas 30 kartų per sekundę, o pradžioje, pokalbiuose ir kai niekas nespaudžia – 20; debesys, kalnai, žemė, šešėliai ir atspindžiai telefone piešiami lengviau; kai tylu arba žaidimas paslėptas, garsas užmiega. 💡 Skaičius parinko Claude. 🔎 Ar telefonas tikrai mažiau kaista, turi patikrinti šeima savo telefone.)
+
+### Septyniasdešimtas įrašas: telefonas vis dar kaista
+
+> C
+
+(Tai atsakymas į klausimą, koks telefonas pažaidus: A) vėsus, B) šiltas, C) vis dar karštas. Padaryta: ✅ telefone smulkios veikėjų dalys sujungtos, todėl vaizdui nupiešti reikia maždaug dvigubai mažiau nurodymų; vaizdas truputį mažiau ryškus; šešėliai piešiami tik arčiau mūsų; ramusis režimas įsijungia po 8 sekundžių, o ne po 20. 💡 Skaičius parinko Claude. 🔎 Ar dabar telefonas vėsesnis, turi patikrinti šeima, pradėdama nuo atvėsusio telefono.)

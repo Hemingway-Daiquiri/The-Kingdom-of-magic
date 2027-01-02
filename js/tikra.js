@@ -39,7 +39,7 @@ zA = zx * zw.x + zy * zw.y + zz * zw.z; zD = zw.x * vec3(0., zx.xy * 2. - 1.) + 
 diffuseColor.rgb *= mix(vec3(1.), vec3(zA.b * 2.2), zK.z);`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (zA.a - .5) * .35 * zK.z, .05, 1.);').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 ${sn || sam ? 'vec3 zg = inverseTransformDirection(normal, viewMatrix); zS = smoothstep(.0, .22, zg.y - 1. + zK.w + (zA.b - .4) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, ' + (sam ? 'vec3(.11, .17, .035) * (.5 + zA.b * 1.3)' : 'vec3(.86, .92, 1.)') + ', zS); roughnessFactor = mix(roughnessFactor, .9, zS);' : ''}
 normal = normalize(normal + zM * zD * zK.y * (1. - zS * .6));`).replace('#include <opaque_fragment>', `${per ? 'outgoingLight += diffuseColor.rgb * vec3(.35, .75, 1.) * zR * pow(saturate(1. - abs(dot(normal, normalize(vViewPosition)))), 1.5);' : ''}${sv ? `outgoingLight += vColor.rgb * smoothstep(.3, .75, vColor.r - vColor.b * 1.5) * ${sv.toFixed(2)};` : ''}\n#include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per + !!sam + sv + (plokscia ? 'z' : ''); return m;
+  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per + !!sam + sv + (plokscia ? 'z' : ''); m.userData.zenklas = JSON.stringify({ rastas, t, n, a, sn, sam, sv, dyd: dyd ? 1 : 0, kr, ks, per, zeme }); m.userData.zenkloF = m.onBeforeCompile; return m;
 }
 
 // ----- Kailis: daug plonų sluoksnių su plaukeliais -----
