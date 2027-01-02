@@ -157,7 +157,7 @@ em{font-style:normal}
   /* Žinutė ir užduotis – toje pačioje vietoje: vienu metu matome tik vieną tekstą */
   .lietimas #zinute{top:calc(72px + var(--sv));left:calc(114px + var(--sk));transform:none;max-width:calc(100vw - 124px - var(--sk) - var(--sd));font-size:15px;line-height:19px;padding:9px 13px;border-radius:19px;text-align:center;text-wrap:balance}
   .lietimas #zemelapis[hidden]~#zinute{left:calc(10px + var(--sk));max-width:calc(100vw - 20px - var(--sk) - var(--sd))}
-  .lietimas #zaidimas:has(#zinute.rodo) #uzduotis{visibility:hidden}
+  .lietimas #zaidimas:has(#zinute.rodo) #uzduotis{visibility:hidden}.lietimas #zinute:not(.rodo){transition:none}
   .lietimas #priesai{top:calc(70px + var(--sv));left:calc(14px + var(--sk));transform:none;font-size:18px;line-height:26px}.lietimas #zemelapis:not([hidden])~#priesai{left:calc(116px + var(--sk))}
   .lietimas #zaidimas:has(#priesai:not(:empty)) :is(#uzduotis,#zinute){top:calc(100px + var(--sv))}
   .lietimas #mygtukai :is(.pagr,.lanke,.puslapis,.keisti) em{transition:opacity .3s}.lietimas #mygtukai.beuzrasu :is(.pagr,.lanke,.puslapis,.keisti) em{opacity:0}.lietimas #mygtukai.beuzrasu :is(.pagr,.lanke,.puslapis,.keisti) span{margin-top:0}
