@@ -93,7 +93,7 @@ function jok(kaip) { // 'p' – drakonas arba paukštis, 'a' – karalystės joj
   if (!laisva() || kova || pramoga) return; if (zaidejas.joja) return nulipk();
   if (kaip === 'p' && !galiSkristi()) return zinute(`Drakonas dar mažas. Išmokyk jį ${SKAICIAI.skristiReikiaJudesiu} judesių, ir galėsite skristi! 🪽`, 3);
   if (kaip === 'a' && (!arklys || !pas.arklys)) return; valdyk('l'); zaidejas.joja = kaip; if (kaip === 'a') lyderis.r = arklys.r; garsas(kaip === 'p' ? 'kelione' : 'bugnas');
-  const v = kaip === 'p' ? drakonas : arklys; pabirk(v.x, aukstis(v.x, v.z) + 1, v.z, 0xffffff, 20, 5); zinute(kaip === 'p' ? `${pasaulis.kar === 'vanduo' ? 'Plaukiame aukštyn' : 'Skrendame'}! Laikykis tvirtai! ${kar === 'vejas' ? '🦅' : '🐲'}` : arklys.D.joja, 1.8); perpiesk();
+  const v = kaip === 'p' ? drakonas : arklys; pabirk(v.x, aukstis(v.x, v.z) + 1, v.z, 0xffffff, 20, 5); zinute(kaip === 'p' ? `${pasaulis.kar === 'vanduo' ? 'Plaukiame aukštyn' : 'Skrendame'}! Laikykis tvirtai! ${savaIkona('🐲')}` : arklys.D.joja, 1.8); perpiesk();
 }
 function nulipk() {
   const k = zaidejas.joja; if (!k) return; zaidejas.joja = ''; stumk(lyderis, .7); const v = k === 'p' ? drakonas : arklys;

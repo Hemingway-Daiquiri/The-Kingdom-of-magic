@@ -78,15 +78,18 @@ function uzduotis() {
 }
 const galiTreniruotis = () => issaugota.sotumas >= SKAICIAI.treniruoteiReikia && issaugota.dziaugsmas >= SKAICIAI.treniruoteiReikia;
 
+// Lyderio ir drakono ikonos – pagal pasirinktą karalystę (ledo – pagrindinės); kol ikonos neįkeltos, rodomi įprasti ženkliukai
+const SAVOS_IKONOS = { ugnis: ['\ue001', '\ue011'], vanduo: ['\ue002', '\ue012'], augalai: ['\ue003', '\ue013'], vejas: ['\ue004', '🦅'] };
+const savaIkona = z => { const i = ['🧍', '🐲'].indexOf(z), S = SAVOS_IKONOS[kar]; return i < 0 || !S || !ikonosYra && S[i] < '\uf000' && S[i] >= '\ue000' ? z : S[i]; };
 function mygtukas(zenkl, tekstas, klav, f, klase = '') {
-  const b = document.createElement('button'); b.className = klase; b.dataset.k = klav; b.innerHTML = `<span>${kar === 'vejas' && zenkl === '🐲' ? '🦅' : zenkl}</span><em>${kn(tekstas)}</em><small class="klav">${klav}</small>`;
+  const b = document.createElement('button'); b.className = klase; b.dataset.k = klav; b.innerHTML = `<span>${savaIkona(zenkl)}</span><em>${kn(tekstas)}</em><small class="klav">${klav}</small>`;
   b.addEventListener('pointerdown', e => { e.preventDefault(); f(); }); b.addEventListener('click', e => { if (e.detail === 0) f(); }); return b;
 }
 let raktas = '';
 function perpiesk() { raktas = ''; }
 function piesMygtukus() {
   const i = issaugota, d = zaidejas.kas === drakonas, rat = !kova && !pramoga && arPrieRato(), s = KARALYSTES[kar];
-  const vt = !kova && !pramoga && arPrieVartu(), r = [kar, vt && vt.k, pasaulis.kar, pas.maistas > 0, d, !!kova, !!pramoga, rat, i.moka, i.maistas > 0, galiTreniruotis(), uzduotis(), pas.kiskis, pas.zudikas, pas.pilvas, pas.pasiruoses, !!draugai && !!draugai.kiskis.tikslas, pas.milziniukas, !!milziniukas && milziniukas.ilsisi > 0, !!arPrieKaralienes(), arPrieKaraliaus(), arPrieGerio(), arPrieLentos(), issaugota.geris, pas.draugelis, !!draugelis && draugelis.ilsisi > 0, pas.arklys, zaidejas.joja, arLietimas(), puslapis].join(); if (r === raktas) return; raktas = r;
+  const vt = !kova && !pramoga && arPrieVartu(), r = [kar, ikonosYra, vt && vt.k, pasaulis.kar, pas.maistas > 0, d, !!kova, !!pramoga, rat, i.moka, i.maistas > 0, galiTreniruotis(), uzduotis(), pas.kiskis, pas.zudikas, pas.pilvas, pas.pasiruoses, !!draugai && !!draugai.kiskis.tikslas, pas.milziniukas, !!milziniukas && milziniukas.ilsisi > 0, !!arPrieKaralienes(), arPrieKaraliaus(), arPrieGerio(), arPrieLentos(), issaugota.geris, pas.draugelis, !!draugelis && draugelis.ilsisi > 0, pas.arklys, zaidejas.joja, arLietimas(), puslapis].join(); if (r === raktas) return; raktas = r;
   $('uzduotis').textContent = kn(uzduotis()); $('kas').textContent = d ? kn(`${s.vardas} drakonas`) : `${s.vardas} ${kar === 'vejas' ? 'lyderė' : 'lyderis'}`;
   const m = [];
   if (vt) m.push(mygtukas(KARALYSTES[vt.k].zenklas, 'Keliauti', 'Enter', veiksmai.kova, 'svarbus'));
@@ -118,7 +121,7 @@ function piesMygtukus() {
 }
 function piesBusena() {
   const i = issaugota, v = zaidejas.kas, s = KARALYSTES[kar], g = (e, t) => { if (e.textContent !== t) e.textContent = t; };
-  for (const [e, o] of [[$('gLyderis'), lyderis], [$('gDrakonas'), drakonas]]) { const m = o.maks(), n = Math.max(0, Math.min(m, o.gyv)), f = n / m, B = e.lastElementChild; B.firstElementChild.style.width = f * 100 + '%'; const kl = 'gyv' + (o === v ? ' mano' : '') + (f <= .3 ? ' mazai' : f <= .6 ? ' puse' : ''); if (e.className !== kl) e.className = kl; g(B.lastElementChild, `${n}/${m}`); }
+  for (const [e, o] of [[$('gLyderis'), lyderis], [$('gDrakonas'), drakonas]]) { g(e.firstElementChild, savaIkona(o === lyderis ? '🧍' : '🐲')); const m = o.maks(), n = Math.max(0, Math.min(m, o.gyv)), f = n / m, B = e.lastElementChild; B.firstElementChild.style.width = f * 100 + '%'; const kl = 'gyv' + (o === v ? ' mano' : '') + (f <= .3 ? ' mazai' : f <= .6 ? ' puse' : ''); if (e.className !== kl) e.className = kl; g(B.lastElementChild, `${n}/${m}`); }
   g($('maistas'), `${s.maistoZenklas}${i.maistas}` + (svecias() && !blogis && !geris ? ` ${KARALYSTES[pasaulis.kar].maistoZenklas}${pas.maistas}` : '')); g($('moka'), `⭐${i.moka}/${JUDESIAI.length}`);
   for (const [e, k] of [['jSotumas', i.sotumas], ['jDziaugsmas', i.dziaugsmas]]) { $(e).style.width = k + '%'; $(e).className = k < SKAICIAI.treniruoteiReikia ? 'mazai' : ''; }
   g($('priesai'), kova && kova.tipas === 't' ? `👑 ❤️ ${Math.max(0, kova.priesai[0].gyv)}/${kova.priesai[0].maks}` : kova && kova.tipas === 'k' ? `👑 ${Math.max(0, karaliene.gyv)}   👿 ${gyviPriesai().length}` : kova && kova.tipas === 'm' ? `${MZ().zenklas} ❤️ ${milzinas.gyv}/${MZ().gyvybes()}` : uzdavinys && uzdavinys.t === 2 ? `⏱️ ${Math.ceil(uzdavinys.laikas)}` : '');

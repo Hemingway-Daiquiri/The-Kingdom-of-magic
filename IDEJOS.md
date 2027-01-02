@@ -541,3 +541,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > boružėlė išsirita iš kiaušinio, dabar boružėlė bėgioja su kiaušiniu nuolatos. ne taip turi būti
 
 (Pataisyta: ✅ išsiritusi boružėlė kiaušinio nebesinešioja. 💡 Kiaušinis juda, skyla, boružėlė išlenda, o lizde lieka tuščias lukštas.)
+
+### Trisdešimt aštuntas įrašas: lyderio ir drakono ikonos
+
+> iconos drakono ir lyderio yra kaip ledo, nors turi būti pagal karalystę
+
+(Padaryta: ✅ kiekviena karalystė turi savo lyderio ir drakono ikoną. 💡 Kepures, pelekus ir gėles ikonose nupiešė Claude pagal veikėjus.)
