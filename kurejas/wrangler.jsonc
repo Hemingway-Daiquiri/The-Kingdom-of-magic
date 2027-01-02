@@ -1,0 +1,12 @@
+{
+  // Kūrėjo programėlė: atskira nuo žaidimo, su prisijungimu.
+  "name": "kingdom-creator",
+  "main": "src/serveris.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./viesa", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    // database_id nėra slaptas. Duomenų bazė sukurta ES.
+    { "binding": "DB", "database_name": "kingdom-ideas", "database_id": "484c4252-774c-4e40-8a71-18660a4d1151" }
+  ]
+  // Slapti raktai CREATOR_PASSWORD ir GEMINI_API_KEY įvedami tik „Cloudflare“ nustatymuose, čia jų nerašome.
+}
