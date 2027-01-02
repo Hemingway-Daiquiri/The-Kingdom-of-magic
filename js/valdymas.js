@@ -10,7 +10,7 @@ const VALDYMAS = {
 };
 // Drakono judesių puslapiai. Šuolis (2) yra abiejuose, kad visada spėtum pabėgti. Letena – didysis mygtukas.
 const JUDESIU_PUSLAPIAI = [{ zenklas: '⚔️', vardas: 'Pulti', n: [2, 1, 9, 3, 10, 11] }, { zenklas: '🛡️', vardas: 'Saugotis', n: [2, 4, 5, 6, 7, 8] }], RUPINTIS = { zenklas: '💛', vardas: 'Rūpintis' };
-let puslapis = 0, puslapiuRaktas = '', laikomas = null;
+let puslapis = 0, puslapiuRaktas = '', uzrasuRaktas = '', laikomas = null;
 const arLietimas = () => document.body.classList.contains('lietimas');
 const mokaJudesi = n => n < Math.max(1, issaugota.moka); // letena moka kiekvienas drakonas
 
@@ -34,6 +34,7 @@ function delioja(m, drak) {
   const ps = drak ? [...JUDESIU_PUSLAPIAI.map(p => ({ ...p, b: p.n.map(n => judesioMygtukas(n)) })), ...(K.lankas.length ? [{ ...RUPINTIS, b: K.lankas }] : [])] : [];
   if (drak) K.Tarpas = [judesioMygtukas(0)]; else for (let i = 0; i < K.lankas.length; i += VALDYMAS.lankeTelpa) ps.push({ zenklas: '➕', vardas: 'Daugiau', b: K.lankas.slice(i, i + VALDYMAS.lankeTelpa) });
   const r = [drak, !!kova].join(); if (r !== puslapiuRaktas) { puslapiuRaktas = r; puslapis = 0; } if (puslapis >= ps.length) puslapis = 0;
+  const u = r + puslapis; if (u !== uzrasuRaktas) { uzrasuRaktas = u; rodykUzrasus(true); }
   const visi = [], dek = (b, klase, x, y) => { b.classList.add(klase); b.style.setProperty('--x', x); b.style.setProperty('--y', y); visi.push(b); };
   K.Tarpas.forEach(b => { dek(b, 'pagr', 62, 66); b.addEventListener('pointerdown', e => { laikomas = e.pointerId; }); });
   if (ps[puslapis]) ps[puslapis].b.forEach((b, i) => { const a = (VALDYMAS.pradzia - i * VALDYMAS.zingsnis) * Math.PI / 180; dek(b, 'lanke', 62 - Math.cos(a) * VALDYMAS.lankas, 66 + Math.sin(a) * VALDYMAS.lankas); });

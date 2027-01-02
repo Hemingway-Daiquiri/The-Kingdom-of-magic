@@ -54,6 +54,6 @@ function piesZemelapi() {
 }
 function rodykZemelapi(dt) {
   if (!vyksta) return; if (zemDidelis && (kova || pramoga || keliauja || pokalbis || klausiame || treniruote)) didinkZemelapi(false);
-  const slepti = !!(kova && kova.tipas === 'm'); if ($('zemelapis').hidden !== slepti) $('zemelapis').hidden = slepti; if (slepti || (zemLaukia -= dt) > 0) return; zemLaukia = ZEMELAPIS.kasKiek; piesZemelapi();
+  const slepti = !!(kova && (kova.tipas === 'm' || arTelefonas() && kova.tipas !== 'k')); if ($('zemelapis').hidden !== slepti) $('zemelapis').hidden = slepti; if (slepti || (zemLaukia -= dt) > 0) return; zemLaukia = ZEMELAPIS.kasKiek; piesZemelapi();
 }
 function didinkZemelapi(ar = !zemDidelis) { if (ar && (kova || pokalbis || klausiame || treniruote)) return; zemDidelis = ar; $('zemelapis').classList.toggle('didelis2', ar); zemLaukia = 0; piesZemelapi(); }
