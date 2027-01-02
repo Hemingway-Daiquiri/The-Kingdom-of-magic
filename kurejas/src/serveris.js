@@ -23,7 +23,7 @@ const LENTELES = [
   'CREATE TABLE IF NOT EXISTS bandymai (adresas TEXT NOT NULL, laikas INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS uzrasymai (diena TEXT PRIMARY KEY, kiek INTEGER NOT NULL)',
 ];
-let lentelesYra;
+let lentelesYra = false;   // tik ženklas: užklausos neturi laukti viena kitos darbo
 
 const atsakyk = (duomenys, status = 200, antrastes = {}) =>
   Response.json(duomenys, { status, headers: { 'Cache-Control': 'no-store', ...antrastes } });
@@ -124,8 +124,10 @@ async function api(req, env) {
   if ((env.CREATOR_PASSWORD || '').length < MAZ_SLAPTAZODIS) return klaida(`Programėlė dar neparuošta: reikia bent ${MAZ_SLAPTAZODIS} ženklų slaptažodžio.`, 503);
   if (req.method !== 'GET' && req.headers.get('Origin') !== new URL(req.url).origin) return klaida('Neleidžiama.', 403);
 
-  lentelesYra ??= env.DB.batch(LENTELES.map(l => env.DB.prepare(l))).catch(e => { lentelesYra = undefined; throw e; });
-  await lentelesYra;
+  if (!lentelesYra) {
+    await env.DB.batch(LENTELES.map(l => env.DB.prepare(l)));
+    lentelesYra = true;
+  }
 
   if (ka === 'POST /api/prisijungti') return prisijungti(req, env);
   if (!await prisijunges(req, env)) return klaida('Reikia prisijungti.', 401);
