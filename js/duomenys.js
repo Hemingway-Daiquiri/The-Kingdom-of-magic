@@ -24,11 +24,16 @@ const SKAICIAI = {
   kiskioRadinys: 3,           // kiek ledo kristalų iškasa sniego kiškis
   kiskioPoilsis: 20,          // kiek sekundžių kiškis ilsisi po paieškų
   milzinoGyvybes: 10,         // milžinas turi 10 gyvybių, reikia 10 smūgių
+  ugniesMilzinoGyvybes: 14,   // ugnies milžinas labai stiprus, todėl turi daugiau gyvybių
+  ugniesSmugisKas: 5,         // kas kiek sekundžių ugnies milžinas pakelia kumštį
+  ugniesTaikymasis: 1.7,      // kiek sekundžių turime pabėgti iš raudono rato
+  ugniesSmugioPlotis: 2.3,    // kokio didumo raudonas ratas
+  ugniesSmugioBauda: 0.12,    // kiek muzikos jėgos atima pataikęs kumštis
   smugiuPerKarta: 4,          // po tiek smūgių milžinas atsipeikėja ir vėl reikia groti
   milzinasUzburtas: 8,        // kiek sekundžių milžinas būna užburtas
   derliausUogos: 12,          // kiek papildomų uogų užauga ten, kur žemė pasiėmė milžiną
   derliausDidumas: 2,         // kiek uogų gauname iš vieno krūmelio, kai derlius pagerėja
-  bugnamsReikia: 3,           // kiek rąstų ir kiek lapų reikia būgnams
+  bugnamsReikia: 3,           // kiek kiekvienos dalies reikia savo instrumentui pasidaryti
   muzikosPradzia: 0.5,        // kiek muzikos jėgos turime pradžioje (1 = laimėjome)
   natosJega: 0.1,             // kiek jėgos prideda pataikyta nata
   natosBauda: 0.05,           // kiek jėgos atima praleista nata

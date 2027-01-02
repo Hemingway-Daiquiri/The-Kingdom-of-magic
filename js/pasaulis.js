@@ -10,10 +10,10 @@ scena.add(dangausSviesa, saule, saule.target);
 if (piesejas) { piesejas.shadowMap.enabled = true; piesejas.setPixelRatio(Math.min(devicePixelRatio, 2)); }
 
 const ARENOS = { d: { x: 30, z: 24 }, l: { x: -30, z: 24 } };
-const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė augalų karalystėje
+const MILZINO_VIETA = { x: 0, z: -36 }; // milžino aikštė kiekvienoje karalystėje
 const KARALIENES_VIETA = { x: 0, z: 43, r: 17 }; // karalienės sostas
 const RAGANU_VIETA = { x: 0, z: 13 }; // čia kovojame su raganomis
-const kovosVieta = t => t === 'r' || t === 't' ? RAGANU_VIETA : t === 'k' ? KARALIENES_VIETA : ARENOS[t];
+const kovosVieta = t => t === 'r' || t === 't' ? RAGANU_VIETA : t === 'k' ? KARALIENES_VIETA : t === 'm' ? MILZINO_VIETA : ARENOS[t];
 const pasaulis = { augmenija: [], aikstes: [...Object.values(ARENOS), KARALIENES_VIETA], grupe: null, kliutys: [], maistas: [], ratai: {}, kar: null };
 
 function atsitiktinis(s) { return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
@@ -59,7 +59,7 @@ function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
 
 function kurkPasauli(kar) {
   if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
-  pasaulis.aikstes = kar === 'blogis' ? [{ ...RAGANU_VIETA, r: 14 }, { x: 0, z: 42, r: 12 }, BLOGIO_ISEJIMAS] : kar === 'geris' ? [{ x: 0, z: 26, r: 14 }, { x: 0, z: 45, r: 10 }, { x: 0, z: -10, r: 9 }, ...GERIO_VARTAI] : [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, ...(kar === 'augalai' ? [MILZINO_VIETA] : [])];
+  pasaulis.aikstes = kar === 'blogis' ? [{ ...RAGANU_VIETA, r: 14 }, { x: 0, z: 42, r: 12 }, BLOGIO_ISEJIMAS] : kar === 'geris' ? [{ x: 0, z: 26, r: 14 }, { x: 0, z: 45, r: 10 }, { x: 0, z: -10, r: 9 }, ...GERIO_VARTAI] : [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, MILZINO_VIETA];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);

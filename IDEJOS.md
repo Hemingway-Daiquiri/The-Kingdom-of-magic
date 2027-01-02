@@ -140,11 +140,11 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 
 | Karalystė | Spalvos ir vieta | Karalienė | Kareiviai / sargai | Drakonai | Kiti gyviai |
 |---|---|---|---|---|---|
-| ❄️ Ledo | balta, sniegas ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ledo žudikas, sniego kiškis |
-| 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ugnies lapiukas |
-| 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ✅ burbulų vėžliukas |
+| ❄️ Ledo | balta, sniegas ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ledo žudikas, sniego kiškis, ledo milžinas |
+| 🔥 Ugnies | raudona ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ ugnies lapiukas, ugnies milžinas |
+| 🌊 Vandens | vanduo ✅ | ✅ yra | ✅ yra | 🔎 kareiviai patys yra pusiau drakonai | ✅ burbulų vėžliukas, vandens milžinas |
 | 🌿 Gamtos (augalų) | žalia, sala su daug medžių ✅ | ✅ yra | ✅ yra | ✅ yra | ✅ žemės milžinas |
-| 💨 Vėjo | 💡 sala virš debesų, vėjo malūnai | ✅ karalius iš debesų | ✅ debesys, ant kurių sėdi vėjo žiogai | ✅ vietoj drakonų – dideli vėjo paukščiai | ✅ permatoma boružėlė, mėlynas arklys |
+| 💨 Vėjo | 💡 sala virš debesų, vėjo malūnai | ✅ karalius iš debesų | ✅ debesys, ant kurių sėdi vėjo žiogai | ✅ vietoj drakonų – dideli vėjo paukščiai | ✅ permatoma boružėlė, mėlynas arklys, vėjo milžinas |
 | ☀️ Gėrio | 💡 žydintis sodas, šviesi pilis, vaivorykštė. ✅ Čia prasideda žaidimas | karalius ✅ | vartus saugo gerosios burtininkės ✅ | 💡 čia gyvena visų karalysčių drakonai | ❓ |
 | 🌑 Blogio | ❓ | tamsos karalius ✅ | vartus saugo piktosios raganos ✅ | ❓ | ❓ |
 
@@ -161,6 +161,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Karalienės kareiviai | ✅ Labai aukšti. Keistos kepurės, žieminiai paltai, ilgi aukšti batai, skydas su snaige | ❓ |
 | **Ledo žudikas** (gyvūnėlis) | ✅ Apvalus, mėlynas, su didele dantyta burna ir ledo ragiukais | ✅ Valgo ledą. Kai suvalgo daug, 🔎 spjaudosi ledu ir sustingdo priešus |
 | **Sniego kiškis** (gyvūnėlis) | ✅ Iš sniego | ✅ Pasislepia sniege: atrodo kaip ant žemės ištiškęs sniegas. Labai gerai užuodžia, ✅ padeda kaip šuo |
+| **Ledo milžinas** | ✅ Baltas, ledo kristalų karūna ir ausys, morkos nosis, po tris ledo pirštus. Kristalai ant krūtinės, rankų ir prie kojų | ✅ Groja balta elektrine gitara, truputį apaugusia mėlynais kristalais. Nugalimas **elektriniu pianinu** |
 
 ### 🔥 Ugnies karalystė
 
@@ -172,6 +173,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Ugnies karalienė | 💡 Raudona suknia, liepsnų karūna, skeptras, ugnikalnių sostas | ✅ Kaip ledo karalienė |
 | Karalienės sargai | ✅ Kaip ledo kareiviai, tik ugniniai. 💡 Ant skydo – liepsna | ❓ |
 | **Ugnies lapiukas** (draugas) | ✅ Oranžinis, su liepsnų uodega | ✅ Pasislėpęs atrodo kaip lauželis. Šoka per liepsnų ratą ir pralinksmina drakoną, kovoje padega priešams kojas |
+| **Ugnies milžinas** | ✅ Juodas, pro kūną šviečia ugnis, liepsnos ant galvos ir pečių, liepsnų rankos ir kojos, varvanti barzda | ✅ Labai stiprus, groja trimitu ir gali mušti. Nugalimas **elektrine gitara** |
 
 ### 🌊 Vandens karalystė
 
@@ -181,6 +183,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Vandens karalienė | ✅ Kaip kareiviai, tik didesnė ir su dantimis | ❓ |
 | Karalienės sargai | ✅ Žuvys su drakono sparnais | ✅ Saugo karalienę |
 | **Burbulų vėžliukas** (draugas) | ✅ Žalias, ant kiauto auga koralai | ✅ Pasislėpęs atrodo kaip akmenėlis. Panėręs parneša 3 žuvis, kovoje apgaubia saugančiu burbulu ir grąžina 2 širdeles |
+| **Vandens milžinas** | ✅ Žydras, vientisas, be kaklo, ilgi tamsiai mėlyni plaukai, rankos kaip irklai | ✅ Groja permatomu būgnu iš vandens. Nugalimas 🔎 **vandens pianinu** (vaikai sakė „turbūt“) |
 
 ### 🌿 Gamtos karalystė
 
@@ -202,6 +205,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 | Karaliaus sargai | ✅ Debesys, ant kurių sėdi vėjo žiogai | ✅ Saugo karalių |
 | **Boružėlė** (gyvūnėlis) | ✅ Permatoma | ✅ Išsirita iš kiaušinio. 💡 Atneša laimės, kovoje padaro mus nematomus |
 | **Arklys** | ✅ Mėlynas, žydrais plaukais | ✅ Neišsirita iš kiaušinio. 💡 Ganosi pievoje, susidraugavus galima joti |
+| **Vėjo milžinas** | ✅ Visas iš debesų kamuolių su sūkuriais, debesų plaukai | ✅ Groja gitara iš vėjo. Nugalimas **būgnu** |
 
 #### Kaip nugalėti milžiną su gitara ✅
 
@@ -224,6 +228,15 @@ Ką parinkome patys 💡
 
 ---
 
+#### Kiti milžinai
+
+- ✅ Kiekvienoje karalystėje yra po milžiną. Ugnies, ledo, vandens ir vėjo milžinai atrodo kaip vaikų piešiniuose.
+- ✅ Kiekvieną nugali kitas instrumentas: ugnies – elektrinė gitara, ledo – elektrinis pianinas, vandens – vandens pianinas, vėjo – būgnas.
+- 💡 Instrumentą pasidarome iš 3 + 3 dalių: ugnies – medis ir žaibai, ledo – ledo klavišai ir žaibai, vandens – lašai ir kriauklės, vėjo – debesys ir plunksnos.
+- 💡 Ugnies milžinas turi 14 gyvybių (kiti po 10) ir kas kelias sekundes trenkia kumščiu: reikia pabėgti iš raudono rato.
+- 💡 Nugalėtą milžiną pasiima žemė, jūra arba dangus, o jo vietoje išdygsta ugnies gėlės, ledo kristalai, koralai arba debesų gėlės ir daugiau maisto.
+- ❓ Ar kitų karalysčių milžinai irgi turi virsti mažais draugais, kaip milžiniukas?
+
 ## 5. Taisyklės
 
 - ✅ **Slėpimasis.** Visi mistiniai gyvūnai panašūs į savo aplinką. Priešai jų nemato, o jie gali prisėlinti.
@@ -236,6 +249,7 @@ Ką parinkome patys 💡
 | Kas | Kiek |
 |---|---|
 | Milžino su gitara gyvybės | 10 ✅ |
+| Ugnies milžino gyvybės | 💡 14 |
 | Vienas smūgis atima | 1 gyvybę ✅ |
 | Drakono judesių | 12 ✅ |
 | Visa kita | ❓ parinksime kurdami |
@@ -295,6 +309,7 @@ Ką parinkome patys 💡
 | **V5.1. Tamsos karalius** (padaryta) | Draugystės pokalbis, kova, jei karalius nesutinka, ir taikos šventė | išbandyti |
 | **V6. Sunkumas, nauda ir jojimas** (padaryta) | Skridimas ant drakonų, lapė, alpaka, ryklys, kolibris, povandeninė karalystė | išbandyti |
 | **V7. Tikroviška grafika** (padaryta) | ✅ Visos karalystės perpieštos tikroviškai: ledo, ugnies, vandens, augalų, vėjo, Gėrio ir Blogio – gamta, pilys, lyderiai, drakonai, karalienės, sargai ir gyvūnai. |
+| **V8. Milžinai visose karalystėse** (padaryta) | Ugnies, ledo, vandens ir vėjo milžinai pagal piešinius, kiekvienam – kitas instrumentas | išbandyti |
 
 ---
 
@@ -506,3 +521,17 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > kai baigsi pahosting ant netlify per githubą
 
 (Padaryta: ✅ tikroviškai perpieštos visos karalystės, ne tik ledo. 💡 Gėrio ir Blogio karalystes perpiešti kartu, veikėjų drabužių spalvas, pelekus, ragus ir gėles ant drakonų, skydų ženklus ir karalių rūbus parinko Claude. Išliko tai, ką sugalvojo vaikai: lapų kepurė ir žolės stiebas su pjūklu, balta beretė, labai ilgi plaukai ir teptukas, persišviečiantys vandens gyventojai, karalienė iš žemių ir augalų, debesų karalius.)
+
+### Trisdešimt šeštas įrašas: milžinai kitoms karalystėms
+
+> reikia papildomų veikėjų, nes turime vieną milžiną, tai reikia kitom karalystėm po milžiną.
+
+> The Kingdom of Magic trečias skyrius. Merginai Tai šitas ugnies merginas jisai nu bus bus nu jisai galės groti irgi su trimitu. Tada bus ir jisai bus labai stiprus. Dar jis galės mušti. Bet bet su juo reikia nugalėti taip. Irgi reikės jam groti, bet reikės groti su elektrine gitara. Gerai, dabar bus ledo merginas. Ledo merginas gros elektrine gitara. Jinai atrodys taip. Jinai bus balta elektrinė gitara ir bus truputį apaugus šitais kristaliukais mėlynais. Tada bus šitas vandens merginas, kuris gros su am gros su su kažkokiu tai bus gal bugnu. Bugnas bus kaip iš vandens padarytas ir bus toks permatomas truputį. Tada bus dar vėjo merginas. Jis bus visas visas iš debesų ir jo instrumentas bus iš vėjo. Tai bus jo instrumentas bus gitara. Jį galima nugalėti su am bugnu. Tai o vandens merginą galima nugalėti su am su turbūt bus koksai gal pianinu. Jis bus vandens pianinas tipo. Ir bus o šita, ką dar nepaminėjau. Am nu tai gerai, viskas tada.
+
+(Kartu atsiųsti keturi piešiniai. „Merginas“ – tai milžinas, taip išgirdo užrašymo programa.)
+
+Į klausimą, kuo nugalimas ledo milžinas:
+
+> elektriniu pianinu
+
+(Padaryta: ✅ keturi milžinai pagal piešinius, jų instrumentai ir instrumentai jiems nugalėti. Kas pažymėta 💡 skyrelyje „Kiti milžinai“, parinko Claude.)

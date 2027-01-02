@@ -25,12 +25,12 @@ function piesDaiktus(t, P, e, matosi) { // medžiai, akmenys, pilaitė ir kovų 
   for (const k of pasaulis.kliutys) if (k.r > .3 && matosi(k, 2) && !(pilaite && Math.hypot(k.x - V.x, k.z - V.z) < 18)) { t.beginPath(); t.arc(...P(k.x, k.z), Math.max(1.3, Math.min(2.6, k.r) * e), 0, 7); t.fill(); } t.globalAlpha = 1;
   const ratas = (q, sp, r, l, nuo = 0, iki = 6.2832) => { if (!matosi(q, r)) return; const [x, y] = P(q.x, q.z); t.lineWidth = l * tk + 1; t.strokeStyle = sp; t.fillStyle = 'rgba(255,255,255,.3)'; t.beginPath(); t.arc(x, y, r * e, 0, 7); t.fill(); t.beginPath(); t.arc(x, y, r * e, nuo, iki); t.stroke(); };
   if (pilaite) { const a = (zemDidelis ? 0 : kameraKampas) + 1.571; ratas(V, s.spalva, PILAITE.spindulys, 5, a + .5, a - .5 + 6.283); }
-  if (arKaralyste(pasaulis.kar)) { ratas(ARENOS.d, '#e2482d', SKAICIAI.arenosDydis, 2.5); ratas(ARENOS.l, '#3a6fd0', SKAICIAI.arenosDydis, 2.5); } if (pasaulis.kar === 'augalai') ratas(MILZINO_VIETA, '#7a5232', SKAICIAI.arenosDydis, 2.5);
+  if (arKaralyste(pasaulis.kar)) { ratas(ARENOS.d, '#e2482d', SKAICIAI.arenosDydis, 2.5); ratas(ARENOS.l, '#3a6fd0', SKAICIAI.arenosDydis, 2.5); } if (arYraMilzinas(pasaulis.kar)) ratas(MILZINO_VIETA, '#7a5232', SKAICIAI.arenosDydis, 2.5);
 }
 
 function zemelapioVietos() { // [vieta, ženklas, pavadinimas]
   const v = [], K = pasaulis.kar; for (const g of vartai) v.push([g, arAtrakinta(g.k) ? KARALYSTES[g.k].zenklas : '🔒', KARALYSTES[g.k].vardas]);
-  if (arKaralyste(K)) { v.push([KARALIENES_VIETA, '👑', kn('Karalienė')], [ARENOS.d, '🐉', 'Drakonų kova'], [ARENOS.l, '⚔️', 'Lyderių kova']); if (K === 'augalai') v.push([MILZINO_VIETA, '🎸', 'Milžinas']); if (gauk('blogis').taika) v.push([LENTA, '📜', 'Užduotėlės']); }
+  if (arKaralyste(K)) { v.push([KARALIENES_VIETA, '👑', kn('Karalienė')], [ARENOS.d, '🐉', 'Drakonų kova'], [ARENOS.l, '⚔️', 'Lyderių kova']); v.push([MILZINO_VIETA, MILZINAI[K].zenklas, 'Milžinas']); if (gauk('blogis').taika) v.push([LENTA, '📜', 'Užduotėlės']); }
   if (K === 'geris') { v.push([GERIO_KARALIUS, '👑', 'Karalius']); if (issaugota.geris < 2) v.push([BURTININKIU_VIETA, '🌟', 'Burtininkės']); }
   if (K === 'blogis') v.push(pas.atverti ? [KARALIAUS_VIETA, '👑', 'Karalius'] : [RAGANU_VIETA, '🧙‍♀️', 'Raganos']); return v;
 }

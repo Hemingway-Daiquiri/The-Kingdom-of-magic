@@ -80,7 +80,7 @@ function rodykJuosta(kas, x, y, z, gyv, maks) {
   j.yra.material.color.setHex(f > .6 ? 0x3bc45a : f > .3 ? 0xffb52e : 0xe2482d); j.g.position.set(x, y, z); j.g.quaternion.copy(kamera.quaternion); j.g.scale.setScalar(Math.max(.75, Math.min(1.8, j.g.position.distanceTo(kamera.position) / 17)) * (maks > 16 ? 1.5 : 1)); j.rodo = laikas;
 }
 function rodykGyvybes() {
-  if (kova && kova.tipas === 'm') { if (milzinas && milzinas.yra) rodykJuosta(milzinas, MILZINO_VIETA.x, aukstis(MILZINO_VIETA.x, MILZINO_VIETA.z) + 9.6, MILZINO_VIETA.z, milzinas.gyv, SKAICIAI.milzinoGyvybes); }
+  if (kova && kova.tipas === 'm') { if (milzinas && milzinas.yra) rodykJuosta(milzinas, MILZINO_VIETA.x, aukstis(MILZINO_VIETA.x, MILZINO_VIETA.z) + MZ().aukstis, MILZINO_VIETA.z, milzinas.gyv, MZ().gyvybes()); }
   else for (const p of gyviPriesai()) rodykJuosta(p, p.x, aukstis(p.x, p.z) + (p.aukstai || 0) + (p.karalius ? 6.4 : kova.tipas === 'r' ? 4.2 : kova.tipas === 'd' ? 3.9 : 3.7), p.z, p.gyv, p.maks);
   for (const [k, j] of juostos) if (j.rodo !== laikas) { scena.remove(j.g); j.g.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); juostos.delete(k); }
 }

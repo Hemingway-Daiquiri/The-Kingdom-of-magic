@@ -13,6 +13,12 @@ const DERINIAI = [['istrizas', 'atgalinis', 'kirtis'], ['durys', 'atgalinis', 's
 // ----- Žmogaus judesiai -----
 // K – kūnas, KP – kūno poslinkis, G – galva, R0/A0/W – kardo ranka, alkūnė, riešas, R1/A1 – skydo ranka, L0/L1 – kojos, N0/N1 – keliai, suk – apsisukimas
 const STOVI = { K: [.06, -.28, 0], KP: [0, -.05, 0], G: [.02, .25, 0], R0: [-.45, 0, -.18], A0: [-1.05, 0, 0], W: [.55, 0, 0], R1: [-.75, 0, -.05], A1: [-1.15, 0, 0], L0: [.28, 0, -.06], N0: [.3, 0, 0], L1: [-.38, 0, .06], N1: [.42, 0, 0], suk: 0 };
+// Kaip stovime su instrumentu rankose
+const GROJA = {
+  gitara: { R0: [-.5, 0, .45], A0: [-1.2, 0, 0], R1: [-.75, 0, .5], A1: [-.95, 0, 0], K: [.02, 0, 0], G: [.12, 0, 0] },
+  pianinas: { R0: [-.48, 0, .05], A0: [-.42, 0, 0], W: [0, 0, 0], R1: [-.48, 0, -.05], A1: [-.42, 0, 0], K: [.05, 0, 0], G: [.18, 0, 0] },
+  bugnas: { R0: [-.5, 0, .1], A0: [-.75, 0, 0], R1: [-.5, 0, -.1], A1: [-.75, 0, 0], K: [.04, 0, 0], G: [.1, 0, 0] }
+};
 const ISPUOLIS = { L0: [.6, 0, -.05], N0: [.25, 0, 0], L1: [-.85, 0, .05], N1: [.75, 0, 0] }; // žingsnis į priekį
 const ZMOGAUS = {
   kirtis: { iki: .6, k: [[.2, { K: [-.18, -.3, 0], R0: [-2.75, 0, -.1], A0: [-.7, 0, 0], W: [-.2, 0, 0], R1: [-.9, 0, .2] }], [.4, { ...ISPUOLIS, K: [.34, .22, 0], KP: [0, -.14, .32], R0: [-1.05, 0, .1], A0: [-.1, 0, 0], W: [1, 0, 0], R1: [.3, 0, .25] }], [.62, { ...ISPUOLIS, K: [.42, .3, 0], KP: [0, -.17, .34], R0: [-.35, 0, .2], A0: [-.1, 0, 0], W: [.8, 0, 0], R1: [.4, 0, .3] }]] },
@@ -24,7 +30,9 @@ const ZMOGAUS = {
   spyris: { iki: .52, k: [[.22, { K: [-.05, -.3, 0], L0: [-1.2, 0, 0], N0: [1.9, 0, 0], L1: [0, 0, 0], N1: [.25, 0, 0], R1: [-1, 0, .2] }], [.4, { K: [-.38, .25, 0], KP: [0, .02, .22], L0: [-1.62, 0, 0], N0: [.05, 0, 0], L1: [.35, 0, 0], N1: [.1, 0, 0], R0: [.2, 0, -.9], A0: [-.7, 0, 0], R1: [-.5, 0, .7] }], [.62, { K: [-.15, .1, 0], KP: [0, 0, .2], L0: [-1, 0, 0], N0: [1.4, 0, 0], L1: [.1, 0, 0], R1: [-.8, 0, .3] }]] },
   suolis: { iki: .72, k: [[.15, { K: [.3, 0, 0], KP: [0, -.38, 0], L0: [-.9, 0, 0], N0: [1.7, 0, 0], L1: [-.9, 0, 0], N1: [1.7, 0, 0], R0: [.5, 0, -.2] }], [.34, { K: [-.3, 0, 0], KP: [0, .95, .3], L0: [.5, 0, 0], N0: [1.2, 0, 0], L1: [-.5, 0, 0], N1: [1.2, 0, 0], R0: [-2.9, 0, 0], A0: [-.6, 0, 0], W: [-.2, 0, 0], R1: [-2.2, 0, -.2] }], [.5, { ...ISPUOLIS, K: [.5, .1, 0], KP: [0, -.28, .6], N1: [1.2, 0, 0], L1: [-1.2, 0, 0], R0: [-.8, 0, .1], A0: [-.05, 0, 0], W: [.9, 0, 0], R1: [-.5, 0, .2] }], [.72, { ...ISPUOLIS, K: [.5, .1, 0], KP: [0, -.28, .6], N1: [1.2, 0, 0], L1: [-1.2, 0, 0], R0: [-.6, 0, .1], A0: [-.05, 0, 0], W: [.8, 0, 0] }]] },
   meta: { iki: .55, ramus: 1, k: [[.25, { K: [-.15, .5, 0], R1: [-2.6, 0, .3], A1: [-1, 0, 0], R0: [-.2, 0, -.2] }], [.45, { K: [.25, -.35, 0], R1: [-1.3, 0, -.1], A1: [-.1, 0, 0], R0: [.3, 0, -.2], L1: [-.5, 0, 0], N1: [.4, 0, 0] }]] },
-  bugnas: { iki: .36, ramus: 1, k: [[.25, { R0: [-2.1, 0, 0], A0: [-.6, 0, 0], W: [.3, 0, 0], K: [-.05, -.1, 0] }], [.5, { R0: [-1, 0, .1], A0: [-.2, 0, 0], W: [.9, 0, 0], K: [.18, .1, 0] }]] }
+  bugnas: { iki: .36, ramus: 1, k: [[.25, { R0: [-2.1, 0, 0], A0: [-.6, 0, 0], W: [.3, 0, 0], K: [-.05, -.1, 0] }], [.5, { R0: [-1, 0, .1], A0: [-.2, 0, 0], W: [.9, 0, 0], K: [.18, .1, 0] }]] },
+  pianinas: { iki: .4, ramus: 1, k: [[.2, { R0: [-.8, 0, .1], A0: [-.6, 0, 0], R1: [-.42, 0, -.15], A1: [-.3, 0, 0], K: [.02, -.1, 0], G: [.05, 0, 0] }], [.5, { R0: [-.42, 0, .15], A0: [-.3, 0, 0], R1: [-.8, 0, -.1], A1: [-.6, 0, 0], K: [.1, .1, 0], G: [.25, 0, 0] }], [.75, { R0: [-.5, 0, .05], A0: [-.42, 0, 0], R1: [-.42, 0, -.2], A1: [-.3, 0, 0], K: [.08, 0, 0] }]] },
+  gitara: { iki: .36, ramus: 1, k: [[.2, { R0: [-.95, 0, .5], A0: [-1.5, 0, 0], R1: [-.8, 0, .55], A1: [-1, 0, 0], K: [-.12, -.12, 0], G: [-.1, .2, 0] }], [.5, { R0: [-.45, 0, .45], A0: [-1.15, 0, 0], R1: [-.8, 0, .55], A1: [-1, 0, 0], K: [.1, .06, 0], G: [.16, 0, 0] }]] }
 };
 // ----- Keturkojų judesiai (drakonams ir gyvūnams) -----
 // L0–L3 – kojos, N0–N3 – keliai, S – sparnai [pakelti, suglausti į priekį], U – kiek riečiasi uodega, zioja – prasižioja
@@ -127,8 +135,8 @@ function pozaDabar(m, t, baze) { // tarpinė poza tarp dviejų kertinių
   for (const s of ['suk', 'U', 'zioja']) r[s] = (A[1][s] || 0) + ((B[1][s] || 0) - (A[1][s] || 0)) * f; r.S = [0, 1].map(q => ((A[1].S || NULIS)[q]) + ((B[1].S || NULIS)[q] - (A[1].S || NULIS)[q]) * f); return r;
 }
 // v – veikėjas, rinkinys – kaip juda (ZMOGAUS / KETURKOJO), parink – kurį judesį daryti, sp – pėdsako spalva
-function animuokKova(v, o, zmogus, parink, sp, { ruosiasi = 0, ruosiaIki = .6, kovoja = !!kova, sustinges = false, mastas = 1 } = {}) {
-  const u = o.userData, st = v.pz = v.pz && v.pz.o === o ? v.pz : { o, c: {}, w: 0, wk: 0, S: [0, 0], U: 0, laikas }, dt = Math.min(.1, Math.max(0, laikas - st.laikas)), rink = zmogus ? ZMOGAUS : KETURKOJO, baze = zmogus && kovoja ? STOVI : {}; st.laikas = laikas;
+function animuokKova(v, o, zmogus, parink, sp, { ruosiasi = 0, ruosiaIki = .6, kovoja = !!kova, poza, sustinges = false, mastas = 1 } = {}) {
+  const u = o.userData, st = v.pz = v.pz && v.pz.o === o ? v.pz : { o, c: {}, w: 0, wk: 0, S: [0, 0], U: 0, laikas }, dt = Math.min(.1, Math.max(0, laikas - st.laikas)), rink = zmogus ? ZMOGAUS : KETURKOJO, baze = zmogus && kovoja ? poza || STOVI : {}; st.laikas = laikas;
   if (!sustinges) {
     if (ruosiasi > 0 && !(v.vk && v.vk.ruosiasi)) v.vk = { m: parink(true), ruosiasi: true, nuo: laikas };
     if (v.smugis > (st.buvo || 0) + .01) { const pries = v.vk && v.vk.ruosiasi ? v.vk.m : null, m = pries || v.kitas || parink(false); v.kitas = null; v.vk = { m, nuo: laikas - (pries ? rink[m].k[0][0] * rink[m].iki : 0) }; } st.buvo = v.smugis;
@@ -155,8 +163,8 @@ function animuokKova(v, o, zmogus, parink, sp, { ruosiasi = 0, ruosiaIki = .6, k
 
 // Kiekvieną akimirką: visų kovotojų pozos
 function rodykSmugius() {
-  const mus = KARALYSTES[kar].suvis, z = zaidejas, muz = kova && kova.tipas === 'm', gali = !(z.joja || z.varle > 0);
-  if (gali && lyderis.o.visible !== false) animuokKova(lyderis, lyderis.o, true, () => kitasDerinio(lyderis), mus, { kovoja: !!kova && !muz && (z.kas === lyderis || kova.tipas !== 'd') });
+  const mus = KARALYSTES[kar].suvis, z = zaidejas, muz = kova && kova.tipas === 'm', groja = muz && milzinas.faze === 'muzika' && pasaulis.kar !== 'augalai' && GROJA[MZ().mano.poza], gali = !(z.joja || z.varle > 0);
+  if (gali && lyderis.o.visible !== false) animuokKova(lyderis, lyderis.o, true, () => kitasDerinio(lyderis), mus, { kovoja: !!kova && (!muz || !!groja) && (z.kas === lyderis || kova.tipas !== 'd'), poza: groja });
   const P = kar === 'vejas' ? MOKA.paukstis : MOKA.drakonas; if (!z.joja) { const t = animuokKova(drakonas, drakonas.o, false, () => kitoks(drakonas, P), mus); if (t > .46 && drakonas.vk && drakonas.vk.m === 'trenksmas' && !drakonas.vk.trenke) { drakonas.vk.trenke = true; dulkiuRatas(drakonas, 1.2); } }
   if (kova && !muz) for (const p of gyviPriesai()) { if (kova.tipas === 'r') { if (p.smugis > 0 && p.burtu % 2) pridek(p.o.userData.k, 0, (1 - p.smugis) * 6.283); continue; }
     const d = kova.tipas === 'd', stat = p.sustinges > 0 && !p.soka; animuokKova(p, p.o, !d, ruosia => d && ruosia && p.toli ? 'suvis' : kitoks(p, d ? p.o.userData.kojos.length < 4 ? MOKA.paukstis : MOKA.drakonas : p.karalius ? MOKA.karalius : MOKA.priesas), 0xb05cff, { ruosiasi: p.ruosiasi, ruosiaIki: p.karalius ? .9 : p.toli ? .8 : .6, sustinges: stat, kovoja: !p.soka && !(p.pavarges > 0) && !(p.suolis > 0) }); }
