@@ -16,6 +16,9 @@ const VEIDAI = {
 const issigandes = v => ({ ...v, baime: 1, kaktos: .1, akis: v.akis + .2, lupa: v.lupa * .88, sypsena: -1.1, raudonis: v.raudonis * .5 });
 VEIDAI.karalieneBijo = issigandes(VEIDAI.karaliene);
 VEIDAI.burtininke = { ...VEIDAI.karaliene, antakiai: '#8a6a4a', seseliai: '#d8a8d8', rastas: null }; // gerosios burtininkės
+// Debesų karalius: šviesus kaip debesis, geraširdis, panašus į karalienes
+VEIDAI.debesuKaralius = { ...VEIDAI.karaliene, oda: '#f9e6e0', lupos: '#cc7f84', antakiai: '#8fa6d4', akys: ['#3a6cc8', '#c8e6ff'], zandas: 1.12, smakras: 1.1, nosis: 1.08, ilgisN: 1.12, storis: 2, akis: 1.2, lupa: .85, sypsena: 1.5, raudonis: .7, blakstienos: .8, seseliai: '#a9b8ea', kampas: .3, pieva: 1.1, rastas: 'debesis', rastoSp: '#8fb0ec' };
+VEIDAI.debesuKaraliusBijo = issigandes(VEIDAI.debesuKaralius);
 const KAREIVIU_VEIDAI = 6; let kareivioNr = 0;
 const AKIS = [.155, .505, .285, .105]; // akies vieta ir dydis
 
@@ -45,6 +48,7 @@ function pieskRasta(t, v, X, Y, U) {
   const pies = { // kiekvienas piešinukas – apie 1 dydžio, viršūnė į viršų
     snaige: () => { for (let i = 0; i < 6; i++) { t.save(); t.rotate(i * 1.0472); t.beginPath(); t.moveTo(0, 0); t.lineTo(0, -1); for (const q of [.5, .75]) { t.moveTo(-.24, -q - .22); t.lineTo(0, -q); t.lineTo(.24, -q - .22); } t.stroke(); t.restore(); } },
     liepsna: () => { t.beginPath(); t.moveTo(0, -1.25); t.bezierCurveTo(.15, -.6, .75, -.3, .5, .35); t.bezierCurveTo(.35, .8, -.35, .8, -.5, .35); t.bezierCurveTo(-.65, -.05, -.25, -.2, -.25, -.55); t.bezierCurveTo(-.1, -.5, 0, -.8, 0, -1.25); t.fill(); },
+    debesis: () => { t.beginPath(); for (const [x, y, r] of [[-.6, .2, .42], [0, -.15, .6], [.6, .2, .42], [0, .25, .4]]) { t.moveTo(x + r, y); t.arc(x, y, r, 0, 7); } t.fill(); },
     lapas: () => { t.beginPath(); t.moveTo(0, -1.1); t.quadraticCurveTo(.75, -.2, 0, .9); t.quadraticCurveTo(-.75, -.2, 0, -1.1); t.fill(); }
   }[v.rastas];
   t.save(); t.fillStyle = t.strokeStyle = v.rastoSp; t.lineCap = 'round'; t.lineWidth = .17;
@@ -84,7 +88,7 @@ function kurkVeida(galva, vardas, S, x, y, z, { toli, tamsus } = {}) {
   const ap = nulipdyk('akys-' + (tamsus ? 'T' : vardas), () => tamsus ? tikraAkis('#c01020', '#ff7040') : tikraAkis(...v.akys)), [ax, ay, az, ar] = AKIS, a = v.akis, bl = new THREE.MeshStandardMaterial({ color: v.moteris ? 0x1a1210 : 0x2a1c14, roughness: .7 });
   for (const p of DPI) { const e = dekAki(g, ap, ax * p, ay, az, ar, (v.graz ? -.02 : .03) * p); if (tamsus) Object.assign(e.material, { emissive: new THREE.Color(0xff2a10), emissiveIntensity: .45 });
     const lash = new THREE.Mesh(nulipdyk(`blakst-${vardas}${p}`, () => { const T = []; for (let i = 0; i <= 8; i++) { const q = i / 4 - 1, dx = q * .077 * a, dy = (v.moteris ? .0305 : .033) * a * (1 - q * q) + (q > 0 ? q * q * (v.moteris ? .016 : .004) : -q * q * .009), R = ar + .0155; T.push(new THREE.Vector3((ax + dx) * p, ay + dy, az + Math.sqrt(Math.max(.001, R * R - dx * dx - dy * dy)))); } return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T), 14, .0042 * (v.blakstienos || .7), 5); }), bl); g.add(lash);
-    if (v.graz && !toli) { const N = 9, im = new THREE.InstancedMesh(nulipdyk('blakstiena', () => { const c = new THREE.ConeGeometry(.0026, 1, 4); c.translate(0, .5, 0); return c; }), bl, N), D = new THREE.Object3D(), aukstyn = new THREE.Vector3(0, 1, 0), R = ar + .0155; // atskiros blakstienos, į kraštą ilgesnės
+    if (v.blakstienos > 1.5 && v.graz && !toli) { const N = 9, im = new THREE.InstancedMesh(nulipdyk('blakstiena', () => { const c = new THREE.ConeGeometry(.0026, 1, 4); c.translate(0, .5, 0); return c; }), bl, N), D = new THREE.Object3D(), aukstyn = new THREE.Vector3(0, 1, 0), R = ar + .0155; // atskiros blakstienos, į kraštą ilgesnės
       for (let i = 0; i < N; i++) { const q = -.55 + i / (N - 1) * 1.55, dx = q * .077 * a, dy = .0305 * a * (1 - q * q) + (q > 0 ? q * q * .016 : -q * q * .009); D.position.set((ax + dx) * p, ay + dy, az + Math.sqrt(Math.max(.001, R * R - dx * dx - dy * dy))); D.quaternion.setFromUnitVectors(aukstyn, new THREE.Vector3((.1 + q * .75) * p, .75, .65).normalize()); D.scale.set(1, .02 + .016 * Math.max(0, q + .3), 1); D.updateMatrix(); im.setMatrixAt(i, D.matrix); } g.add(im); } }
   if (v.barzdosTipas) { const B = new THREE.Color(v.barzda).getHex(), t = v.barzdosTipas, E = (x, y, z, a, b, c, k = .05) => elips(0, x, y, z, a, b, c, B, k), C = (a, b, r1, r2, k = .03) => kaps(0, a, b, r1, r2, B, k); const bg = nulipdyk('barzda-' + vardas, () => lipdyk([...DPI.flatMap(p => [C([.015 * p, .29, .425], [.1 * p, .262, .375], .026, .024), C([.1 * p, .262, .375], [.15 * p, t === 'usai' ? .16 : .2, .315], .024, t === 'usai' ? .01 : .03)]), ...(t === 'usai' ? [] : [E(0, .07, .29, .125, .085, .125), ...DPI.flatMap(p => [C([.15 * p, .19, .29], [.05 * p, .07, .33], .045, .06), C([.28 * p, .4, .06], [.25 * p, .2, .14], .03, .055), C([.25 * p, .2, .14], [.1 * p, .06, .26], .055, .07)]), ...[-.1, -.05, 0, .05, .1].map(x => C([x, .07, .33 - Math.abs(x) * .4], [x * .6, t === 'ilga' ? -.26 + Math.abs(x) : -.06 + Math.abs(x) * .4, .36 - Math.abs(x) * .5], .05, .018))])], [0], .026));
     const m = new THREE.Mesh(bg, tikra('kailis', { vertexColors: true, spalva: sp, t: 1.9, n: .8, a: 1, roughness: .75 })); m.castShadow = true; g.add(m); }

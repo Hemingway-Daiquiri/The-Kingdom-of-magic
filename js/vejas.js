@@ -31,13 +31,17 @@ function kurkVejoPauksti() {
 
 // Karalius, padarytas iš debesų
 function kurkDebesuKaraliu() {
-  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), d1 = medziaga(0xffffff), d2 = medziaga(0xd9e6fb), d3 = medziaga(0xb4c9f2), auk = medziaga(0xffc933, { emissive: 0x4a3000 }), ak = medziaga(0x2b4a8a), roz = medziaga(0xffc2d4);
+  const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), d1 = medziaga(0xffffff), d2 = medziaga(0xd9e6fb), d3 = medziaga(0xb4c9f2), auk = medziaga(0xffc933, { emissive: 0x4a3000 });
   debesis(k, d3, [[-.9, .5, .1, .62], [.9, .5, .1, .62], [0, .45, .7, .62], [0, .5, -.7, .7]]); debesis(k, d2, [[-.55, .95, .35, .62], [.55, .95, .35, .62], [0, 1.1, -.3, .85]]); debesis(k, d1, [[0, 1.6, .15, .78], [-.5, 1.75, 0, .5], [.5, 1.75, 0, .5], [0, 2.2, 0, .6]]);
-  const galva = sanaris(k, 0, 3, .1); dalis(galva, 'rut', d1, 0, 0, 0, .58, .55, .52); debesis(galva, d2, [[-.3, -.42, .3, .26], [.3, -.42, .3, .26], [0, -.5, .38, .32], [0, -.78, .34, .22], [-.24, -.16, .5, .16], [.24, -.16, .5, .16]]); // debesų barzda ir ūsai
-  for (const p of [-1, 1]) { dalis(galva, 'rut', ak, .2 * p, .1, .47, .08, .1, .06); dalis(galva, 'rut', d2, .21 * p, .28, .46, .15, .06, .08, 0, 0, -.2 * p); dalis(galva, 'rut', roz, .36 * p, -.06, .41, .09); } dalis(galva, 'rut', roz, 0, -.03, .55, .09);
-  dalis(galva, 'cil', auk, 0, .45, 0, .44, .16, .44); for (let i = 0; i < 7; i++) { const a = i * .8976; dalis(galva, 'kug', auk, Math.sin(a) * .4, .7, Math.cos(a) * .4, .1, .4, .1); dalis(galva, 'rut', d1, Math.sin(a) * .4, .92, Math.cos(a) * .4, .1); }
+  const galva = sanaris(k, 0, 3, .1); debesis(galva, d1, [[0, .1, -.28, .5], [-.5, .2, -.06, .2], [.5, .2, -.06, .2], [-.54, -.08, -.02, .2], [.54, -.08, -.02, .2], [-.5, -.34, .06, .21], [.5, -.34, .06, .21]]); // debesų plaukai, o veidas uždedamas kurkDebesuValdova
+  debesis(galva, d2, [[-.36, -.56, .2, .22], [.36, -.56, .2, .22], [-.17, -.7, .36, .2], [.17, -.7, .36, .2], [0, -.76, .4, .22], [0, -1, .36, .17], [-.1, -.3, .57, .07], [.1, -.3, .57, .07], [-.21, -.315, .52, .065], [.21, -.315, .52, .065], [-.3, -.35, .46, .05], [.3, -.35, .46, .05]]); // barzda ir ūsai
+  dalis(galva, 'cil', auk, 0, .47, -.06, .52, .16, .54); for (let i = 0; i < 7; i++) { const a = i * .8976; dalis(galva, 'kug', auk, Math.sin(a) * .47, .72, -.06 + Math.cos(a) * .48, .1, .4, .1); dalis(galva, 'rut', d1, Math.sin(a) * .47, .94, -.06 + Math.cos(a) * .48, .1); }
   const rankos = [-1, 1].map(p => { const r = sanaris(k, .8 * p, 2, .15); debesis(r, d2, [[.15 * p, -.15, .1, .32], [.28 * p, -.45, .25, .27]]); dalis(r, 'rut', d1, .34 * p, -.75, .42, .24); return r; });
   const nuo = rankos[0].children.length; dalis(rankos[0], 'cil', auk, -.36, -.4, .5, .05, 2.3, .05); dalis(rankos[0], new THREE.TorusGeometry(1, .22, 6, 18, 5), d3, -.36, .95, .5, .3); g.userData = { k, galva, rankos, plastaka: [.34, -.75, .42], skeptras: skeptroSanaris(rankos[0], nuo, [-.34, -.75, .42]) }; return g;
+}
+function kurkDebesuValdova() { // debesų kūnas ir toks pat tikroviškas veidas kaip karalienių
+  const g = sulipdyk(kurkDebesuKaraliu(), 'debesuKaralius', { rastas: 'debesis', lastele: .05, minksta: .4 }), u = g.userData;
+  u.veidai = ['debesuKaralius', 'debesuKaraliusBijo'].map(v => kurkVeida(u.galva, v, 1.35, 0, -.68, .02)); u.veidai[1].visible = false; return g;
 }
 // Sargas: debesis, ant kurio sėdi vėjo žiogas
 function kurkZioga() {

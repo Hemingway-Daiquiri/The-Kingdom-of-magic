@@ -12,7 +12,7 @@ function veidas(g, y, z, oda, akiu, d = 1) { dalis(g, 'rut', oda, 0, y, z, .42 *
 
 function kurkKaraliene(kar) {
   const g = new THREE.Group(), k = sanaris(g, 0, 0, 0), ak = medziaga(0x14202c), auksas = medziaga(0xffc933, { emissive: 0x4a3000 });
-  if (kar === 'vejas') return sulipdyk(kurkDebesuKaraliu(), 'debesuKaralius', { rastas: 'debesis', lastele: .06, minksta: .4 }); if (grazu(kar) && kar !== 'vanduo') return kurkTikraKaraliene(kar);
+  if (kar === 'vejas') return kurkDebesuValdova(); if (grazu(kar) && kar !== 'vanduo') return kurkTikraKaraliene(kar);
   if (kar === 'vanduo') { const v = kurkVandensKareivi(true); g.add(v); g.userData = { k: v.userData.k, galva: v.userData.galva, vanduo: v }; return g; }
   if (kar === 'augalai') { // visa iš žemių ir augalų
     const zem = medziaga(0x7a5232), l1 = medziaga(0x3b9440), l2 = medziaga(0x74c24a), zied = [0xff7fb8, 0xffd93b, 0xffffff, 0xff9a4a].map(c => medziaga(c));
