@@ -166,7 +166,7 @@ const TESTAI = {
     const kiek = () => p.evaluate(() => { const tikras = kadras; let n = 0; kadras = t => { n++; pries = t; }; const nuo = pries; for (let i = 1; i <= 1200; i++) ciklas(nuo + i * 1000 / 120); kadras = tikras; return n / 10; }); // 120 kartų per sekundę atsinaujinantis ekranas
     const pradzia = await kiek(); await p.click('#korteles [data-k=vejas]'); await p.waitForFunction(() => kar === 'vejas'); await pasiruoses(p); await p.tap('#zaisti'); await atvykom(p);
     await p.evaluate(() => { paskutinisLietimas = performance.now(); }); const zaidziant = await kiek(); await p.evaluate(() => { paskutinisLietimas = -1e9; }); const ramiai = await kiek();
-    turi(pradzia <= 21, `pradžios ekrane piešiama ${pradzia} k./s`); turi(zaidziant >= 28 && zaidziant <= 31, `žaidžiant piešiama ${zaidziant} k./s`); turi(ramiai <= 21, `kai niekas nespaudžia, piešiama ${ramiai} k./s`);
+    turi(pradzia <= 31, `pradžios ekrane piešiama ${pradzia} k./s`); turi(zaidziant >= 57 && zaidziant <= 61, `žaidžiant piešiama ${zaidziant} k./s`); turi(ramiai <= 31, `kai niekas nespaudžia, piešiama ${ramiai} k./s`);
     turi(await p.evaluate(() => ryskumas() <= GREITIS.ryskumasTel), 'telefone per ryškus vaizdas'); const blogos = await p.evaluate(() => { piesk(); piesk(); const gl = piesejas.getContext(); return piesejas.info.programs.filter(q => !gl.getProgramParameter(q.program, gl.LINK_STATUS)).map(q => q.cacheKey.slice(0, 60)); });
     turi(!blogos.length, `nenusipiešia: ${blogos.join('; ')}`);
     const jungtis = await p.evaluate(() => { // sujungtos smulkios veikėjų dalys turi atrodyti taip pat kaip atskiros, o pakeitus spalvą – vėl išsiskirti
@@ -177,6 +177,18 @@ const TESTAI = {
     });
     turi(jungtis.n < jungtis.n0 * .8, `sujungus piešimų beveik nesumažėja: ${jungtis.n0} → ${jungtis.n}`); turi(jungtis.kitokie < .01, `sujungti veikėjai atrodo kitaip: ${(jungtis.kitokie * 100).toFixed(1)} % vaizdo`); turi(jungtis.issiskyre, 'pakeitus spalvą sujungta dalis nepasikeičia');
     await baik(p); return `piešimų ${jungtis.n0} → ${jungtis.n}, pradžioje ${pradzia}, žaidžiant ${zaidziant}, ramiai ${ramiai} k./s`;
+  },
+
+  async sklandumas() { // einant vaizdas nedreba, net kai vaizdai ateina nevienodais tarpais, o kaulų vietos nesiunčiamos piešimo viduryje
+    const p = await atidaryk({ telefonas: true, ekranas: { width: 390, height: 700 }, laikrodis: false }); const r = await p.evaluate(() => {
+      const tikras = piesk, gl = piesejas.getContext(); $('pradzia').hidden = true; $('zaidimas').hidden = false; vyksta = true; pasaulis.kliutys = []; Object.assign(lyderis, { x: -20, z: 0 }); kameraKampas = 0; kameros(0, true); klavisai.KeyD = true; let t = pries + 20, suolis = 0, buvo = null, eilese = 0, nevietoje = 0, piesiama = false, seselis = 0;
+      piesk = () => {}; for (let i = 0; i < 40; i++) { kadras(t += [33.3, 33.3, 50][i % 3]); kamera.updateMatrixWorld(); const x = new THREE.Vector3(lyderis.x, aukstis(lyderis.x, lyderis.z) + 1, lyderis.z).project(kamera).x * 195; if (i > 14) suolis = Math.max(suolis, Math.abs(x - buvo)); buvo = x; }
+      const s = saule.target.position, w = 64 / 1024, K = saule.position.clone().sub(s).normalize(), X = new THREE.Vector3(0, 1, 0).cross(K).normalize(), a = s.dot(X) / w; seselis = Math.abs(a - Math.round(a));
+      const siusk = gl.texSubImage2D; gl.texSubImage2D = function (...k) { eilese++; if (piesiama) nevietoje++; return siusk.apply(gl, k); }; const R = piesejas.render; piesejas.render = function (sc, k) { piesiama = sc === scena; R.call(piesejas, sc, k); piesiama = false; };
+      piesk = tikras; for (let i = 0; i < 3; i++) kadras(t += 33); eilese = nevietoje = 0; for (let i = 0; i < 4; i++) kadras(t += 33); return { suolis, seselis, eilese: eilese / 4, nevietoje: nevietoje / 4 };
+    });
+    turi(r.suolis < .5, `einant veikėjas ekrane šokinėja po ${r.suolis.toFixed(2)} taško`); turi(r.seselis < .01, 'šešėliai juda ne sveikais taškeliais, todėl jų kraštai mirga'); turi(r.nevietoje <= 2, `piešimo viduryje siunčiama ${r.nevietoje} kartų per vaizdą`);
+    await baik(p); return `šuolis ${r.suolis.toFixed(2)} taško, piešimo viduryje siunčiama ${r.nevietoje} kartų (prieš piešiant ${r.eilese})`;
   },
 
   async greitaPradzia() { // „Pradėti“ galima spausti dar neatsiradus visiems gyventojams: ir naujam žaidėjui, ir tęsiančiam

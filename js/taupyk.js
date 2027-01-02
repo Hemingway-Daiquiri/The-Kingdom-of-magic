@@ -7,7 +7,7 @@ function arRamu() { // niekas nejuda taip greitai, kad reikėtų dažno vaizdo
   if (!vyksta || pokalbis || klausiame || zemDidelis) return true; if (kova || pramoga || koncertas || treniruote || keliauja) return false;
   return performance.now() - paskutinisLietimas > GREITIS.ramuPo * 1000 && !vairas.x && !vairas.y && !Object.values(klavisai).some(Boolean);
 }
-const kadruReikia = () => arTelefone ? arRamu() ? GREITIS.kadraiRamuTel : GREITIS.kadraiTel : arRamu() ? GREITIS.kadraiRamu : GREITIS.kadrai;
+const kadruReikia = () => arTelefone ? arRamu() ? GREITIS.kadraiRamuTel : kadruTelefone() : arRamu() ? GREITIS.kadraiRamu : GREITIS.kadrai;
 function ciklas(t) { // naršyklė kviečia 60–120 kartų per sekundę, o mes dirbame tik tada, kai jau laikas
   requestAnimationFrame(ciklas); if (t - pries < 1000 / kadruReikia() - 5) return; kadras(t); tildyk(performance.now());
 }
@@ -36,7 +36,7 @@ const LENGVI = []; let debesuPav = null, kalnuPav = null; // LENGVI – ką dar 
 const paveikslui = (w, h, kita) => new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, ...kita });
 const visasLapas = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); return g; })(), LAPO_KAMERA = new THREE.Camera();
 function nupiesk(kur, forma, med) { const s = new THREE.Scene(), o = new THREE.Mesh(forma, med), R = piesejas, A = R.autoClear; o.frustumCulled = false; s.add(o); R.autoClear = false; R.setRenderTarget(kur); R.render(s, LAPO_KAMERA); R.setRenderTarget(null); R.autoClear = A; }
-function paruoskLengvus() { if (arTelefone) { sujunkNaujus(); tikrinkJungtis(); } while (LENGVI.length) LENGVI.shift()(); if (debesuPav) plaukDebesis(); }
+function paruoskLengvus() { if (arTelefone) tikrinkJungtis(); while (LENGVI.length) LENGVI.shift()(); if (debesuPav) plaukDebesis(); }
 
 // ----- Dangus telefone: debesų raštą pripiešiame po truputį į paveikslėlį, o tarp dviejų paveikslėlių švelniai pereiname -----
 const DEBESYS = { dydis: 1024, kasKiek: 12, juostu: 32 }; // paveikslėlio dydis, per kiek sekundžių paruošiamas naujas ir iš kiek juostų

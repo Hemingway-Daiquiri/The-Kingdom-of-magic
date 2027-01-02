@@ -5,7 +5,7 @@ const piesejas = (() => {
 const scena = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(52, 1, .1, 260);
 const dangausSviesa = new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.5), saule = new THREE.DirectionalLight(0xfff3dc, 2.1);
 saule.castShadow = true; saule.shadow.mapSize.set(1024, 1024); saule.shadow.normalBias = .06;
-Object.assign(saule.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 110 }); if (arTelefone) Object.assign(saule.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23 }); // telefone šešėliai tik arčiau mūsų
+Object.assign(saule.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 110 });
 scena.add(dangausSviesa, saule, saule.target); if (arTelefone) scena.add(zondas);
 if (piesejas) { piesejas.debug.checkShaderErrors = false; /* tikrinimas sustingdydavo vaizdą */ piesejas.shadowMap.enabled = true; }
 
