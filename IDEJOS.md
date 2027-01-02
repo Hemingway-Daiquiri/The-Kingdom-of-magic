@@ -700,3 +700,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > aukštyn kojom čia nuotraukas. Apversk ir panaudok šią aprangą ugnies lyderiui.
 
 (Vaikų piešinys „Ugnies lyderio šarvai“: raudonas šarvas be rankovių su oranžinėmis smailėmis ir smailiais pečiais; oranžinės kelnės; batai iki kelių su raudonomis smailėmis ir liepsnų nosimis; raudonas šalmas su oranžinėmis bangomis, smailiais skruostų galais ir ilga oranžine plunksna. Padaryta: ✅ viskas pagal piešinį, vietoj ankstesnio palto ir kepurės. 💡 Kardas ir skydas palikti tokie, kokie buvo, nes piešinyje jų nėra; taip pat apsirengę ir ugnies sargai bei priešai.)
+
+### Šešiasdešimt trečias įrašas: vėjo karalystė – tikras dangus
+
+> vėjo karalystė dabar atrodo kaip sniegas. Reikia kad būtų kaip debesys, su debesų kalnais ir medžiai ir augalai iš debesų, gali būti vietomis lietaus debesys, žaibai ir griaustiniai, kažkur giedra ir debesys pūkiniai. Kaip tikras dangus įvairiomis oro salygomis ir iš to pagaminta visa aplinka.
+
+(Padaryta: ✅ pūkuota debesų žemė, debesų kalnai, medžiai, krūmai ir gėlės iš debesų; ✅ vienoje vietoje lyja, kitoje – audra su žaibais ir griaustiniu, kitur giedra ir pūkiniai debesys. 💡 Parinko Claude: lietus ir audra yra tolimajame karalystės gale iš dviejų pusių; prie lietaus šviečia vaivorykštė; žaibai neskaudina; kuo toliau trenkia, tuo vėliau ir tyliau girdisi griaustinis; audroje aplink sutemsta; dalis medžių rausvi, alyviniai ir gelsvi; malūnai ir kovos ratų stulpai irgi iš debesų.)
