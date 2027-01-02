@@ -174,6 +174,7 @@ em{font-style:normal}
   .lietimas #tkAtsakymai{display:flex;flex-wrap:wrap;gap:7px}.lietimas #tkAtsakymai button{flex:1 1 auto;min-height:44px;font-size:16px;padding:6px 10px}
   .lietimas #tJuosta{height:36px}.lietimas #kDovana{padding:5px 10px}
 }
+@media(max-width:374px){.lietimas #korteles{gap:4px}.lietimas #korteles button{font-size:11px;padding:5px 0}.lietimas #isNaujo{padding:6px 8px}}
 @media(max-height:460px){
   .lietimas #apacia{max-width:760px;grid-template-columns:1fr auto auto}.lietimas #aprasymas{justify-self:center}
   .lietimas #korteles{grid-column:1;grid-row:2}.lietimas #isNaujo{grid-column:2;grid-row:2;max-width:84px}.lietimas #zaisti,.lietimas #apacia:has(#isNaujo[hidden]) #zaisti{grid-column:3;grid-row:2;width:auto}.lietimas #korteles button{min-height:54px}
