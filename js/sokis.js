@@ -12,7 +12,7 @@ function drakonuiGroja() {
   const d = drakonas, m = milziniukas; if (!d.o || d.pakiles > 0 || zaidejas.joja === 'p' || pramoga || zaidejas.ore > 0 && zaidejas.kas === d || kova && kova.tipas !== 'm') return null;
   if (koncertas) return koncertas.zingsnis < 0 ? null : { nr: 'k' + (koncertas.zingsnis >> 1), x: SCENA.x, z: SCENA.z };
   if (m && m.groja > 0) return { nr: 'm' + Math.floor(m.groja / .56), x: m.x, z: m.z };
-  if (milzinas && milzinas.yra && milzinas.faze !== 'uzburtas' && (kova || atstumas(d, MILZINO_VIETA) < SOKIS.girdi)) return { nr: 'z' + (0 | milzinas.puse), x: MILZINO_VIETA.x, z: MILZINO_VIETA.z };
+  if (milzinas && milzinas.yra && milzinas.faze !== 'uzburtas' && (kova || atstumas(d, MILZINO_VIETA) < SOKIS.girdi)) return { nr: 'z' + (0 | milzinas.puse), x: milzinas.x, z: milzinas.z };
   return null;
 }
 function ziurekIMuzika(M, dt) { const d = drakonas; d.r += Math.max(-1.6 * dt, Math.min(1.6 * dt, kampu(Math.atan2(M.x - d.x, M.z - d.z) - d.r))); }

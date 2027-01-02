@@ -106,6 +106,28 @@ const TESTAI = {
     turi(r.z >= 2, `per 20 sekundžių trenkė tik ${r.z} žaibai`); turi(r.audra < r.giedra * .7, 'audroje nesutemsta'); turi(Math.abs(r.po - r.giedra) < .1, 'išėjus iš audros lieka tamsu'); await baik(p); return `žaibų per 20 s: ${r.z}`;
   },
 
+  async kovos() { // milžinai patys puola, juos ir karalių galima nugalėti, karalius turi tris fazes
+    const KETURI = Object.fromEntries(['ugnis', 'ledas', 'vanduo', 'augalai', 'vejas'].map(k => ['karalyste-' + k, { karNr: 3, geris: 2, maitinta: 1, zaista: 1, bugnai: 1, moka: 5, lygis: { d: 1, l: 1 } }])); const laikai = [];
+    const p = await atidaryk({ laikrodis: false, pazanga: KETURI }); await p.click('#korteles [data-k=ugnis]'); await p.waitForFunction(() => kar === 'ugnis'); await pasiruoses(p); await p.click('#zaisti'); await atvykom(p);
+    for (const k of ['ugnis', 'ledas', 'vanduo', 'augalai', 'vejas']) {
+      const r = await p.evaluate(async k => {
+        await gaukPaketa(k); if (pasaulis.kar !== k) pastatykKaralyste(k); suk(.1); pradekMilzina(); let kelias = 0, sena = { x: milzinas.x, z: milzinas.z }, f = new Set(); const pradzia = lyderis.gyv; // stovime vietoje ir negrojame – milžinas turi pataikyti
+        for (let i = 0; i < 150 && kova; i++) { milzinas.jega = .5; for (const q of pavojai) f.add(q.f + (q.daiktas || '')); suk(.1); kelias += atstumas(milzinas, sena); sena = { x: milzinas.x, z: milzinas.z }; if (kova) { const V = MILZINO_VIETA; if (atstumas(milzinas, V) > SKAICIAI.arenosDydis) kelias = -999; } }
+        const neteko = kova ? pradzia - lyderis.gyv : pradzia; if (kova) baikKova(); lyderis.gyv = lyderis.maks();
+        pradekMilzina(); let t = 0; while (kova && t < 120) { if (milzinas.faze === 'muzika') milzinas.jega = 1; else { Object.assign(lyderis, { x: milzinas.x, z: milzinas.z + 3 }); veiksmai.smugis(); } suk(.1); t += .1; }
+        return { kelias, neteko, rusys: f.size, yra: milzinas.yra, t, liko: pavojai.length };
+      }, k);
+      turi(r.kelias > 3, `${k}: milžinas nejuda arba išeina iš rato`); turi(r.neteko >= 2, `${k}: milžinas nepuola`); turi(r.rusys >= 2, `${k}: milžinas moka per mažai judesių`); turi(!r.yra && r.t < 120, `${k}: milžino neįmanoma nugalėti`); turi(!r.liko, `${k}: po kovos lieka raudonų ženklų`);
+    }
+    const r = await p.evaluate(async () => {
+      await gaukPaketa('blogis'); pastatykKaralyste('blogis'); pas.atverti = 1; suk(.1); pradekKaraliu(); const K = kova.priesai[0], fazes = [K.faze], jud = {}; let saugus = true, t = 0, buvo = 1;
+      while (kova && K.gyv > 0 && t < 200) { lyderis.gyv = lyderis.maks(); if (K.daro) (jud[K.faze] = jud[K.faze] || new Set()).add(K.daro); if (t > buvo * 12 && !(K.sauksmas > 0)) { if (K.faze === buvo) zeiskPriesa(K, 99); } if (K.faze !== buvo) { buvo = K.faze; fazes.push(buvo); const g = K.gyv; zeiskPriesa(K, 5); if (K.gyv !== g) saugus = false; } suk(.1); t += .1; }
+      suk(1); return { fazes, saugus, jud: Object.fromEntries(Object.entries(jud).map(([k, v]) => [k, [...v]])), pokalbis: !!pokalbis, gyv: K.gyv };
+    });
+    turi(r.fazes.join() === '1,2,3', `karaliaus fazės: ${r.fazes}`); turi(r.saugus, 'šaukiantį karalių galima sužeisti'); turi(r.gyv <= 0 && r.pokalbis, 'nugalėtas karalius nebekalba apie draugystę'); turi(r.jud[3] && r.jud[3].includes('dingsta') && !(r.jud[1] || []).includes('dingsta'), 'trečioje fazėje karalius nesielgia kitaip');
+    await baik(p); return 'penki milžinai juda ir puola; karalius – trys fazės';
+  },
+
   async pazanga() { // seni ir sugadinti įrašai
     for (const [v, pz] of Object.entries(PAZANGOS)) {
       const p = await atidaryk({ pazanga: pz, laikrodis: false });

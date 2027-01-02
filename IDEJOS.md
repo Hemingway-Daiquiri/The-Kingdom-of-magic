@@ -233,7 +233,7 @@ Ką parinkome patys 💡
 - ✅ Kiekvienoje karalystėje yra po milžiną. Ugnies, ledo, vandens ir vėjo milžinai atrodo kaip vaikų piešiniuose.
 - ✅ Kiekvieną nugali kitas instrumentas: ugnies – elektrinė gitara, ledo – elektrinis pianinas, vandens – vandens pianinas, vėjo – būgnas.
 - 💡 Instrumentą pasidarome iš 3 + 3 dalių: ugnies – medis ir žaibai, ledo – ledo klavišai ir žaibai, vandens – lašai ir kriauklės, vėjo – debesys ir plunksnos.
-- 💡 Ugnies milžinas turi 14 gyvybių (kiti po 10) ir kas kelias sekundes trenkia kumščiu: reikia pabėgti iš raudono rato.
+- 💡 Ugnies milžinas turi 14 gyvybių (kiti po 10) ir mėto ugnies kamuolius: reikia pabėgti iš raudono rato. Kiti milžinai irgi puola (68 įrašas).
 - 💡 Nugalėtą milžiną pasiima žemė, jūra arba dangus, o jo vietoje išdygsta ugnies gėlės, ledo kristalai, koralai arba debesų gėlės ir daugiau maisto.
 - ✅ Iš nugalėtų naujųjų milžinų irgi išauga maži milžiniukai draugai. 💡 Jie groja savo mažais instrumentais, ir priešai šoka, kaip nuo augalų milžiniuko muzikos.
 
@@ -730,3 +730,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Paziurek dar kaip pagerinti. Ir cia matau kad ne visi tekstai ir ekranai. Skirk daugiau laiko optimizavimui, kad nebereiketu perdarineti
 
 (Padaryta: ✅ peržiūrėti visi telefono ekranai: visos penkios pradžios, Gėrio ir Blogio karalystės, pokalbiai, kovos, milžinas, koncertas, lentos, žemėlapis, treniruotė. 💡 Parinko Claude: ilgi pokalbiai rodomi po vieną mintį su „Toliau“; pokalbio metu kamera priartėja ir rodo kalbėtoją; gulsčiame telefone pokalbis yra dešinėje; užduotis ir žinutės rodomos toje pačioje vietoje, po vieną; užrašai trumpesni; mygtukų pavadinimai po 6 sekundžių pasislepia, ❓ juos vėl parodo; kovoje slepiasi žemėlapis ir maisto juostelės.)
+
+### Šešiasdešimt aštuntas įrašas: milžinai puola, karalius sunkesnis
+
+> Dabar milzinai nekovoja pries mane. Reikia daugiau veiksmo. Plius paskutini karaliu nugaleti yra daug lengviau nei raganas, jam reikia suteikti daugiau judesiu ir gal faziu, kad elgtusi kitaip kai mazeja gyvybes jam
+
+(Padaryta: ✅ visi milžinai dvikovoje vaikšto ir puola, pataikę atima širdeles; ✅ tamsos karalius turi šešis judesius ir tris fazes. 💡 Parinko Claude: ugnies milžinas mėto ugnies kamuolius, ledo – varveklius, vandens – lašus ten, kur stovime, augalų – ridena akmenis, vėjo – paleidžia sūkurį, kuris vejasi; visi dar bėga tiesiai ir trepsi; kai lieka pusė gyvybių, puola greičiau. Nugalimi kaip ir anksčiau – savo instrumentu ir smūgiais. Karalius: 1 fazė – burtai, šuolis, kirtis kardu; 2 – du šešėliai, šuoliai po du, burtų žiedas; 3 – dingsta ir atsiranda už nugaros, šuoliai po tris, krentanti tamsa. Keisdamas fazę karalius nesužeidžiamas, o mums grįžta 3 širdelės. Draugystės pabaiga nepakeista.)

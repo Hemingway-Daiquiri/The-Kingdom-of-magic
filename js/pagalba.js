@@ -19,7 +19,7 @@ const GYVUNU_GEBEJIMAI = {
 };
 const kovosPadejejai = () => [...(draugai && pas.kiskis ? ['kiskis'] : []), ...(draugai && pas.zudikas ? ['zudikas'] : []), ...(arklys && pas.arklys ? ['arklys'] : []), ...(draugelis && pas.draugelis ? ['draugelis'] : []), ...(milziniukas && pas.milziniukas ? ['milziniukas'] : [])];
 const sustiprink = (gyv, tipas) => Math.round(gyv * (1 + PAGALBA.prieduGyvybiu * (tipas === 'd' ? kovosPadejejai().length * .4 : kovosPadejejai().length + 1)));
-const galimaPulti = p => p.gyv > 0 && !(p.aukstai > 1.3) && !(p.suolis > 0);
+const galimaPulti = p => p.gyv > 0 && !(p.aukstai > 1.3) && !(p.suolis > 0) && !(p.dingo > 0);
 
 function sustatykPadejejus() { // kovos pradžioje visi stoja šalia mūsų
   const v = zaidejas.kas, V = { kiskis: () => draugai.kiskis, zudikas: () => draugai.zudikas, arklys: () => arklys, draugelis: () => draugelis, milziniukas: () => milziniukas }; if (v === lyderis) Object.assign(drakonas, { x: v.x + 3.6, z: v.z - .8, r: 0, gr: 0 });
@@ -80,7 +80,7 @@ function rodykJuosta(kas, x, y, z, gyv, maks) {
   j.yra.material.color.setHex(f > .6 ? 0x3bc45a : f > .3 ? 0xffb52e : 0xe2482d); j.g.position.set(x, y, z); j.g.quaternion.copy(kamera.quaternion); j.g.scale.setScalar(Math.max(.75, Math.min(1.8, j.g.position.distanceTo(kamera.position) / 17)) * (maks > 16 ? 1.5 : 1)); j.rodo = laikas;
 }
 function rodykGyvybes() {
-  if (kova && kova.tipas === 'm') { if (milzinas && milzinas.yra) rodykJuosta(milzinas, MILZINO_VIETA.x, aukstis(MILZINO_VIETA.x, MILZINO_VIETA.z) + MZ().aukstis, MILZINO_VIETA.z, milzinas.gyv, MZ().gyvybes()); }
+  if (kova && kova.tipas === 'm') { if (milzinas && milzinas.yra) rodykJuosta(milzinas, milzinas.x, aukstis(milzinas.x, milzinas.z) + MZ().aukstis, milzinas.z, milzinas.gyv, MZ().gyvybes()); }
   else for (const p of gyviPriesai()) rodykJuosta(p, p.x, aukstis(p.x, p.z) + (p.aukstai || 0) + (p.karalius ? 6.4 : kova.tipas === 'r' ? 4.2 : kova.tipas === 'd' ? 3.9 : 3.7), p.z, p.gyv, p.maks);
   for (const [k, j] of juostos) if (j.rodo !== laikas) { scena.remove(j.g); j.g.children.forEach(m => { m.geometry.dispose(); m.material.dispose(); }); juostos.delete(k); }
 }
