@@ -748,3 +748,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > C
 
 (Tai atsakymas į klausimą, koks telefonas pažaidus: A) vėsus, B) šiltas, C) vis dar karštas. Padaryta: ✅ telefone smulkios veikėjų dalys sujungtos, todėl vaizdui nupiešti reikia maždaug dvigubai mažiau nurodymų; vaizdas truputį mažiau ryškus; šešėliai piešiami tik arčiau mūsų; ramusis režimas įsijungia po 8 sekundžių, o ne po 20. 💡 Skaičius parinko Claude. 🔎 Ar dabar telefonas vėsesnis, turi patikrinti šeima, pradėdama nuo atvėsusio telefono.)
+
+### Septyniasdešimt pirmas įrašas: pirmas užsikrovimas
+
+> Vis dar letai pirma kart uzsikrauna
+
+(Padaryta: ✅ pirma parsiunčiama ir parodoma tik tai, ko reikia pradžios ekranui – lyderis, drakonas ir žemė, todėl „Pradėti“ galima spausti anksčiau; pilys ir gyventojai atsiranda tuoj po to. 🔎 Ar telefone pirmas užsikrovimas tikrai greitesnis, turi patikrinti šeima.)

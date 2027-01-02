@@ -10,12 +10,13 @@ async function surink(telefonas) { // atidaro žaidimą ir užrašo, kokių fig�
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), c = await b.newContext({ viewport: { width: 320, height: 200 }, hasTouch: telefonas, isMobile: telefonas }), p = await c.newPage(); p.setDefaultTimeout(600000);
   p.on('pageerror', e => { console.error(e); process.exit(1); });
   await p.addInitScript(() => { window.requestAnimationFrame = () => 0; window.DecompressionStream = undefined; window.VIETOS = {}; window.VIETA = 'ledas'; window.LIPDOMA = (r, k, l) => { window.RAKTAS = [r, k, l]; }; });
-  await p.goto('file://' + path.join(SAKNIS, 'index.html')); await p.waitForFunction(() => window.ZAIDIMAS_PARUOSTAS);
+  await p.goto('file://' + path.join(SAKNIS, 'index.html')); await p.waitForFunction(() => window.ZAIDIMAS_PARUOSTAS, null, { polling: 100 });
   const formos = await p.evaluate(() => {
     const F = {}, tikras = nulipdyk, isvalyk = () => { for (const k in LIPDINIAI) if (LIPDINIAI[k].isBufferGeometry) delete LIPDINIAI[k]; };
     const uzrasyk = THREE.BufferGeometry.prototype.setIndex; let laukia = null; window.LIPDOMA = (r, k, l) => { laukia = [r, k, l]; (VIETOS[VIETA] = VIETOS[VIETA] || []).push(r); };
     THREE.BufferGeometry.prototype.setIndex = function (x) { const g = uzrasyk.call(this, x); if (laukia && this.attributes.skinIndex) { const [r, k, l] = laukia; laukia = null; if (!F[r]) { const T = a => { const b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let t = ''; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode.apply(0, b.subarray(i, i + 32768)); return btoa(t); }, A = n => T(this.attributes[n].array); F[r] = { k, l, poz: A('position'), nor: A('normal'), spa: A('color'), ks: k > 1 ? A('skinWeight') : '', ki: k > 1 ? A('skinIndex') : '', id: T(new Uint32Array(this.index.array)) }; } } return g; };
     const daryk = (v, f) => { VIETA = v; isvalyk(); f(); }, visos = Object.keys(KARALYSTES);
+    daryk('meniu', () => { kurkPasauli('ledas'); kurkLyderi('ledas'); kurkDrakona('ledas'); }); // ko reikia pirmam vaizdui
     for (const k of [...visos, 'geris', 'blogis']) daryk(k, () => { const senas = gauk(k).taika; pastatykKaralyste(k); if (k === 'blogis') { gauk(k).taika = 1; pastatykKaralyste(k); gauk(k).taika = senas; } if (k === 'ledas') kurkVarle(); });
     for (const k of visos) daryk('v-' + k, () => { kurkLyderi(k); kurkDrakona(k); });
     daryk('priesai', () => { for (const k of visos) { kurkLyderi(k, true); kurkDrakona(k, true); } });
@@ -50,7 +51,7 @@ function koduok(g, S) { // supaprastina, surikiuoja ir supakuoja vieną figūrą
   const S2 = { simplifyWithAttributes: S.simplifyWithAttributes.bind(S), getScale: S.getScale.bind(S), reorder: (id, t, o) => E.reorderMesh(id, t, o) };
   const [A, T] = await Promise.all([surink(false), surink(true)]), F = { ...T.F, ...A.F }, kur = {};
   for (const V of [A.VIETOS, T.VIETOS]) for (const [v, r] of Object.entries(V)) for (const k of r) (kur[k] = kur[k] || new Set()).add(v);
-  const pak = {}; for (const [k, v] of Object.entries(kur)) { const kar = [...v].filter(q => !/^v-|priesai/.test(q)); let p = v.has('ledas') || v.has('v-ledas') || kar.length > 1 ? 'pradzia' : kar.length ? kar[0] : v.size > 1 ? 'priesai' : [...v][0].replace('v-', ''); (pak[p] = pak[p] || []).push(k); }
+  const pak = {}; for (const [k, v] of Object.entries(kur)) { const kar = [...v].filter(q => !/^v-|priesai|meniu/.test(q)); let p = v.has('meniu') ? 'meniu' : v.has('ledas') || v.has('v-ledas') || kar.length > 1 ? 'pradzia' : kar.length ? kar[0] : v.size > 1 ? 'priesai' : [...v][0].replace('v-', ''); (pak[p] = pak[p] || []).push(k); }
   fs.rmSync(KUR, { recursive: true, force: true }); fs.mkdirSync(KUR, { recursive: true });
   for (const [p, r] of Object.entries(pak)) {
     const sar = [], d = []; let buvo = 0, liko = 0; for (const k of r.sort()) { const q = koduok(F[k], S2); sar.push([k, ...q.d]); d.push(Buffer.from(q.out)); buvo += q.buvo; liko += q.liko; }

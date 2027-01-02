@@ -66,8 +66,12 @@ function piesk() {
   if (pauzePiesti) return; kadroNr++; const S = piesejas.shadowMap, l = lygisDabar(); S.autoUpdate = false; if (kadroNr % l.s === 0) S.needsUpdate = true;
   paruoskLengvus(); atrinkMatomus(); piesejas.render(scena, kamera);
 }
-async function paruoskVaizda() { // vaizdo plokštė pasiruošia iš anksto, kad atvykus nesustingtų
-  if (!piesejas || !piesejas.compileAsync) return; pauzePiesti = true; paruoskLengvus(); try { await Promise.race([piesejas.compileAsync(scena, kamera), new Promise(r => setTimeout(r, 6000))]); } catch (e) { /* paruoš piešdama */ } pauzePiesti = false; piesejas.shadowMap.needsUpdate = true; SODINIAI.lygis = -1;
+function matomi() { // kas dabar patenka į vaizdą; compileAsync iš jo ima tik tai, ką paduodame
+  kamera.updateMatrixWorld(); scena.updateMatrixWorld(); const F = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse)), L = [];
+  scena.traverseVisible(o => { if (o.material && o.layers.test(kamera.layers) && (o.isSprite || !o.frustumCulled || F.intersectsObject(o))) L.push(o); }); return { traverse: f => L.forEach(f), traverseVisible() {} };
+}
+async function paruoskVaizda(tikMatomus) { // vaizdo plokštė pasiruošia iš anksto, kad atvykus nesustingtų
+  if (!piesejas || !piesejas.compileAsync) return; pauzePiesti = true; paruoskLengvus(); try { await Promise.race([tikMatomus ? piesejas.compileAsync(matomi(), kamera, scena) : piesejas.compileAsync(scena, kamera), new Promise(r => setTimeout(r, 6000))]); } catch (e) { /* paruoš piešdama */ } pauzePiesti = false; piesejas.shadowMap.needsUpdate = true; SODINIAI.lygis = -1;
 }
 
 // ----- Atmintis: išvykus iš karalystės jos dalykai paleidžiami -----

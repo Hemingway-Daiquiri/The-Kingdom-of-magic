@@ -12,7 +12,7 @@ const MB = n => (n / 1048576).toFixed(2) + ' MB';
 let narsykle, dabartinis;
 // Atidaro žaidimą taip, kaip jį atidarytų žaidėjas: tiesiai iš aplanko. Bet kokia klaida puslapyje – testas nepraeina.
 // laikrodis: false – laiką sukame patys (greita ir visada vienodai), vaizdo nepiešiame.
-async function atidaryk({ pazanga = {}, telefonas = false, ekranas = { width: 640, height: 360 }, laikrodis = true } = {}) {
+async function atidaryk({ pazanga = {}, telefonas = false, ekranas = { width: 640, height: 360 }, laikrodis = true, lauk: lauktiPasiruosimo = true, paruosk } = {}) {
   const c = await narsykle.newContext({ viewport: ekranas, hasTouch: telefonas, isMobile: telefonas }), p = await c.newPage(); p.setDefaultTimeout(40000); p.klaidos = []; dabartinis = p;
   const lauk = p.waitForFunction.bind(p); p.waitForFunction = (f, a) => lauk(f, a, { polling: 50 }); // kai laiką sukame patys, naršyklė kadrų neskaičiuoja
   p.on('pageerror', e => p.klaidos.push('klaida: ' + e.message)); p.on('console', m => { if (m.type() === 'error') p.klaidos.push('pranešimas: ' + m.text()); }); p.on('requestfailed', r => p.klaidos.push('nerastas failas: ' + r.url().replace('file://' + SAKNIS, '')));
@@ -21,7 +21,7 @@ async function atidaryk({ pazanga = {}, telefonas = false, ekranas = { width: 64
     window.NEISKEPTOS = 0; window.LIPDOMA = () => { window.NEISKEPTOS++; };
     if (!lk) { window.requestAnimationFrame = () => 0; window.suk = s => { window.piesk = () => {}; window.LAIKAS = window.LAIKAS || 1000; for (let i = 0; i < s * 30; i++) kadras(window.LAIKAS += 1000 / 30); }; }
   }, [pazanga, laikrodis]);
-  await p.goto('file://' + path.join(SAKNIS, 'index.html')); await pasiruoses(p); return p;
+  if (paruosk) await paruosk(p); await p.goto('file://' + path.join(SAKNIS, 'index.html')); if (lauktiPasiruosimo) await pasiruoses(p); return p;
 }
 const pasiruoses = p => p.waitForFunction(() => window.ZAIDIMAS_PARUOSTAS && !document.getElementById('zaisti').disabled);
 const atvykom = p => p.waitForFunction(() => vyksta && !keliauja);
@@ -61,7 +61,7 @@ const TESTAI = {
 
   async dydis() { // kiek reikia parsisiųsti
     const d = f => fs.statSync(path.join(SAKNIS, f)).size, visi = (a) => fs.readdirSync(path.join(SAKNIS, a), { withFileTypes: true }).flatMap(f => f.isDirectory() ? visi(a + '/' + f.name) : [a + '/' + f.name]), suma = s => s.reduce((n, f) => n + d(f), 0);
-    const pradziai = suma(['index.html', 'style.css', 'game.js', 'assets/three.min.js', 'assets/formos/pradzia.js', ...visi('js')]), viso = suma(['index.html', 'style.css', 'game.js', ...visi('js'), ...visi('assets')]);
+    const pradziai = suma(['index.html', 'style.css', 'game.js', 'assets/three.min.js', 'assets/formos/meniu.js', 'assets/formos/pradzia.js', ...visi('js')]), viso = suma(['index.html', 'style.css', 'game.js', ...visi('js'), ...visi('assets')]);
     turi(pradziai < RIBOS.pirmasKrovimasMB * 1048576, `pradžiai reikia ${MB(pradziai)}, o riba ${RIBOS.pirmasKrovimasMB} MB`); turi(viso < RIBOS.visasZaidimasMB * 1048576, `žaidimas sveria ${MB(viso)}, o riba ${RIBOS.visasZaidimasMB} MB`);
     return `pradžiai ${MB(pradziai)}, iš viso ${MB(viso)} (nesuspausta)`;
   },
@@ -177,6 +177,18 @@ const TESTAI = {
     });
     turi(jungtis.n < jungtis.n0 * .8, `sujungus piešimų beveik nesumažėja: ${jungtis.n0} → ${jungtis.n}`); turi(jungtis.kitokie < .01, `sujungti veikėjai atrodo kitaip: ${(jungtis.kitokie * 100).toFixed(1)} % vaizdo`); turi(jungtis.issiskyre, 'pakeitus spalvą sujungta dalis nepasikeičia');
     await baik(p); return `piešimų ${jungtis.n0} → ${jungtis.n}, pradžioje ${pradzia}, žaidžiant ${zaidziant}, ramiai ${ramiai} k./s`;
+  },
+
+  async greitaPradzia() { // „Pradėti“ galima spausti dar neatsiradus visiems gyventojams: ir naujam žaidėjui, ir tęsiančiam
+    const B = [], P = PAZANGOS['2027 m. sausio'];
+    for (const [kas, pazanga] of [['naujas žaidėjas', {}], ['tęsiantis žaidėjas', { ...P, 'karalyste-ledas': { ...P['karalyste-ledas'], geris: 2 } }]]) {
+      let leisk; const galima = new Promise(r => { leisk = r; }), p = await atidaryk({ telefonas: true, ekranas: { width: 390, height: 700 }, pazanga, lauk: false, paruosk: q => q.route('**/formos/pradzia.js', async r => { await galima; await r.continue(); }) });
+      await p.waitForFunction(() => window.THREE && !document.getElementById('zaisti').disabled); turi(await p.evaluate(() => !window.ZAIDIMAS_PARUOSTAS && pasaulis.kar === 'ledas'), `${kas}: „Pradėti“ laukia visų figūrų`);
+      B.push(await p.evaluate(() => piesejas.info.programs.length)); await p.evaluate(() => $('zaisti').click()); leisk(); /* gyventojų figūros atkeliauja tik paspaudus */ await p.waitForFunction(() => window.ZAIDIMAS_PARUOSTAS && vyksta && !keliauja);
+      const r = await p.evaluate(() => { kadras(pries + 33); return { kar: pasaulis.kar, vartu: vartai.length, milzinas: !!milzinas, karaliene: !!karaliene, geris: !!geris, lipde: window.NEISKEPTOS, uzdanga: $('uzdanga').classList.contains('rodo') }; });
+      turi(!r.uzdanga && (kas[0] === 'n' ? r.geris : r.kar === 'ledas' && r.milzinas && r.karaliene && r.vartu), `${kas}: paspaudus anksti pasaulis nebaigtas ${JSON.stringify(r)}`); turi(!r.lipde, `${kas}: ${r.lipde} figūros lipdomos vietoje`); await baik(p);
+    }
+    return `mygtukas veikia paruošus ${B[0]} medžiagų programas`;
   },
 
   async telefonoEkranai() { // tekstai neuždengia vaizdo: pradžioje matyti veikėjai, pokalbiai žemi, užduotis susitraukia
