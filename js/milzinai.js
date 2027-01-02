@@ -4,7 +4,7 @@ const MILZINAI = {
   augalai: { zenklas: '🎸', garsas: 'gitara', kurk: () => kurkMilzina(), akys: [0xffe27a, .17], aukstis: 9.6, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0x8a5a34,
     mano: { zenklas: '🥁', garsas: 'bugnas', vardas: 'Būgnas', daryti: 'Daryti būgnus', padare: 'Pasidarei būgnus!', su: 'su būgnais', savo: 'savo būgnų', surink: 'Būgnams', liepk: 'Mušk būgną', vel: 'Vėl mušk būgnus!', i: 'Pasidaryk būgnus!', kurk: () => kurkBugnus(), vieta: [0, 1.15, .62], poza: 'bugnas' },
     dalys: ['🪵', '🍃'], dulkes: 0x8fd05a, gabalai: [0x6b4a30, 0x8b8a80, 0x5c9a3c], krito: 'Milžinas subyrėjo!', derlius: 'Žemė pasiėmė milžiną, ir derlius pagerėjo! 🌾🍓', dygsta: '🌱', isaugo: 'Išaugo milžiniukas! Jis nori būti tavo draugas. 💚' },
-  ugnis: { zenklas: '🎺', garsas: 'trimitas', kurk: () => ugniesMilzinas(), akys: [0xff2a10, .17], aukstis: 10.4, gyvybes: () => SKAICIAI.ugniesMilzinoGyvybes, lankas: 0x5a2a1c, trenkia: true,
+  ugnis: { zenklas: '🎺', garsas: 'trimitas', kurk: () => ugniesMilzinas(), akys: [0xff2a10, .17], aukstis: 10.4, gyvybes: () => SKAICIAI.ugniesMilzinoGyvybes, lankas: 0x5a2a1c,
     mano: { zenklas: '🎸', garsas: 'egitara', vardas: 'Gitara', daryti: 'Daryti gitarą', padare: 'Pasidarei elektrinę gitarą!', su: 'su elektrine gitara', savo: 'elektrinės gitaros', surink: 'Elektrinei gitarai', liepk: 'Grok gitara', vel: 'Vėl grok gitara!', i: 'Pasidaryk elektrinę gitarą!', kurk: () => manoGitara(), vieta: [.06, 1.36, .34], poza: 'gitara' },
     dalys: ['🪵', '⚡'], dulkes: 0xffb12a, gabalai: [0x1c1716, 0x2e2420, 0xff5a10], krito: 'Milžinas užgeso!', derlius: 'Žemė pasiėmė milžiną, ir pražydo ugnies gėlės! 🔥🌶️', dygsta: '🔥', isaugo: 'Iš žarijų išaugo ugnies milžiniukas! Jis nori būti tavo draugas. 🔥' },
   ledas: { zenklas: '🎸', garsas: 'egitara', kurk: () => ledoMilzinas(), akys: [0x2f7fe0, .2], aukstis: 10, gyvybes: () => SKAICIAI.milzinoGyvybes, lankas: 0x7fb8e0,
@@ -96,8 +96,7 @@ function ugniesMilzinas() {
   const git = sanaris(liemuo, 0, GY - .42 - 1.6, 1.12), tr = kurkTrimita(); tr.rotation.set(.3, .72, 0); git.add(tr);
   g.userData = { k, liemuo, galva, akys, plaukai, rankos, kojos, git, juda(u, m, uz) {
     for (const s of u.plaukai) { const q = s.userData; q.o.scale.y = q.o.userData.h * (uz ? .6 : 1) * (1 + Math.sin(laikas * 7 + q.po * 1.9) * .14 + Math.sin(laikas * 11.3 + q.po) * .08 + m.plakia * .12); q.o.position.y = q.o.scale.y * .45; s.rotation.z = q.rz + Math.sin(laikas * 3.1 + q.po * 1.3) * .09; s.rotation.x = q.rx + Math.sin(laikas * 2.6 + q.po * 2.1) * .07; }
-    const t = m.trenkia > 0 ? Math.sin(Math.min(1, m.trenkia / .55) * Math.PI) : 0, kyla = m.taikosi ? sklandu(1 - m.taikosi.t / SKAICIAI.ugniesTaikymasis) : 0; // pakelia kumštį ir trenkia
-    u.rankos[0].rotation.x = uz ? .5 : -m.plakia * .06 - kyla * 1.5 + t * .7; u.rankos[1].rotation.x = uz ? .5 : -m.plakia * .06; u.git.rotation.x = uz ? .7 : -m.plakia * .09; u.git.scale.setScalar(1 + m.plakia * .05);
+    u.rankos[0].rotation.x = uz ? .5 : -m.plakia * .06; u.rankos[1].rotation.x = uz ? .5 : -m.plakia * .06; u.git.rotation.x = uz ? .7 : -m.plakia * .09; u.git.scale.setScalar(1 + m.plakia * .05);
   } }; return g;
 }
 const zarijuMedziaga = () => { const m = tikra('uola', { vertexColors: true, t: .5, n: 1, a: .6, roughness: .7, kr: 0xff6a20, ks: .22, sv: 1.1 }), pries = m.onBeforeCompile; // juodoje anglyje šviečia įtrūkimai
@@ -203,18 +202,4 @@ function kurkDaiga(kar, r, a) {
   else if (kar === 'vanduo') { const m = tikra('oda', { spalva: [0xff6f91, 0xffa04a, 0xb06cff, 0x38d0b8][r], t: 2, n: .5, a: .5, roughness: .5 }); for (let n = 0; n < 5; n++) { const q = n * 1.257 + a(), h = .5 + a() * .8; dalis(g, 'cil', m, Math.sin(q) * .2, h / 2, Math.cos(q) * .2, .08, h, .08, Math.cos(q) * .35, 0, -Math.sin(q) * .35); dalis(g, 'rut', m, Math.sin(q) * (.2 + h * .17), h, Math.cos(q) * (.2 + h * .17), .14); } }
   else { const st = medziaga(0x8fc8a8), m = tikra('debesis', { spalva: [0xffffff, 0xe8dcff, 0xffe4f0, 0xdcecff][r], t: 1, n: .4, a: .2, roughness: .95, kr: 0xc8d4ff, ks: .4 }); for (let n = 0; n < 3; n++) { const x = (a() - .5) * .9, z = (a() - .5) * .9, h = .6 + a() * .8; dalis(g, 'cil', st, x, h / 2, z, .035, h, .035); for (const [dx, dy, q] of [[0, .08, .24], [.18, 0, .17], [-.18, 0, .17], [0, 0, .2]]) dalis(g, 'rut', m, x + dx, h + dy, z, q, q * .85, q); } }
   return g;
-}
-
-// ----- Ugnies milžinas ne tik groja, bet ir trenkia kumščiu: raudonas ratas parodo, iš kur reikia pabėgti -----
-function ugniesKumstis(dt) {
-  const m = milzinas; if (!MZ().trenkia) return; m.trenkia = Math.max(0, (m.trenkia || 0) - dt);
-  if (m.faze !== 'muzika') { m.taikosi = null; m.ikiSmugio = SKAICIAI.ugniesSmugisKas; return; }
-  if (!m.taikosi) { m.ikiSmugio = (m.ikiSmugio ?? SKAICIAI.ugniesSmugisKas) - dt; if (m.ikiSmugio <= 0) { m.taikosi = { x: lyderis.x, z: lyderis.z, t: SKAICIAI.ugniesTaikymasis }; if (!m.ispejo) { m.ispejo = true; zinute('Milžinas kelia kumštį! Bėk iš raudono rato! 🔥', 2.6); } garsas('ne'); } return; }
-  m.taikosi.t -= dt; if (m.taikosi.t > 0) return;
-  const q = m.taikosi, d = atstumas(lyderis, q); m.taikosi = null; m.ikiSmugio = SKAICIAI.ugniesSmugisKas; m.trenkia = .55; drebulys = .35; garsas('smugis'); for (let i = 0; i < 3; i++) pabirk(q.x, aukstis(q.x, q.z) + .4 + i * .5, q.z, i % 2 ? 0xffc53d : 0xff5a14, 16, 7);
-  if (d < SKAICIAI.ugniesSmugioPlotis) { m.jega -= SKAICIAI.ugniesSmugioBauda; lyderis.zalojamas = .3; garsas('oi'); const V = MILZINO_VIETA, a = Math.atan2(lyderis.x - V.x, lyderis.z - V.z); lyderis.x += Math.sin(a) * 1.6; lyderis.z += Math.cos(a) * 1.6; zinute('Oi! Kumštis pataikė!', 1.5); }
-}
-function rodykKumsti() {
-  const m = milzinas; if (!MZ().trenkia) return; if (!m.zyme) { m.zyme = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-1.5708), new THREE.MeshBasicMaterial({ color: 0xff2a14, transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide })); m.zyme.add(new THREE.Mesh(new THREE.TorusGeometry(1, .05, 6, 48).rotateX(1.5708), new THREE.MeshBasicMaterial({ color: 0xffe06a }))); pasaulis.grupe.add(m.zyme); }
-  m.zyme.visible = !!m.taikosi; if (m.taikosi) { const q = m.taikosi; m.zyme.position.set(q.x, aukstis(q.x, q.z) + .14, q.z); m.zyme.scale.setScalar(SKAICIAI.ugniesSmugioPlotis * (1.05 - .35 * q.t / SKAICIAI.ugniesTaikymasis)); m.zyme.material.opacity = .3 + Math.abs(Math.sin(laikas * 10)) * .3; }
 }

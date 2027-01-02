@@ -24,10 +24,17 @@ const SKAICIAI = {
   kiskioPoilsis: 20,          // kiek sekundžių kiškis ilsisi po paieškų
   milzinoGyvybes: 10,         // milžinas turi 10 gyvybių, reikia 10 smūgių
   ugniesMilzinoGyvybes: 14,   // ugnies milžinas labai stiprus, todėl turi daugiau gyvybių
-  ugniesSmugisKas: 5,         // kas kiek sekundžių ugnies milžinas pakelia kumštį
-  ugniesTaikymasis: 1.7,      // kiek sekundžių turime pabėgti iš raudono rato
-  ugniesSmugioPlotis: 2.3,    // kokio didumo raudonas ratas
-  ugniesSmugioBauda: 0.12,    // kiek muzikos jėgos atima pataikęs kumštis
+  milzinoPirmas: 3,           // po kiek sekundžių milžinas puola pirmą kartą
+  milzinoPoilsis: 2.4,        // kiek sekundžių milžinas ilsisi tarp puolimų (supykęs – trečdaliu trumpiau)
+  milzinoTaikymasis: 1.6,     // kiek sekundžių turime pabėgti iš raudono ženklo
+  milzinoRatas: 2.3,          // kokio didumo raudonas ratas
+  milzinoTrypimas: 6,         // kokio didumo ratas, kai milžinas trepteli
+  milzinoGreitis: 2,          // kaip greitai milžinas vaikšto
+  milzinoZala: 2,             // kiek širdelių atima pataikęs milžinas
+  milzinoSmugioBauda: 0.06,   // kiek muzikos jėgos atima pataikęs milžinas
+  sukurioGreitis: 4.4,        // kaip greitai vejasi vėjo milžino sūkurys (lyderis bėga 7)
+  sukurioLaikas: 3.5,         // kiek sekundžių sūkurys vejasi
+  pavojausPertrauka: 1,       // kiek sekundžių po smūgio esame saugūs nuo kitų raudonų ženklų
   smugiuPerKarta: 4,          // po tiek smūgių milžinas atsipeikėja ir vėl reikia groti
   milzinasUzburtas: 8,        // kiek sekundžių milžinas būna užburtas
   derliausUogos: 12,          // kiek papildomų uogų užauga ten, kur žemė pasiėmė milžiną
@@ -79,17 +86,28 @@ const SKAICIAI = {
   raganosPoilsis: 2.8,        // kiek sekundžių ragana ilsisi tarp burtų
   raganaPavargsta: 3.6,       // kiek sekundžių pavargusi ragana būna žemai
   varlesLaikas: 2.5,          // kiek sekundžių būname varle
-  karaliausGyvybes: 24,       // kiek gyvybių turi tamsos karalius (prisideda po vieną už kiekvieną drakono judesį)
+  karaliausGyvybes: 42,       // kiek gyvybių turi tamsos karalius (prisideda po vieną už kiekvieną drakono judesį)
   karaliausGreitis: 2.8,      // kaip greitai eina tamsos karalius
-  karaliausPoilsis: 2,        // kiek sekundžių karalius ilsisi tarp burtų
   karaliausTrenksmas: 4.2,    // kokio dydžio raudonas ratas, kai karalius nušoka
-  karaliusPavargsta: 3,       // kiek sekundžių karalius būna pavargęs po šuolio
+  karaliausKircioLaikas: .95, // kiek sekundžių turime pasitraukti, kai karalius taikosi kardu
+  karaliausSauksmas: 1.8,     // kiek sekundžių supykęs karalius šaukia ir yra nesužeidžiamas
+  karaliusSustinges: 1.2,     // kiek daugiausia sekundžių karalius būna sušaldytas
+  fazesSirdeles: 3,           // kiek širdelių sugrįžta, kai karalius netenka trečdalio gyvybių
   koncertoLaikas: 52,         // kiek sekundžių trunka milžiniukų koncertas
   koncertoMaistas: 10,        // kiek maisto gauname po pirmo koncerto
   sventesLaikas: 20,          // kiek sekundžių trunka fejerverkai
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys
 };
+
+// Tamsos karalius keičiasi, kai netenka trečdalio ir dviejų trečdalių gyvybių.
+// judesiai – eilė, kuria puola; poilsis – kiek sekundžių ilsisi tarp judesių; pavargsta – kiek sekundžių ilsisi po šuolių
+// suviu – kiek burtų iš karto; suoliu – kiek šuolių iš eilės; seseliai – kiek šešėlių padeda; greitis – kiek kartų greičiau eina
+const KARALIAUS_FAZES = [null,
+  { judesiai: ['suviai', 'suolis', 'kirtis', 'suolis'], poilsis: 1.5, pavargsta: 2.6, suviu: 3, suoliu: 1, seseliai: 0, greitis: 1 },
+  { judesiai: ['kirtis', 'suviai', 'suolis', 'ziedas'], poilsis: 1.1, pavargsta: 2.4, suviu: 5, suoliu: 2, seseliai: 2, greitis: 1.3 },
+  { judesiai: ['dingsta', 'lietus', 'suolis', 'ziedas', 'dingsta', 'suviai'], poilsis: .8, pavargsta: 2.4, suviu: 5, suoliu: 3, seseliai: 2, greitis: 1.6 }
+];
 
 // Kiekvienas drakonas kitoks: kitas maistas, kitas žaidimas, kitas būdas.
 // alksta, liudi: kiek sotumo ir linksmumo dingsta per minutę
