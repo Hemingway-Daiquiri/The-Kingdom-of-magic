@@ -1,0 +1,85 @@
+# Automatiniai žaidimo testai: paleidžiami kiekvienam pakeitimui ir kiekvienai tikrajai versijai.
+name: Testai
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: testai-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dalis:
+    name: ${{ matrix.testai }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        testai: [atsidarymas, paslaptys dydis kelias, pazanga telefonas]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Naršyklė
+        run: npm i --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps --only-shell chromium
+      - name: Testai
+        run: node testai/paleisk.js ${{ matrix.testai }}
+      - name: Karalysčių nuotraukos
+        if: always() && matrix.testai == 'atsidarymas'
+        uses: actions/upload-artifact@v6
+        with:
+          name: nuotraukos
+          path: testai/nuotraukos
+          retention-days: 14
+          if-no-files-found: ignore
+  # Vienas bendras rezultatas: jo reikalauja „main“ apsauga
+  testai:
+    name: Visi testai
+    needs: dalis
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.dalis.result }}" = success
+  # Kiekviena patikrinta tikroji versija gauna numerį (v1.1, v1.2, ...), kad ją būtų lengva rasti ir grąžinti
+  numeris:
+    name: Versijos numeris
+    needs: testai
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          paskutinis=$(gh api "repos/$GH_REPO/git/matching-refs/tags/v1." --paginate --jq '.[].ref' | sed 's|refs/tags/v1\.||' | grep -E '^[0-9]+$' | sort -n | tail -1)
+          gh release create "v1.$(( ${paskutinis:-0} + 1 ))" --target "$GITHUB_SHA" --generate-notes
+  # Ar žaidėjai tikrai gavo šią versiją: lyginame žaidimo failus su tais, kurie yra internete
+  paleista:
+    name: Ar paleista
+    needs: testai
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - env:
+          ADRESAS: https://the-kingdom-of-magic.netlify.app
+        run: |
+          for i in $(seq 20); do
+            skiriasi=""
+            for f in index.html style.css game.js js/*.js; do curl -fsS "$ADRESAS/$f?v=$GITHUB_SHA" | cmp -s - "$f" || skiriasi="$skiriasi $f"; done
+            [ -z "$skiriasi" ] && echo "Tikroji versija atnaujinta" && exit 0
+            sleep 20
+          done
+          echo "Tikroji versija nesutampa su saugykla:$skiriasi"; exit 1
