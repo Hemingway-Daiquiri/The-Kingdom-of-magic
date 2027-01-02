@@ -74,16 +74,35 @@ function atnaujinkBlogi(dt) {
   if (!blogis) return; if (pas.atverti) blogis.atdara = Math.min(1, blogis.atdara + dt * .45);
   else for (const v of [lyderis, drakonas]) v.z = Math.min(v.z, VARTU_Z - 3); // per vartus neperskrisi
 }
+const RAGANOS_SKRYDIS = { kilpaKas: 11, kilpa: 1.5, kilposAukstis: 1.7, vejas: 1 }; // kas kiek sekundžių verčiasi per galvą; kiek sekundžių trunka kilpa; kokio didumo; kaip smarkiai plevėsuoja drabužiai
 function animuokRagana(o, i, x, y, z, r, smugis, kaip) {
-  const u = o.userData, f = laikas * 2 + i * 2; o.position.set(x, y + Math.sin(f) * .18, z); o.rotation.y = r; u.k.rotation.z = kaip === 'zemai' ? Math.sin(laikas * 9) * .22 : Math.sin(f * .8) * .1; u.k.rotation.x = kaip === 'ruosiasi' ? -.3 : 0; u.ranka.rotation.x = kaip === 'ruosiasi' ? -1.3 : -Math.sin(smugis * Math.PI) * .9; u.galva.rotation.z = kaip === 'zemai' ? Math.sin(laikas * 7) * .3 : 0;
+  const u = o.userData, f = laikas * 2 + i * 2, R = RAGANOS_SKRYDIS, d = u.d || (u.d = { t: laikas, x, z, r, gr: 0, sonu: 0, suka: 0 }), dt = Math.min(.1, Math.max(0, laikas - d.t)); d.t = laikas;
+  if (dt > 0) { const vx = (x - d.x) / dt, vz = (z - d.z) / dt, s = Math.sin(r), c = Math.cos(r), g = Math.min(1, dt * 5), ne = Math.hypot(vx, vz) > 25 ? 0 : 1; d.gr += ((vx * s + vz * c) * ne - d.gr) * g; d.sonu += ((vx * c - vz * s) * ne - d.sonu) * g; d.suka += (Math.max(-3, Math.min(3, kampu(r - d.r) / dt)) - d.suka) * g; d.x = x; d.z = z; d.r = r; }
+  const pav = kaip === 'zemai', ruos = kaip === 'ruosiasi', stingsta = kaip === 'stingsta', gyva = stingsta ? 0 : 1, greit = Math.min(1, Math.hypot(d.gr, d.sonu) / 5), v = (.45 + greit * .55) * R.vejas * gyva * (pav ? .4 : 1);
+  o.rotation.order = 'YXZ'; o.position.set(x, y + Math.sin(f) * .18 * gyva, z); o.rotation.y = r;
+  // Pasvyra į posūkį, palinksta į priekį lėkdama, o kartais apsiverčia ratu
+  let px = ruos ? -.3 : pav ? .12 : d.gr * .035 + Math.sin(f * .7) * .07, kz = pav ? Math.sin(laikas * 9) * .22 : -d.suka * .28 - d.sonu * .06 + Math.sin(f * .8) * .1; const q = (laikas + i * R.kilpaKas / 3) % R.kilpaKas / R.kilpa, kilpa = !kova && q < 1 ? -sklandu(q) * 6.2832 : 0, cy = 1 + R.kilposAukstis;
+  const svelniai = (n, t) => d[n] = d[n] === undefined ? t : d[n] + (t - d[n]) * Math.min(1, dt * 9); px = svelniai('px', px); kz = svelniai('kz', kz);
+  u.k.rotation.set((px + kilpa) * gyva, 0, kz * gyva); u.k.position.set(0, kilpa ? cy * (1 - Math.cos(kilpa)) : 0, kilpa ? -cy * Math.sin(kilpa) : 0);
+  // Galva dairosi ir žiūri į mus
+  const M = zaidejas.kas, t = atstumas(M, { x, z }) < 20 ? Math.max(-1, Math.min(1, kampu(Math.atan2(M.x - x, M.z - z) - r))) : Math.sin(f * .45) * .6; d.zi = (d.zi || 0) + (t - (d.zi || 0)) * Math.min(1, dt * 4);
+  const juok = !kaip && Math.sin(laikas * .7 + i * 2) > .75 ? Math.sin(laikas * 16) * .09 : 0; u.galva.rotation.set((pav ? .35 : -px * .6) + juok - (juok ? .15 : 0), d.zi * gyva, pav ? Math.sin(laikas * 7) * .3 : Math.sin(f * .9) * .08 * gyva); // kartais kikena
+  const moja = Math.max(0, Math.sin(laikas * .9 + i * 2.4)); u.ranka.rotation.set(svelniai('rx', ruos ? -1.3 : -(kaip ? 0 : moja * .75) + Math.sin(f * 1.3) * .08 * gyva) - Math.sin(smugis * Math.PI) * .9 + (ruos ? Math.sin(laikas * 18) * .12 : 0), kaip ? 0 : moja * Math.sin(laikas * 6) * .35, ruos ? 0 : -moja * .2 * gyva); // sukioja lazdelę
+  if (!u.kojos) return; const w = laikas * (7 + greit * 5) + i * 2;
+  u.kojos.forEach((n, e) => n.rotation.set((pav ? .25 : .25 * greit) + Math.sin(laikas * (ruos ? 13 : 4.5) + e * 3.1416 + i) * (pav ? .1 : .3) * gyva, 0, (e ? 1 : -1) * .08 * Math.sin(f) * gyva));
+  const kyla = v * .22; u.skvernai.forEach((n, e) => n.rotation.set(-kyla * (e ? .5 : 1) + Math.sin(w - e * 1.3) * (.16 + e * .16) * v, Math.sin(w * .6 - e) * .16 * v - d.suka * .1 * gyva, Math.sin(w * .8 - e * 1.1) * .12 * v));
+  u.plaukai.forEach((n, e) => n.rotation.set((.28 + e * .22) * v + Math.sin(w * 1.1 - e * 1.2) * .16 * v, 0, Math.sin(w * .8 - e) * .16 * v + d.suka * .08 * gyva));
+  u.kepure.forEach((n, e) => n.rotation.set(-.12 * v + Math.sin(w * .9 - e * 1.4) * (.1 + e * .2) * v, 0, Math.sin(w * .7 - e) * (.1 + e * .18) * v));
+  u.razas.rotation.set(Math.sin(w * 1.5) * .07 * v, Math.sin(w * 1.2 + 1) * .1 * v, Math.sin(w) * .1 * v);
+  if (gyva && !pav && o.visible && Math.random() < dt * (1.5 + greit * 4)) { o.updateMatrixWorld(true); const b = u.razas.localToWorld(new THREE.Vector3(0, 0, -.9)); pabirk(b.x, b.y, b.z, [0xb26bff, 0x7dff5a, 0xff6aa8][i % 3], 1, .7); } // kibirkštys iš šluotos
 }
 function rodykBlogi() {
   const v = zaidejas.kas, f = zaidejas.varle > 0; varle.visible = f; if (f) { const s = Math.abs(Math.sin(laikas * 7)) * (.15 + v.eina * .8); varle.position.set(v.x, aukstis(v.x, v.z) + s, v.z); varle.rotation.y = v.r; varle.scale.set(1.15, 1.15 + s * .2, 1.15); v.o.visible = false; }
   if (!blogis) return; const a = sklandu(blogis.atdara); blogis.durys[0].rotation.y = -a * 1.9; blogis.durys[1].rotation.y = a * 1.9;
   blogis.akys.forEach(k => k.scale.y = Math.sin(laikas * .7) > .97 ? .05 : .42);
   const ramu = !pas.atverti && !(kova && kova.tipas === 'r'); blogis.zn.visible = ramu; const svencia = !!pas.taika && !kova; blogis.zn.position.set(0, 9 + Math.sin(laikas * 2) * .3, RAGANU_VIETA.z + 7);
-  blogis.raganos.forEach((o, i) => { o.visible = ramu || svencia; const k = laikas * .6 + i * 2.1; if (ramu) animuokRagana(o, i, Math.sin(k) * 7, 4 + i * .7, RAGANU_VIETA.z + 7 + Math.cos(k) * 3.5, k + 1.57, 0, ''); else if (svencia) animuokRagana(o, i, Math.sin(k) * 9, 9 + i * .8, RAGANU_VIETA.z + 9 + Math.cos(k) * 5, k + 1.57, 0, ''); });
-  if (kova && kova.tipas === 'r') for (const p of gyviPriesai()) { p.luitas.visible = p.sustinges > 0 && !p.soka; animuokRagana(p.o, p.i, p.x, aukstis(p.x, p.z) + p.aukstai, p.z, p.r, p.smugis, p.zemai > 0 ? 'zemai' : p.ruosiasi > 0 ? 'ruosiasi' : ''); p.o.scale.setScalar(1.1 * (1 + p.zalojamas * .15 + (p.ruosiasi > 0 ? Math.sin(laikas * 28) * .05 : 0))); }
+  blogis.raganos.forEach((o, i) => { o.visible = ramu || svencia; const k = laikas * .6 + i * 2.1; if (ramu) animuokRagana(o, i, Math.sin(k) * 7, 4 + i * .7 + Math.sin(k * 1.7 + i) * .7, RAGANU_VIETA.z + 7 + Math.cos(k) * 3.5, k + 1.57, 0, ''); else if (svencia) animuokRagana(o, i, Math.sin(k) * 9, 9 + i * .8 + Math.sin(k * 1.7 + i) * .9, RAGANU_VIETA.z + 9 + Math.cos(k) * 5, k + 1.57, 0, ''); });
+  if (kova && kova.tipas === 'r') for (const p of gyviPriesai()) { p.luitas.visible = p.sustinges > 0 && !p.soka; animuokRagana(p.o, p.i, p.x, aukstis(p.x, p.z) + p.aukstai, p.z, p.r, p.smugis, p.sustinges > 0 && !p.soka ? 'stingsta' : p.zemai > 0 ? 'zemai' : p.ruosiasi > 0 ? 'ruosiasi' : ''); p.o.scale.setScalar(1.1 * (1 + p.zalojamas * .15 + (p.ruosiasi > 0 ? Math.sin(laikas * 28) * .05 : 0))); }
 }
 function blogioUzduotis() {
   if (kova && kova.tipas === 't') return pas.taika ? 'Draugiška kova su karaliumi! 💛' : 'Nugalėk tamsos karalių! Saugokis raudono rato!';

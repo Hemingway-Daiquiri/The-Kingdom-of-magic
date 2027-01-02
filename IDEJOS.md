@@ -598,3 +598,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > pagrazink lyderiu veidus
 
 (Padaryta: ✅ gražesni visų penkių lyderių veidai. 💡 Bruožus parinko Claude: ledo – ramus, ugnies – drąsus, tvirto smakro, vandens – didelių akių, augalų – linksmas ir strazdanotas, vėjo dailininkė – svajinga, ilgomis blakstienomis.)
+
+### Keturiasdešimt septintas įrašas: raganų skrydis
+
+> kai raganos skraido padaryk kad jos judetu
+
+(Padaryta: ✅ skrendančios raganos juda. 💡 Kaip juda, parinko Claude: mataruoja kojomis, sukioja lazdelę, dairosi į mus, kikena, pasvyra posūkiuose, plevėsuoja plaukai, apsiaustas ir kepurė, iš šluotos byra kibirkštys, o prieš kovą kartais apsiverčia ore.)
