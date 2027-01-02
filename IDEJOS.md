@@ -706,3 +706,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > vėjo karalystė dabar atrodo kaip sniegas. Reikia kad būtų kaip debesys, su debesų kalnais ir medžiai ir augalai iš debesų, gali būti vietomis lietaus debesys, žaibai ir griaustiniai, kažkur giedra ir debesys pūkiniai. Kaip tikras dangus įvairiomis oro salygomis ir iš to pagaminta visa aplinka.
 
 (Padaryta: ✅ pūkuota debesų žemė, debesų kalnai, medžiai, krūmai ir gėlės iš debesų; ✅ vienoje vietoje lyja, kitoje – audra su žaibais ir griaustiniu, kitur giedra ir pūkiniai debesys. 💡 Parinko Claude: lietus ir audra yra tolimajame karalystės gale iš dviejų pusių; prie lietaus šviečia vaivorykštė; žaibai neskaudina; kuo toliau trenkia, tuo vėliau ir tyliau girdisi griaustinis; audroje aplink sutemsta; dalis medžių rausvi, alyviniai ir gelsvi; malūnai ir kovos ratų stulpai irgi iš debesų.)
+
+### Šešiasdešimt ketvirtas įrašas: grąžintas ugnies lyderis
+
+> tinka tik vejo karalystė, lyderį atkeisk atgal nes blogai atrodo. ir viską perkelk į tikrą versiją
+
+(Padaryta: ✅ vėjo karalystės dangus tinka; ✅ ugnies lyderis vėl su ankstesniais drabužiais, šarvai pagal piešinį (62 įrašas) išimti. 💡 Claude suprato, kad kalbama apie ugnies lyderį, nes tik jis buvo pakeistas.)
