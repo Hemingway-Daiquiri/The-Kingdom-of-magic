@@ -30,6 +30,7 @@ function pradekVeikla(v, kas) {
 // Kai stovime: grąžina true, jei gyvūnas pats turi ką veikti
 function uzsiima(v, kas, dt) {
   const B = BUDAI[kas], vd = zaidejas.kas, w = v.veikla; if (kova || atstumas(v, vd) > VEIKLOS.toli + 3) { v.veikla = null; return false; }
+  if (v === drakonas) { const M = drakonuiGroja(); if (M) { v.veikla = null; juda(v, v, 0, dt, B); ziurekIMuzika(M, dt); return true; } } // groja muzika – šoka (js/sokis.js)
   if (!w) { v.pertrauka = (v.pertrauka ?? tarpo(.6, 2.4)) - dt; juda(v, v, 0, dt, B); if (v.pertrauka <= 0) pradekVeikla(v, kas); return true; }
   w.t += dt; if (w.t > w.iki) { baikVeikla(v); juda(v, v, 0, dt, B); return true; }
   if (w.kas === 'eina') { if (atstumas(v, w.tikslas) < .7) baikVeikla(v); juda(v, w.tikslas || v, 2.4, dt, B); }

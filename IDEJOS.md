@@ -562,3 +562,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > taip noriu
 
 (Padaryta: ✅ koncertas Gėrio karalystėje, kai surinkti visi penki milžiniukai. 💡 Scena su vaivorykšte, daina, šokantys svečiai, fejerverkai ir 10 maisto po pirmo koncerto. Koncertą galima kartoti.)
+
+### Keturiasdešimt pirmas įrašas: drakono šokis
+
+> kai milzinas groja drakonas sukasi padaryk kad drakonas soktu
+
+(Padaryta: ✅ kai groja milžinas ar milžiniukai, drakonas šoka, o ne sukasi ratu. 💡 Keturis judesius – siūbuoja, šokinėja, trepsi, šoka piestu – parinko Claude.)

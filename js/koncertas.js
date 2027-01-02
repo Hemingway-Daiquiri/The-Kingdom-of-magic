@@ -39,7 +39,7 @@ function kurkScena(kar) {
 
 function kvieskKoncerta() {
   const truksta = scenele.nariai.filter(n => !n.o); if (truksta.length) { garsas('ne'); return zinute(`Koncertui dar trūksta milžiniukų: ${truksta.map(n => KARALYSTES[n.k].zenklas).join(' ')} Surask juos kitose karalystėse!`, 4.5); }
-  if (zaidejas.joja) nulipk(); valdyk('l'); const a = scenosTaskas(0, 9.5), b = scenosTaskas(4, 11.5); Object.assign(lyderis, { ...a, r: Math.atan2(SCENA.x - a.x, SCENA.z - a.z), eina: 0 }); Object.assign(drakonas, { ...b, r: lyderis.r, eina: 0 });
+  if (zaidejas.joja) nulipk(); valdyk('l'); const a = scenosTaskas(0, 9.5), b = scenosTaskas(4.4, 8.8); Object.assign(lyderis, { ...a, r: Math.atan2(SCENA.x - a.x, SCENA.z - a.z), eina: 0 }); Object.assign(drakonas, { ...b, r: lyderis.r, eina: 0 });
   kameraKampas = lyderis.r; koncertas = { t: 0, zingsnis: -1, kiek: 0, fejerverkas: 0 }; garsas('pergale'); zinute('Prasideda didysis milžiniukų koncertas! 🎉', 3); perpiesk();
 }
 function baikKoncerta(visas) {
@@ -52,7 +52,6 @@ function atnaujinkKoncerta(dt) {
   k.t += dt; if (atstumas(zaidejas.kas, SCENA) > 27) return baikKoncerta(false); if (k.t >= SKAICIAI.koncertoLaikas) return baikKoncerta(true);
   const nr = Math.floor((k.t - 2.5) / (ZINGSNIS * 16)); while (k.kiek < 5 && nr >= k.kiek) { const n = scenele.nariai.find(q => q.k === KONCERTO_EILE[k.kiek]); n.groja = true; k.kiek++; zinute(KONCERTO_ZODZIAI[n.k], 3); pabirk(...vietaScenoje(n, 2.5), KARALYSTES[n.k].suvis, 26, 6); } // vienas po kito
   const z = Math.floor((k.t - 2.5) / ZINGSNIS); if (z > k.zingsnis && k.t < SKAICIAI.koncertoLaikas - 1.5) { k.zingsnis = z; for (const n of scenele.nariai) { const nata = n.groja && z >= 0 ? DAINA[n.k][z % 32] : null; if (nata === null) continue; n.plakia = 1; n.puse = 1 - n.puse; instrumentoGarsas(MILZINAI[n.k].garsas, nata); } }
-  if (drakonas.sukasi <= 0 && k.kiek > 2 && Math.random() < dt * .35) drakonas.sukasi = 1;
   if (k.kiek === 5 && (k.fejerverkas -= dt) <= 0) { k.fejerverkas = .55; const q = scenosTaskas((Math.random() - .5) * 18, -3 - Math.random() * 3); pabirk(q.x, scenele.y + 8 + Math.random() * 4, q.z, [0xff5a8a, 0xffd93b, 0x5fd3ff, 0x8fe04a, 0xb78bff][Math.floor(Math.random() * 5)], 34, 8); }
 }
 const vietaScenoje = (n, h) => { const t = scenosTaskas(n.x, n.z); return [t.x, scenele.y + h, t.z]; };

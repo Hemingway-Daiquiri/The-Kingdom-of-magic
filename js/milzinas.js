@@ -81,7 +81,7 @@ function darykBugnus() {
 // ----- Dvikova: pirma muzika, tada smūgiai -----
 function pradekMilzina() {
   const V = MILZINO_VIETA; valdyk('l'); zaidejas.ore = zaidejas.skydas = zaidejas.slepiasi = 0;
-  Object.assign(lyderis, { x: V.x, z: V.z + 9.5, r: Math.PI, gyv: lyderis.maks() }); Object.assign(drakonas, { x: V.x + 5, z: V.z + SKAICIAI.arenosDydis + 2, r: Math.PI });
+  Object.assign(lyderis, { x: V.x, z: V.z + 9.5, r: Math.PI, gyv: lyderis.maks() }); Object.assign(drakonas, { x: V.x + 7.5, z: V.z + 4.5, r: -2.1 }); // drakonas šoka šalia, kad jį matytume
   kova = { tipas: 'm', priesai: [], t: 0 }; milzinas.gyv = MZ().gyvybes(); milzinas.ispejo = false; kameraKampas = Math.PI; pradekMuzika(); zinute(MZ().mano.liepk + ', kai nata pasiekia ratą!', 3);
 }
 function pradekMuzika() { Object.assign(milzinas, { faze: 'muzika', jega: SKAICIAI.muzikosPradzia, natosEina: [], kita: kova.t + 2.2, ritmas: 0 }); $('natos').replaceChildren(); $('muzika').hidden = false; $('zMano').textContent = MZ().mano.zenklas; $('zMilzino').textContent = MZ().zenklas; perpiesk(); }

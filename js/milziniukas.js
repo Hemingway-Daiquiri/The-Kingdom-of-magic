@@ -35,7 +35,7 @@ function atnaujinkMilziniuka(dt) {
     return;
   }
   m.islindo = Math.min(1, m.islindo + dt * 1.4); m.groja = Math.max(0, m.groja - dt); const ilsejosi = m.ilsisi > 0; m.ilsisi = Math.max(0, m.ilsisi - dt); if (ilsejosi && !m.ilsisi) perpiesk();
-  if (m.groja > 0) { m.nata -= dt; if (m.nata <= 0) { m.nata = .28; instrumentoGarsas(MZ().garsas); m.puse = 1 - (m.puse || 0); } if (!kova && !pramoga && drakonas.sukasi <= 0) drakonas.sukasi = 1; }
+  if (m.groja > 0) { m.nata -= dt; if (m.nata <= 0) { m.nata = .28; instrumentoGarsas(MZ().garsas); m.puse = 1 - (m.puse || 0); } }
   if (m.islindo < 1) return;
   if (kova) { if (m.ilsisi <= 0 && kova.tipas !== 'm' && kova.t > 3 && gyviPriesai().length) pagrok(); if (m.groja > 0) eik(m, 0, 0, 0, dt); else kovok(m, 'milziniukas', dt); return; }
   palydi(m, 'milziniukas', dt);
