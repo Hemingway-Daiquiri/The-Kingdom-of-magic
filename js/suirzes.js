@@ -22,10 +22,16 @@ function suurzk() {
 }
 function dumaiIsSnerviu(n) { const u = drakonas.o.userData; if (!u.zandas || !drakonas.o.visible) return; const b = burnosVieta(drakonas.o); pabirk(b.x, b.y + .15, b.z, kar === 'ugnis' ? 0xff7a1f : 0x8d929c, n, 1); }
 
+function neleidziaJoti() { // suirzęs drakonas nusipurto ir neleidžia ant savęs lipti, kol nepavalgo
+  const d = drakonas; d.veikla = { kas: 'purtosi', t: 0, iki: VEIKLU_LAIKAS.purtosi, p: 1, a: 0 }; if (!(laikas - suirzimas.urzgia < .9)) suurzk(); suirzimas.kitas = laikas + SUIRZES.urzgia[0];
+  zinute(`Grrr! Drakonas alkanas ir neleidžia ant savęs joti. Pirma pamaitink! ${KARALYSTES[kar].maistoZenklas}`, 3);
+}
+
 function atnaujinkSuirzima(dt) {
   const s = suirzimas, i = issaugota, d = drakonas; if (s.kar !== kar) { s.kar = kar; s.yra = i.sotumas < SUIRZES.alkis; s.kitas = laikas + 2; } if (s.kitas > laikas + 30) s.kitas = laikas + 2;
   if (!s.yra && i.sotumas < SUIRZES.alkis) { s.yra = true; d.veikla = null; if (!kova && !pramoga && !koncertas) { zinute(`Drakonas alkanas ir suirzęs! Duok jam valgyti. ${KARALYSTES[kar].maistoZenklas}`, 3.5); s.kitas = laikas + .1; } }
-  else if (s.yra && i.sotumas >= SUIRZES.alkis) { s.yra = false; d.veikla = null; s.dziaugiasi = laikas; pabirk(d.x, aukstis(d.x, d.z) + 2.4, d.z, 0xff6fa5, 16, 4); zinute('Mmm, skanu! Drakonas nebepyksta. 💛', 2.6); }
+  else if (s.yra && i.sotumas >= SUIRZES.alkis) { s.yra = false; d.veikla = null; s.dziaugiasi = laikas; pabirk(d.x, aukstis(d.x, d.z) + 2.4, d.z, 0xff6fa5, 16, 4); zinute('Mmm, skanu! Drakonas nebepyksta' + (galiSkristi() ? ' ir vėl leidžia joti' : '') + '. 💛', 2.6); }
+  if (s.yra && zaidejas.joja === 'p' && !(uzdavinys && uzdavinys.t === 2)) { nulipk(); neleidziaJoti(); } // išalkęs ore nusileidžia, bet žiedų užduotėlę leidžia baigti
   const ramu = !kova && !pramoga && !koncertas && !drakonuiGroja(), pyk = .55 + .45 * Math.min(1, Math.max(0, (SUIRZES.alkis - i.sotumas) / (SUIRZES.alkis - SUIRZES.labai)));
   s.kiek += ((s.yra && ramu ? pyk : 0) - s.kiek) * Math.min(1, dt * 3); if (!s.yra || !ramu) return;
   if (laikas > s.kitas) { s.kitas = laikas + tarpo(...SUIRZES.urzgia) * (1.4 - pyk * .5); suurzk(); } if ((s.dumai -= dt) < 0) { s.dumai = 1.1; dumaiIsSnerviu(2); }
@@ -34,7 +40,7 @@ function nusisuk(v, dt) { const vd = zaidejas.kas; if (v === vd) return; v.r += 
 
 function rodykSuirzima() {
   const s = suirzimas, d = drakonas, u = d.o.userData, q = s.kiek; if (!s.zn || s.znKar !== kar || s.zn.parent !== scena) { if (s.zn) s.zn.removeFromParent(); s.zn = zenklas(KARALYSTES[kar].maistoZenklas, 1); s.znKar = kar; scena.add(s.zn); }
-  const ur = laikas - (s.urzgia ?? -9), dyd = d.o.scale.x; s.zn.visible = q > .1 && d.o.visible; if (q < .01) return;
+  const ur = laikas - (s.urzgia ?? -9), dyd = d.o.scale.x; s.zn.visible = q > .1 && d.o.visible && zaidejas.joja !== 'p'; if (q < .01) return;
   s.zn.position.set(d.x, d.o.position.y + 3.5 * dyd + .5 + Math.abs(Math.sin(laikas * 3)) * .18, d.z); s.zn.material.opacity = Math.min(1, q * 1.6);
   const w = d.veikla && SUIRZES.veiklos.includes(d.veikla.kas) ? d.veikla : null, st = w ? sklandu(Math.min(1, w.t * 3, (w.iki - w.t) * 3)) * q : 0, k = w && w.kas, K = u.k, G = u.galva, L = u.kojos, Q = u.keliai || [], t = laikas, g = ur >= 0 && ur < 1 ? Math.sin(ur * Math.PI) * q : 0;
   // Visada: nuleista galva, kuprinasi, plaka uodega, trūkčioja sparnai

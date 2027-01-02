@@ -618,3 +618,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > kai drakonas buna alkanas turi buti suirzes
 
 (Padaryta: ✅ alkanas drakonas suirzta. 💡 Kaip pyksta, parinko Claude: urzgia, gurgia pilvas, trepsi, purto galvą, plaka uodega, pučia dūmus iš šnervių ir atsuka mums nugarą, o virš galvos matosi jo maistas. Pamaitintas nurimsta. Per kovą, žaidimą ir šokį nepyksta.)
+
+### Penkiasdešimtas įrašas: suirzęs drakonas neleidžia joti
+
+> b
+
+(Klausimas buvo: ar suirzęs drakonas turi A) tik pykti, B) neleisti ant savęs joti, kol nepavalgys, C) pats nubėgti ieškoti maisto? Padaryta: ✅ alkanas drakonas neleidžia ant savęs joti ir skristi, kol nepavalgys. 💡 Parinko Claude: jei išalksta ore, švelniai nusileidžia, bet pradėtą žiedų užduotėlę leidžia baigti; kiti jojami gyvūnai neša kaip visada.)
