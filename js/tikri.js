@@ -14,10 +14,10 @@ function sulipdyk(g, vardas, { rastas = 'oda', lastele = .05, minksta = .3, kail
 
 // ----- Kuo kiekvienos karalystės žmonės skiriasi -----
 Object.assign(VEIDAI, {
-  lydUgnis: { ...VEIDAI.lyderis, oda: '#c98a64', lupos: '#a85a4c', antakiai: '#1d100b', akys: ['#8a3a12', '#ffb45a'], zandas: .95, smakras: 1, antakis: -.1, kaktos: .45 },
-  lydVanduo: { ...VEIDAI.lyderis, oda: '#a9d6d2', lupos: '#5f9a9c', antakiai: '#0f4a58', akys: ['#0f7f8f', '#b8fff0'], zandas: .82, raudonis: .05, akis: 1.22 },
-  lydAugalai: { ...VEIDAI.lyderis, oda: '#b57f58', lupos: '#96584a', antakiai: '#4a2a14', akys: ['#3a6a22', '#b6dc7a'], zandas: .92, nosis: .92, strazdanos: 1 },
-  lydVejas: { moteris: 1, zandas: .8, smakras: .74, nosis: .76, ilgisN: .9, kaktos: 0, antakis: .1, storis: .85, akis: 1.16, lupa: 1.12, oda: '#f3cdb2', lupos: '#cf6f70', antakiai: '#8a4420', akys: ['#3a78c8', '#c4e4ff'], blakstienos: 1.2, strazdanos: 1, sypsena: 1.1, raudonis: .55 },
+  lydUgnis: { ...VEIDAI.lyderis, oda: '#d79a70', lupos: '#b4604e', antakiai: '#1d100b', akys: ['#9a4a14', '#ffc46a'], zandas: 1.06, smakras: 1.14, nosis: 1.02, storis: 1.7, akis: 1.14, sypsena: 1, kampas: 1.2, pieva: .84 }, // drąsus
+  lydVanduo: { ...VEIDAI.lyderis, oda: '#b4e2dc', lupos: '#4f9aa4', antakiai: '#0f4a58', akys: ['#0f8f9f', '#c8fff4'], zandas: .9, smakras: .92, nosis: .84, storis: 1.2, akis: 1.3, raudonis: .3, kampas: 1.5, pieva: .9 }, // vandens gyventojas
+  lydAugalai: { ...VEIDAI.lyderis, oda: '#c48e64', lupos: '#ac6250', antakiai: '#4a2a14', akys: ['#3f8a26', '#c4ee88'], zandas: 1.04, smakras: 1, nosis: 1, akis: 1.24, sypsena: 1.7, strazdanos: 1, pieva: 1.08 }, // linksmas
+  lydVejas: { ...VEIDAI.karaliene, oda: '#f9d8c2', lupos: '#d9707a', antakiai: '#8a4420', akys: ['#3a80d8', '#cdebff'], zandas: .88, smakras: .84, nosis: .82, storis: 1.05, akis: 1.32, lupa: 1, sypsena: 1.6, raudonis: .6, blakstienos: 1.6, seseliai: '#c9b6ea', strazdanos: 1, kampas: .7, pieva: 1, rastas: null }, // svajinga dailininkė
   ragana: { oda: '#8fae5c', lupos: '#5f6a34', antakiai: '#3a3a2a', akys: ['#a87a08', '#ffe25a'], zandas: .78, smakras: 1.35, nosis: 1.75, ilgisN: 1.9, kaktos: .9, antakis: -.5, storis: 1.4, akis: 1, lupa: .6, sypsena: .9, raudonis: .08, raukslesV: 1 },
   tamsusKaralius: { oda: '#a393b4', lupos: '#6a4a68', antakiai: '#17101e', akys: ['#a01020', '#ff7a4a'], zandas: 1.05, smakras: 1.2, nosis: 1.15, ilgisN: 1.2, kaktos: 1, antakis: -.55, storis: 1.7, akis: .92, lupa: .7, sypsena: -.6, raudonis: .05, raukslesV: .8, barzda: '#1c1426', barzdosTipas: 'ilga' },
   sutaikytas: { oda: '#c4b2cc', lupos: '#8a627c', antakiai: '#3a2c4a', akys: ['#1f8fa8', '#b4f6ff'], zandas: 1.05, smakras: 1.1, nosis: 1.1, ilgisN: 1.1, kaktos: .3, antakis: .1, storis: 1.4, akis: 1.05, lupa: .8, sypsena: 1, raudonis: .3, raukslesV: .5, barzda: '#463659', barzdosTipas: 'ilga' },

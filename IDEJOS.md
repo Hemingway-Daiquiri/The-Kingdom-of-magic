@@ -592,3 +592,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padaryk kad pauksitis turetu galva
 
 (Padaryta: ✅ vėjo paukštis turi galvą. Dėl klaidos ji buvo pasislėpusi po kaklo plunksnomis, matėsi tik akys ir snapas. 💡 Galvos dydį ir plunksnų kuodą parinko Claude.)
+
+### Keturiasdešimt šeštas įrašas: lyderių veidai
+
+> pagrazink lyderiu veidus
+
+(Padaryta: ✅ gražesni visų penkių lyderių veidai. 💡 Bruožus parinko Claude: ledo – ramus, ugnies – drąsus, tvirto smakro, vandens – didelių akių, augalų – linksmas ir strazdanotas, vėjo dailininkė – svajinga, ilgomis blakstienomis.)
