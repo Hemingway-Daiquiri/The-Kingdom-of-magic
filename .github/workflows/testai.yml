@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        testai: [atsidarymas, paslaptys dydis kelias orai, kovos sklandumas, pazanga telefonas telefonoEkranai taupymas greitaPradzia]
+        testai: [atsidarymas, paslaptys dydis kelias orai plaukimas, kovos sklandumas, pazanga telefonas telefonoEkranai taupymas greitaPradzia]
     steps:
       - uses: actions/checkout@v5
         with:
