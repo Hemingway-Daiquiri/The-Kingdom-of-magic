@@ -778,4 +778,4 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 
 > c
 
-(Atsakymas į klausimą „A) tinka, perkelk, B) norime kitokių šarvų, C) norime kitokio trišakio, pavyzdžiui, auksinio?“. Padaryta: auksinis trišakis lenktais smaigaliais su žydru akmeniu. 🔎 Šeima dar renkasi iš trijų: auksinis, krištolinis ar koralinis su perlais.)
+(Atsakymas į klausimą „A) tinka, perkelk, B) norime kitokių šarvų, C) norime kitokio trišakio, pavyzdžiui, auksinio?“. Padaryta: ✅ auksinis trišakis lenktais smaigaliais su žydru akmeniu – jį šeima išsirinko iš trijų: auksinis, krištolinis, koralinis su perlais.)
