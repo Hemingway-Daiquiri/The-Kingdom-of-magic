@@ -33,7 +33,7 @@ const baitai = t => new TextEncoder().encode(t);
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 
 async function parasas(env, tekstas) {
-  const raktas = await crypto.subtle.importKey('raw', baitai(env.SLAPTAZODIS), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const raktas = await crypto.subtle.importKey('raw', baitai(env.CREATOR_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', raktas, baitai(tekstas)));
 }
 function vienodi(a, b) {
@@ -62,7 +62,7 @@ async function prisijungti(req, env) {
   ]);
   const { visi, mano } = kiek.results[0];
   if (mano > BANDYMAI_ADRESUI || visi > BANDYMAI_VISIEMS) return klaida('Per daug bandymų. Pabandykite po 15 minučių.', 429);
-  if (typeof slaptazodis !== 'string' || !vienodi(await parasas(env, 'p:' + slaptazodis), await parasas(env, 'p:' + env.SLAPTAZODIS)))
+  if (typeof slaptazodis !== 'string' || !vienodi(await parasas(env, 'p:' + slaptazodis), await parasas(env, 'p:' + env.CREATOR_PASSWORD)))
     return klaida('Slaptažodis neteisingas.', 401);
   await env.DB.prepare('DELETE FROM bandymai WHERE adresas = ?').bind(adresas).run();
   const sekundes = SESIJOS_DIENOS * 86400, iki = String(dabar + sekundes * 1000);
@@ -72,7 +72,7 @@ async function prisijungti(req, env) {
 async function uzrasyk(req, env) {
   const formatas = FORMATAI[(req.headers.get('X-Formatas') || '').split(';')[0].trim().toLowerCase()];
   if (!formatas) return klaida('Šio telefono įrašo formato nepažįstu.', 415);
-  if (!env.GEMINI_RAKTAS) return klaida('Dar neįvestas „Gemini“ raktas.', 503);
+  if (!env.GEMINI_API_KEY) return klaida('Dar neįvestas „Gemini“ raktas.', 503);
   if (Number(req.headers.get('Content-Length')) > DIDZIAUSIAS_IRASAS) return klaida('Įrašas per ilgas.', 413);
   const garsas = await req.text();
   if (garsas.length > DIDZIAUSIAS_IRASAS) return klaida('Įrašas per ilgas.', 413);
@@ -86,7 +86,7 @@ async function uzrasyk(req, env) {
   try {
     ats = await fetch((env.GEMINI_ADRESAS || 'https://generativelanguage.googleapis.com') + '/v1beta/interactions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_RAKTAS },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       // store: false – prašome „Google“ užklausos ir atsakymo nesaugoti vėlesniam skaitymui.
       body: JSON.stringify({
         model: MODELIS, store: false,
@@ -121,7 +121,7 @@ async function issaugok(req, env) {
 
 async function api(req, env) {
   const kelias = new URL(req.url).pathname, ka = req.method + ' ' + kelias;
-  if ((env.SLAPTAZODIS || '').length < MAZ_SLAPTAZODIS) return klaida(`Programėlė dar neparuošta: reikia bent ${MAZ_SLAPTAZODIS} ženklų slaptažodžio.`, 503);
+  if ((env.CREATOR_PASSWORD || '').length < MAZ_SLAPTAZODIS) return klaida(`Programėlė dar neparuošta: reikia bent ${MAZ_SLAPTAZODIS} ženklų slaptažodžio.`, 503);
   if (req.method !== 'GET' && req.headers.get('Origin') !== new URL(req.url).origin) return klaida('Neleidžiama.', 403);
 
   lentelesYra ??= env.DB.batch(LENTELES.map(l => env.DB.prepare(l))).catch(e => { lentelesYra = undefined; throw e; });
