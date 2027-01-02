@@ -82,7 +82,7 @@ const veliau = (s, f) => velesni.push({ iki: laikas + s, f, kova }); // įvyks t
 function atnaujinkVelesnius() { for (let i = velesni.length - 1; i >= 0; i--) { const q = velesni[i]; if (q.kova !== kova) velesni.splice(i, 1); else if (laikas >= q.iki) { velesni.splice(i, 1); q.f(); } } }
 function kitasDerinio(v) { // lyderis: smūgiai eina deriniu
   if (!v.derinys || laikas - v.smoge > SMUGIAI.deriniuiIki || laikas < v.smoge || v.derNr >= v.derinys.length) { let n; do n = Math.random() * DERINIAI.length | 0; while (DERINIAI[n] === v.derinys); v.derinys = DERINIAI[n]; v.derNr = 0; }
-  v.smoge = laikas; const m = v.derinys[v.derNr++]; return m === 'skydu' && v === lyderis && (kar === 'vejas' || kar === 'augalai') ? 'spyris' : m;
+  v.smoge = laikas; const m = v.derinys[v.derNr++]; return m === 'skydu' && v === lyderis && ['vejas', 'augalai', 'vanduo'].includes(kar) ? 'spyris' : m;
 }
 const kitoks = (v, t) => { let m; do m = t[Math.random() * t.length | 0]; while (t.length > 1 && m === v.anksciau); return v.anksciau = m; };
 function suduzgina(p) { // pataikius: trumpas sustojimas ir priešas susverdi
