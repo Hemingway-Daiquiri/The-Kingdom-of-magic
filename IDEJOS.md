@@ -656,3 +656,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > taip perkelkime į tikrąją versiją
 
 (Padaryta: ✅ žaidimas perkeltas į tikrąją versiją; telefone yra mygtukas „Per visą ekraną“, o „iPhone“ telefone jis parodo, kaip žaidimą įsidėti į pradžios ekraną. 💡 Ikona – ugnies drakonas, ją parinko Claude.)
+
+### Penkiasdešimt šeštas įrašas: vandens lyderio rūbas pagal piešinį
+
+> čia yra vandens lyderio rūbas
+
+(Vaikų piešinys: violetiniai marškiniai trumpomis rankovėmis su rausvais trikampiukais, mėlyna smaile ir rombais; rausvos žvynuotos kelnės mėlynais krašteliais, prie blauzdų po du mėlynus pelekus; mėlyni batai su baltomis smailėmis; mėlynas trikampis skydas su rausvu trikampiu ir mėlynu rombu; mėlyna lazda su rausva juosta, rombu viršuje ir smaigaliu apačioje. Padaryta: ✅ viskas pagal piešinį, vietoj anksčiau Claude sugalvoto rūbo ir vietoj kardo. 💡 Pelekai ant galvos palikti tokie, kokie buvo.)
