@@ -122,8 +122,8 @@ function atnaujinkKaraliene(dt) {
     if (d > arti) eik(s, (t.x - s.x) / d, (t.z - s.z) / d, 5, dt, 0); else { eik(s, 0, 0, 0, dt); const a = p ? Math.atan2(t.x - s.x, t.z - s.z) : Math.PI; s.r += Math.atan2(Math.sin(a - s.r), Math.cos(a - s.r)) * Math.min(1, dt * 8); if (p && s.laukia <= 0) { s.smugis = 1; s.laukia = SKAICIAI.sargoPoilsis; zeiskPriesa(p, SKAICIAI.smugioStiprumas); } }
   }
 }
-function rodykKaraliene(dt) {
-  const k = karaliene; if (!k) return; const u = k.o.userData, v = zaidejas.kas, arti = atstumas(v, k) < 14, t = k.baime > .15 && k.nuo ? Math.atan2(k.nuo.x - k.x, k.nuo.z - k.z) + .55 * k.baime : arti ? Math.atan2(v.x - k.x, v.z - k.z) : Math.PI, s = Math.sin(laikas * 1.8);
+function rodykKaraliene(dt) { // stovi prieš sostą ir žiūri tiesiai, paskui mus nesisuka (pasisuka tik į priešą, kurio bijo)
+  const k = karaliene; if (!k) return; const u = k.o.userData, t = k.baime > .15 && k.nuo ? Math.atan2(k.nuo.x - k.x, k.nuo.z - k.z) + .55 * k.baime : Math.PI, s = Math.sin(laikas * 1.8);
   k.r += Math.atan2(Math.sin(t - k.r), Math.cos(t - k.r)) * Math.min(1, dt * 3); k.o.rotation.y = k.r; k.o.visible = k.nera <= 0; k.o.scale.setScalar(1 + k.zalojamas * .4);
   u.galva.rotation.z = s * .05; u.k.rotation.z = s * .02; u.rankos && u.rankos.forEach((r, n) => r.rotation.z = (n ? -1 : 1) * s * .07);
   if (u.vanduo) judinkVandeni(u.vanduo, 0, 0, 0); rodykJausmus(k, u, dt); k.zn.visible = vyksta && !kova && k.nera <= 0 && karalieneLaukia(); k.zn.position.set(k.x, aukstis(k.x, k.z) + 6.6 + (u.ugis || 0) * .4 + Math.sin(laikas * 3) * .25, k.z);

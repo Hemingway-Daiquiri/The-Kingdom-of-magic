@@ -624,3 +624,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > b
 
 (Klausimas buvo: ar suirzęs drakonas turi A) tik pykti, B) neleisti ant savęs joti, kol nepavalgys, C) pats nubėgti ieškoti maisto? Padaryta: ✅ alkanas drakonas neleidžia ant savęs joti ir skristi, kol nepavalgys. 💡 Parinko Claude: jei išalksta ore, švelniai nusileidžia, bet pradėtą žiedų užduotėlę leidžia baigti; kiti jojami gyvūnai neša kaip visada.)
+
+### Penkiasdešimt pirmas įrašas: karaliai nesisuka
+
+> karalienes ir karalei turi nesisukt i mane
+
+(Padaryta: ✅ karalienės, debesų karalius ir tamsos karalius nebesisuka paskui mus, stovi ir žiūri tiesiai. 💡 Per puolimą karalienė vis tiek pasisuka į priešą, kurio bijo, o tamsos karalius kovoje sukasi, nes kovoja.)

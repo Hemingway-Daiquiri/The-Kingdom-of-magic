@@ -126,9 +126,9 @@ function atnaujinkKaraliu(dt) {
   pabirk(x, aukstis(0, 20) + 6 + Math.random() * 4, 16 + Math.random() * 6, [0xff5a8a, 0xffd93b, 0x5ad1ff, 0x7dff8a, 0xc77bff][Math.floor(Math.random() * 5)], 22, 8);
 }
 function rodykKaraliu(dt) {
-  const k = tamsosKaralius; if (!k) return; const kovoja = !!kova && kova.tipas === 't', v = zaidejas.kas, y = aukstis(k.x, k.z); if (!kovoja) k.zyme.visible = false;
+  const k = tamsosKaralius; if (!k) return; const kovoja = !!kova && kova.tipas === 't', y = aukstis(k.x, k.z); if (!kovoja) k.zyme.visible = false;
   k.o.visible = !!pas.atverti && !kovoja; k.zn.visible = k.o.visible && vyksta && !pokalbis; k.zn.position.set(k.x, y + 7 + Math.sin(laikas * 3) * .25, k.z);
-  const t = Math.atan2(v.x - k.x, v.z - k.z); k.r += Math.atan2(Math.sin(t - k.r), Math.cos(t - k.r)) * Math.min(1, dt * 3); k.o.position.set(k.x, y, k.z); k.o.rotation.y = k.r; judink(k.o, laikas, 0, 0, false);
+  k.r = Math.PI; k.o.position.set(k.x, y, k.z); k.o.rotation.y = k.r; judink(k.o, laikas, 0, 0, false);
   const linksma = k.svente > 0 ? 1 : .25; if (pas.taika) k.o.position.y += Math.abs(Math.sin(laikas * 4)) * .5 * linksma;
   for (const s of k.sveciai) { const f = laikas * 5 + s.i * 1.3; s.o.position.set(s.x, aukstis(s.x, s.z) + Math.abs(Math.sin(f)) * .55 * linksma, s.z); s.o.rotation.y = Math.atan2(-s.x, 12 - s.z) + Math.sin(f * .5) * .3 * linksma; if (s.l) judink(s.o, laikas + s.i, 0, 0, false); else if (s.o.userData.vanduo) judinkVandeni(s.o.userData.vanduo, 0, 0, 0); }
 }
