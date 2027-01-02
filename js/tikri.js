@@ -28,7 +28,7 @@ VEIDAI.karAugalai = { ...VEIDAI.karaliene, oda: '#b98a62', lupos: '#b2565a', ant
 for (const k of ['karUgnis', 'karAugalai']) VEIDAI[k + 'Bijo'] = issigandes(VEIDAI[k]);
 const LYDERIU_ISVAIZDA = { // PA – paltas, PT – jo šešėliai, KA – apvadai, BA – batai, KE – kelnės, as – ašmenys
   ledas: { PA: 0x2c4a72, PT: 0x1c3150, KA: 0xe9e4dc, BA: 0x3b2a22, KE: 0x25324a, veidas: 'lyderis', as: [0x7fc4f0, 0xf2fcff], skydas: ['#3f79b8', '#163a6e', '#0c2346', '#dfe9f2'] },
-  ugnis: { PA: 0x6b221a, PT: 0x34110e, KA: 0x3a211a, BA: 0x1f1512, KE: 0x2c1c1a, veidas: 'lydUgnis', as: [0x5a140a, 0xffb040], skydas: ['#a8341c', '#4a100a', '#2a0805', '#f2b04a'] },
+  ugnis: { PA: 0x58261f, PT: 0x2c120f, KA: 0x33201a, BA: 0x2e1a11, BT: 0x4d2d1b, KE: 0x4d423c, KT: 0x140d0a, PD: 0x0c0807, SG: 0xb08a4a, veidas: 'lydUgnis', as: [0x5a140a, 0xffb040], skydas: ['#a8341c', '#4a100a', '#2a0805', '#f2b04a'] },
   vanduo: { PA: 0x1d3f86, PT: 0x101f4e, KA: 0xe6cfae, BA: 0x14294f, KE: 0x1a3570, veidas: 'lydVanduo', as: [0x2a9aa8, 0xd8fff4], skydas: ['#f0d9c2', '#c98f78', '#8a5a4c', '#fff4e6'] },
   augalai: { PA: 0x4a6a2c, PT: 0x2a4018, KA: 0x6f8a3a, BA: 0x4a3220, KE: 0x54452c, veidas: 'lydAugalai' },
   vejas: { PA: 0x8fa8dc, PT: 0x6278b8, KA: 0xf6f6fb, BA: 0xe6e2ee, KE: 0xd9dcf0, veidas: 'lydVejas' }

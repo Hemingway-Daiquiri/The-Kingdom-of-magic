@@ -1,0 +1,11 @@
+// Ugnies lyderio batai ir kelnės (prie palto su kailiu): tikri odiniai batai ir medžiaginės kelnės, sukištos į juos.
+function ugniesKelnes(K, lastele, { KE, KT }) { // laisvos, su klostėmis ir šonine siūle, ties keliu šiek tiek išpūstos
+  return lipdyk([kaps(0, [0, 1.3, 0], [0, 1.1, 0], .128, .142, KE, .07), ...DPI.flatMap((p, i) => [kaps(2 + i, [.092 * p, 1.07, 0], [.114 * p, .76, .004], .112, .1, KE, .035), elips(2 + i, .116 * p, .68, .006, .112, .075, .116, KE, .05), kaps(6 + i, [.116 * p, .64, .004], [.117 * p, .5, -.005], .1, .082, KE, .04),
+    ...[[.8, .45], [.725, -.4], [.645, .35]].map(([y, k], n) => kaps(n < 2 ? 2 + i : 6 + i, [.04 * p, y + k * .05, .094], [.185 * p, y - k * .05, .08], .01, .015, KE, .028)), kaps(2 + i, [.212 * p, 1, 0], [.222 * p, .68, 0], .009, .009, KT, .012)])], K, lastele);
+}
+function ugniesBatai(K, lastele, { BA, BT, KT, PD, SG }) { // atlenktas viršus, diržas su sagtimi, apvali nosis, padas ir kulnas
+  return lipdyk(DPI.flatMap((p, i) => { const X = .118 * p, b = 6 + i; return [kaps(b, [X, .52, -.002], [X, .32, -.02], .096, .082, BA, .03), kaps(b, [X, .32, -.02], [X, .13, -.014], .082, .066, BA, .04), kaps(b, [X, .535, -.002], [X, .475, -.004], .108, .104, BT, .006), ziedas(b, X, .47, -.005, .104, .106, .01, KT, .006),
+    elips(b, X, .09, -.01, .07, .075, .085, BA, .04), elips(b, X, .09, .09, .066, .052, .14, BA, .05), elips(b, X, .076, .185, .06, .042, .09, BA, .03), kaps(b, [X - .05, .1, .15], [X + .05, .1, .15], .018, .018, BT, .01), ...[0, 1, 2].map(q => kaps(b, [X - .03, .158 - q * .014, .052 + q * .032], [X + .03, .158 - q * .014, .052 + q * .032], .008, .008, KT, .004)), ziedas(b, X, .17, -.01, .07, .075, .014, KT, .006), elips(b, X + .05 * p, .172, .045, .022, .022, .022, SG, .003),
+    elips(b, X, .026, .15, .078, .024, .138, PD, .004), elips(b, X, .028, .03, .064, .02, .12, PD, .004), kaps(b, [X, .042, -.055], [X, .012, -.055], .066, .066, PD, .005),
+    elips(8 + i, .43 * p, 1.1, .12, .045, .065, .06, KT, .03), ...[0, 1, 2, 3].map(q => kaps(8 + i, [(.455 - q * .004) * p, 1.07 - q * .012, .165 - q * .035], [.415 * p, 1.02, .155 - q * .03], .018, .015, KT, .012)), kaps(8 + i, [.4 * p, 1.12, .15], [.385 * p, 1.06, .19], .018, .015, KT, .015)]; }), K, lastele); // apačioje – odinės pirštinės, kaip ir buvo
+}
