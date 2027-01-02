@@ -136,6 +136,16 @@ const TESTAI = {
       await p.evaluate(() => suk(1)); await p.tap('#mygtukai .pagr'); await p.evaluate(() => suk(1 / 30)); turi(await p.evaluate(() => lyderis.smugis > 0), `${kur}: smūgio mygtukas neveikia`); await baik(p);
     }
     return 'stačias ir gulsčias telefonas';
+  },
+
+  async taupymas() { // telefonas neturi kaisti: nepiešiame dažniau, negu reikia, o lengvesni telefono vaizdai tikrai nusipiešia
+    const p = await atidaryk({ telefonas: true, ekranas: { width: 390, height: 700 }, laikrodis: false, pazanga: { 'karalyste-vejas': { karNr: 3, geris: 2, maitinta: 1, zaista: 1 } } });
+    const kiek = () => p.evaluate(() => { const tikras = kadras; let n = 0; kadras = t => { n++; pries = t; }; const nuo = pries; for (let i = 1; i <= 1200; i++) ciklas(nuo + i * 1000 / 120); kadras = tikras; return n / 10; }); // 120 kartų per sekundę atsinaujinantis ekranas
+    const pradzia = await kiek(); await p.click('#korteles [data-k=vejas]'); await p.waitForFunction(() => kar === 'vejas'); await pasiruoses(p); await p.tap('#zaisti'); await atvykom(p);
+    await p.evaluate(() => { paskutinisLietimas = performance.now(); }); const zaidziant = await kiek(); await p.evaluate(() => { paskutinisLietimas = -1e9; }); const ramiai = await kiek();
+    turi(pradzia <= 21, `pradžios ekrane piešiama ${pradzia} k./s`); turi(zaidziant >= 28 && zaidziant <= 31, `žaidžiant piešiama ${zaidziant} k./s`); turi(ramiai <= 21, `kai niekas nespaudžia, piešiama ${ramiai} k./s`);
+    turi(await p.evaluate(() => ryskumas() <= GREITIS.ryskumasTel), 'telefone per ryškus vaizdas'); const blogos = await p.evaluate(() => { piesk(); piesk(); const gl = piesejas.getContext(); return piesejas.info.programs.filter(q => !gl.getProgramParameter(q.program, gl.LINK_STATUS)).map(q => q.cacheKey.slice(0, 60)); });
+    turi(!blogos.length, `nenusipiešia: ${blogos.join('; ')}`); await baik(p); return `pradžioje ${pradzia}, žaidžiant ${zaidziant}, ramiai ${ramiai} k./s`;
   }
 };
 

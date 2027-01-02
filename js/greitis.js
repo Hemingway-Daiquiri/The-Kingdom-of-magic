@@ -1,27 +1,35 @@
 // Kad žaidimas nestrigtų: nepiešiame to, ko nesimato, o silpnesniame įrenginyje patys parenkame lengvesnį vaizdą.
 const GREITIS = {
-  norime: 50,        // tiek vaizdų per sekundę norime; jei mažiau – vaizdą palengviname
+  kadrai: 60,        // daugiausia vaizdų per sekundę kompiuteryje
+  kadraiTel: 30,     // daugiausia vaizdų per sekundę telefone: daugiau akis beveik nemato, o telefonas kaista
+  kadraiRamu: 30,    // kompiuteryje, kai nieko nevyksta
+  kadraiRamuTel: 20, // telefone, kai nieko nevyksta: pradžios ekranas, pokalbis, žemėlapis arba niekas nespaudžia
+  ramuPo: 20,        // po kiek sekundžių be paspaudimų laikome, kad nieko nevyksta
+  norime: .83,       // kokios dalies tų vaizdų būtinai norime; jei mažiau – vaizdą palengviname
   matuojame: 1.5,    // kiek sekundžių matuojame prieš spręsdami
   taskuKomp: 4.2e6,  // daugiausia taškelių ekrane kompiuteryje
-  taskuTel: 2.4e6,   // daugiausia taškelių ekrane telefone ir planšetėje
+  taskuTel: 1.1e6,   // daugiausia taškelių ekrane telefone ir planšetėje
+  ryskumasTel: 1.5,  // daugiausia taškelių vienam ekrano taškui telefone
   // Vaizdo lygiai: kiek ryškus, kas kiek vaizdų atnaujinami šešėliai, kiek piešiama kailio ir tolimos žolės
-  lygiai: [{ r: 1, s: 1, k: 1, z: 1 }, { r: .85, s: 2, k: 1, z: .75 }, { r: .72, s: 2, k: .6, z: .5 }, { r: .6, s: 3, k: .5, z: .4 }, { r: .5, s: 4, k: .35, z: .3 }]
+  lygiai: [{ r: 1, s: 1, k: 1, z: 1 }, { r: .85, s: 2, k: 1, z: .75 }, { r: .72, s: 2, k: .6, z: .5 }, { r: .6, s: 3, k: .5, z: .4 }, { r: .5, s: 4, k: .35, z: .3 }],
+  lygiaiTel: [{ r: 1, s: 2, k: 1, z: .75 }, { r: .87, s: 2, k: .6, z: .6 }, { r: .75, s: 3, k: .6, z: .5 }, { r: .65, s: 3, k: .5, z: .4 }, { r: .55, s: 4, k: .35, z: .3 }] // tas pats telefone
 };
+const arTelefone = matchMedia('(pointer: coarse)').matches, LYGIO_VIETA = arTelefone ? 'vaizdo-lygis-tel' : 'vaizdo-lygis', LYGIAI = arTelefone ? GREITIS.lygiaiTel : GREITIS.lygiai;
 let vaizdoLygis = 0, kadroNr = 0, pauzePiesti = false;
-try { vaizdoLygis = Math.min(3, Math.max(0, +localStorage.getItem('vaizdo-lygis') || 0)); } catch (e) { /* naršyklė neleidžia saugoti */ }
-const lygisDabar = () => GREITIS.lygiai[vaizdoLygis];
-function ryskumas() { const t = matchMedia('(pointer: coarse)').matches ? GREITIS.taskuTel : GREITIS.taskuKomp; return Math.max(.6, Math.min(devicePixelRatio || 1, 2, Math.sqrt(t / Math.max(1, innerWidth * innerHeight))) * lygisDabar().r); }
+try { vaizdoLygis = Math.min(3, Math.max(0, +localStorage.getItem(LYGIO_VIETA) || 0)); } catch (e) { /* naršyklė neleidžia saugoti */ }
+const lygisDabar = () => LYGIAI[vaizdoLygis];
+function ryskumas() { const t = arTelefone ? GREITIS.taskuTel : GREITIS.taskuKomp; return Math.max(.6, Math.min(devicePixelRatio || 1, arTelefone ? GREITIS.ryskumasTel : 2, Math.sqrt(t / Math.max(1, innerWidth * innerHeight))) * lygisDabar().r); }
 
 // Jei palengvinus vaizdą greičiau netapo, vadinasi, stabdo ne vaizdas (pvz., telefonas taupo bateriją) – grąžiname gražesnį
 let grMatuota = 0, grKadru = 0, grBuvo = 0, grRamu = 0, grPalauk = 0, grKilo = 0;
-function keiskLygi(n) { vaizdoLygis = n; try { localStorage.setItem('vaizdo-lygis', n); } catch (e) { /* naršyklė neleidžia saugoti */ } dydis(); }
+function keiskLygi(n) { vaizdoLygis = n; try { localStorage.setItem(LYGIO_VIETA, n); } catch (e) { /* naršyklė neleidžia saugoti */ } dydis(); }
 function saugokGreiti(dt) { // dt – tikras laikas tarp vaizdų
-  if (document.hidden || dt <= 0 || dt > .4 || keliauja || pauzePiesti) { grMatuota = grKadru = 0; return; }
+  if (document.hidden || dt <= 0 || dt > .4 || keliauja || pauzePiesti || arRamu()) { grMatuota = grKadru = 0; return; }
   grMatuota += dt; grKadru++; if (grMatuota < GREITIS.matuojame) return;
-  const g = grKadru / grMatuota; grMatuota = grKadru = 0; if (grPalauk > 0) { grPalauk--; return; }
+  const N = arTelefone ? GREITIS.kadraiTel : GREITIS.kadrai, g = grKadru / grMatuota; grMatuota = grKadru = 0; if (grPalauk > 0) { grPalauk--; return; }
   if (grBuvo) { const b = grBuvo; grBuvo = 0; if (g < b * 1.07 && vaizdoLygis > 0) { grPalauk = 30; return keiskLygi(vaizdoLygis - 1); } }
-  if (g < GREITIS.norime && vaizdoLygis < GREITIS.lygiai.length - 1) { grBuvo = g; grRamu = 0; return keiskLygi(Math.min(GREITIS.lygiai.length - 1, vaizdoLygis + (g < 24 ? 2 : 1))); }
-  grRamu = g > 57 ? grRamu + 1 : 0; if (vaizdoLygis > 0 && grRamu > 12 && grKilo < 2) { grKilo++; grRamu = 0; keiskLygi(vaizdoLygis - 1); } // viskas lekia – pabandome gražiau
+  if (g < N * GREITIS.norime && vaizdoLygis < LYGIAI.length - 1) { grBuvo = g; grRamu = 0; return keiskLygi(Math.min(LYGIAI.length - 1, vaizdoLygis + (g < N * .4 ? 2 : 1))); }
+  grRamu = g > N * .95 ? grRamu + 1 : 0; if (vaizdoLygis > 0 && grRamu > (arTelefone ? 60 : 12) && grKilo < (arTelefone ? 1 : 2)) { grKilo++; grRamu = 0; keiskLygi(vaizdoLygis - 1); } // viskas lekia – pabandome gražiau
 }
 
 // ----- Ko nesimato, to nepiešiame -----
@@ -52,10 +60,10 @@ function atrinkMatomus() {
 // ----- Piešimas -----
 function piesk() {
   if (pauzePiesti) return; kadroNr++; const S = piesejas.shadowMap, l = lygisDabar(); S.autoUpdate = false; if (kadroNr % l.s === 0) S.needsUpdate = true;
-  atrinkMatomus(); piesejas.render(scena, kamera);
+  paruoskLengvus(); atrinkMatomus(); piesejas.render(scena, kamera);
 }
 async function paruoskVaizda() { // vaizdo plokštė pasiruošia iš anksto, kad atvykus nesustingtų
-  if (!piesejas || !piesejas.compileAsync) return; pauzePiesti = true; try { await Promise.race([piesejas.compileAsync(scena, kamera), new Promise(r => setTimeout(r, 6000))]); } catch (e) { /* paruoš piešdama */ } pauzePiesti = false; piesejas.shadowMap.needsUpdate = true; SODINIAI.lygis = -1;
+  if (!piesejas || !piesejas.compileAsync) return; pauzePiesti = true; paruoskLengvus(); try { await Promise.race([piesejas.compileAsync(scena, kamera), new Promise(r => setTimeout(r, 6000))]); } catch (e) { /* paruoš piešdama */ } pauzePiesti = false; piesejas.shadowMap.needsUpdate = true; SODINIAI.lygis = -1;
 }
 
 // ----- Atmintis: išvykus iš karalystės jos dalykai paleidžiami -----

@@ -13,12 +13,12 @@ RASTAI.pukai = (u, v) => { const B = P => { const [a] = lasteles(u, v, P); retur
 RASTAI.kauburiai = (u, v) => { // dideli minkšti kauburiai be aštrių siūlių – debesies žemei
   const B = (P, s) => { const L = lastLentele(P), x = u * P, y = v * P, i = Math.floor(x), j = Math.floor(y); let m = 0; for (let q = -1; q < 2; q++) for (let w = -1; w < 2; w++) { const k = (((j + w) % P + P) % P * P + ((i + q) % P + P) % P) * 2, X = i + q + .5 + (L[k] - .5) * .85 - x, Y = j + w + .5 + (L[k + 1] - .5) * .85 - y; m += Math.exp(-(X * X + Y * Y) * s); } return m; };
   const h = Math.min(1.25, B(4, 4.5)) + B(10, 4) * .22, f = pfb(u, v, 8, 4); return [h * 1.5 + f * .35, .27 + h * .14 + (f - .47) * .16, .5]; };
-function debesiesMedziaga(spalva, { rastas = 'pukai', t = .32, n = .55, kietas = 0, ...kita } = {}) {
-  const m = tikra(rastas, { spalva, vertexColors: true, t, n, a: .6, roughness: 1, envMapIntensity: .55, kr: 0xffffff, ks: .22, ...kita }), pries = m.onBeforeCompile;
+function debesiesMedziaga(spalva, { rastas = 'pukai', t = .32, n = .55, kietas = 0, zeme = 0, ...kita } = {}) {
+  const m = tikra(rastas, { spalva, vertexColors: true, t, n, zeme, a: .6, roughness: 1, envMapIntensity: .55, kr: 0xffffff, ks: .22, ...kita }), pries = m.onBeforeCompile;
   m.onBeforeCompile = s => { pries(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float ze = saturate(dot(normalize(vNormal), normalize(vViewPosition))); vec3 zu = inverseTransformDirection(normal, viewMatrix);
 outgoingLight = mix(outgoingLight * vec3(.56, .66, .93) + diffuseColor.rgb * vec3(.07, .1, .2), outgoingLight, smoothstep(-.75, .75, zu.y)); outgoingLight += diffuseColor.rgb * pow(1. - ze, 2.5) * .22;
 #include <opaque_fragment>`).replace('#include <dithering_fragment>', `#include <dithering_fragment>${kietas ? '' : '\ngl_FragColor.a = smoothstep(.02, .42, ze + (zA.b - .45) * .9);'}`); };
-  if (!kietas) m.alphaToCoverage = true; m.customProgramCacheKey = () => 'debesis' + !!kietas; return m; // minkšti kraštai
+  if (!kietas) m.alphaToCoverage = true; m.customProgramCacheKey = () => 'debesis' + !!kietas + !!zeme; return m; // minkšti kraštai
 }
 
 // Figūros iš debesų
@@ -57,7 +57,7 @@ function kurkZaiba() { // laužyta šviesos juosta nuo debesies iki žemės
 }
 function griaustinis(toli) { // kuo toliau trenkė, tuo vėliau ir tyliau girdisi
   if (!garsasOn || !vyksta) return; const s = ZAIBAI.garsas * Math.max(0, 1 - toli / 75); if (s < .03) return;
-  try { ga = ga || new (window.AudioContext || window.webkitAudioContext)(); if (ga.state === 'suspended') return; const il = 2.6, N = Math.floor(ga.sampleRate * il), b = ga.createBuffer(1, N, ga.sampleRate), d = b.getChannelData(0); let v = 0; for (let i = 0; i < N; i++) { const q = i / N; v = v * .985 + (Math.random() * 2 - 1) * .15; d[i] = v * (1 - q) ** 2 * (.55 + .45 * Math.sin(q * 34 + Math.sin(q * 11) * 3)) * Math.min(1, q * 60); }
+  try { ga = ga || new (window.AudioContext || window.webkitAudioContext)(); if (ga.state === 'suspended') { if (!garsasMiega) return; ga.resume(); } const il = 2.6, N = Math.floor(ga.sampleRate * il), b = ga.createBuffer(1, N, ga.sampleRate), d = b.getChannelData(0); let v = 0; for (let i = 0; i < N; i++) { const q = i / N; v = v * .985 + (Math.random() * 2 - 1) * .15; d[i] = v * (1 - q) ** 2 * (.55 + .45 * Math.sin(q * 34 + Math.sin(q * 11) * 3)) * Math.min(1, q * 60); }
     const o = ga.createBufferSource(), f = ga.createBiquadFilter(), k = ga.createGain(); o.buffer = b; f.type = 'lowpass'; f.frequency.value = 130 + s * 500; k.gain.value = s * 1.6; o.connect(f).connect(k).connect(ga.destination); o.start(ga.currentTime + toli / 70);
   } catch (e) { /* be garso irgi galima žaisti */ }
 }
@@ -80,7 +80,7 @@ function kurkDebesuZeme(g, vietos) {
   // Medžiagos: giedros, lietaus ir audros debesys
   const M = [debesiesMedziaga(0xf1f4ff), debesiesMedziaga(0xa3b1d4), debesiesMedziaga(0x656d98, { emissive: 0xaab8ff, emissiveIntensity: 0 })], oras = L => [0, 1, 2].map(n => L.filter(t => orasCiaPat(t.x, t.z) === n)), sodink3 = (L, f, y) => oras(L).forEach((q, n) => q.length && daug(q, f, M[n], y, false));
   // Debesies „žemė“: apskrita, spalva priklauso nuo oro
-  const zm = debesiesMedziaga(0xffffff, { rastas: 'kauburiai', t: .075, n: .8, kietas: 1, emissive: 0xaab8ff, emissiveIntensity: 0 }), zeme = kurkZeme(g, 0xbdd2fb, 0x93b4f2, 0xe6eefe, zm, { krantas: 0xf4f7ff, banga: .24 }), P = zeme.geometry.attributes.position, S = zeme.geometry.attributes.color, I = zeme.geometry.index.array, L = [], c1 = new THREE.Color(), roz = new THREE.Color(0xffd5df), gel = new THREE.Color(0xffe9c4), lie = new THREE.Color(0x8f9fc8), aud = new THREE.Color(0x565e8c);
+  const zm = debesiesMedziaga(0xffffff, { rastas: 'kauburiai', t: .075, n: .8, kietas: 1, zeme: 1, emissive: 0xaab8ff, emissiveIntensity: 0 }), zeme = kurkZeme(g, 0xbdd2fb, 0x93b4f2, 0xe6eefe, zm, { krantas: 0xf4f7ff, banga: .24 }), P = zeme.geometry.attributes.position, S = zeme.geometry.attributes.color, I = zeme.geometry.index.array, L = [], c1 = new THREE.Color(), roz = new THREE.Color(0xffd5df), gel = new THREE.Color(0xffe9c4), lie = new THREE.Color(0x8f9fc8), aud = new THREE.Color(0x565e8c);
   for (let i = 0; i < I.length; i += 3) if (Math.hypot(P.getX(I[i]), P.getZ(I[i])) < R + 8) L.push(I[i], I[i + 1], I[i + 2]); zeme.geometry.setIndex(L);
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); c1.fromBufferAttribute(S, i).lerp(roz, riboj((kalvos(x * .045 + 3, z * .045, 3) - .48) * 3.2, 0, .6)).lerp(gel, riboj((kalvos(x * .05 + 30, z * .05 + 9, 3) - .52) * 3, 0, .5)).lerp(lie, oroStiprumas('lietus', x, z) * .85).lerp(aud, oroStiprumas('audra', x, z) * .9); S.setXYZ(i, c1.r, c1.g, c1.b); }
   // Kalnai iš debesų, medžiai, krūmai ir gėlės

@@ -20,7 +20,7 @@ const detale = (vardas, N = 256) => nulipdyk('R' + vardas, () => { // raštas �
   const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 });
 // Medžiaga su raštu. t – kiek kartų raštas telpa į metrą, n – nelygumai, a – dėmėtumas, sn – kiek apsnigta, sam – kiek apsamanojusi, sv – kiek švyti raudonos vietos, dyd – raštas nesitempia su forma, lygis – tik iš viršaus
-function tikra(rastas, { spalva = 0xffffff, t = 1, n = 1, a = 1, sn = 0, sam = 0, sv = 0, dyd = 0, kr = 0x9fc8f0, ks = .12, per = 0, ...kita } = {}) {
+function tikra(rastas, { spalva = 0xffffff, t = 1, n = 1, a = 1, sn = 0, sam = 0, sv = 0, dyd = 0, kr = 0x9fc8f0, ks = .12, per = 0, zeme = 0, ...kita } = {}) { const plokscia = zeme && telefonas; // telefone žemei užtenka vieno rašto iš viršaus, o ne trijų
   const m = svelni(spalva, { kr, ks, roughness: .75, envMapIntensity: .6, ...kita }), senas = m.onBeforeCompile;
   m.onBeforeCompile = s => { senas(s); Object.assign(s.uniforms, { zT: { value: detale(rastas) }, zK: { value: new THREE.Vector4(t, n, a, sn || sam) }, zR: { value: per } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; varying mat3 zM;').replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -34,12 +34,12 @@ zb = mat3(instanceMatrix) * zb; zP += fract(instanceMatrix[3].xyz * .37) * 3.;
 ${dyd ? 'vec3 zs = vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz)); zP = position * zs; zN = normalize(normal / zs);' : ''}
 zM = normalMatrix * zb; zM /= max(1e-4, length(zM[1]));`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 zP, zN; varying mat3 zM; uniform sampler2D zT; uniform vec4 zK; uniform float zR; vec4 zA; vec3 zD; float zS;').replace('#include <color_fragment>', `#include <color_fragment>
-vec3 zw = pow(abs(normalize(zN)), vec3(5.)); zw /= zw.x + zw.y + zw.z; vec3 zq = zP * zK.x; vec4 zx = texture2D(zT, zq.yz), zy = texture2D(zT, zq.xz), zz = texture2D(zT, zq.xy);
-zA = zx * zw.x + zy * zw.y + zz * zw.z; zD = zw.x * vec3(0., zx.xy * 2. - 1.) + zw.y * vec3(zy.x * 2. - 1., 0., zy.y * 2. - 1.) + zw.z * vec3(zz.xy * 2. - 1., 0.); zS = 0.;
+${plokscia ? 'zA = texture2D(zT, zP.xz * zK.x); zD = vec3(zA.x * 2. - 1., 0., zA.y * 2. - 1.); zS = 0.;' : `vec3 zw = pow(abs(normalize(zN)), vec3(5.)); zw /= zw.x + zw.y + zw.z; vec3 zq = zP * zK.x; vec4 zx = texture2D(zT, zq.yz), zy = texture2D(zT, zq.xz), zz = texture2D(zT, zq.xy);
+zA = zx * zw.x + zy * zw.y + zz * zw.z; zD = zw.x * vec3(0., zx.xy * 2. - 1.) + zw.y * vec3(zy.x * 2. - 1., 0., zy.y * 2. - 1.) + zw.z * vec3(zz.xy * 2. - 1., 0.); zS = 0.;`}
 diffuseColor.rgb *= mix(vec3(1.), vec3(zA.b * 2.2), zK.z);`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (zA.a - .5) * .35 * zK.z, .05, 1.);').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 ${sn || sam ? 'vec3 zg = inverseTransformDirection(normal, viewMatrix); zS = smoothstep(.0, .22, zg.y - 1. + zK.w + (zA.b - .4) * .7); diffuseColor.rgb = mix(diffuseColor.rgb, ' + (sam ? 'vec3(.11, .17, .035) * (.5 + zA.b * 1.3)' : 'vec3(.86, .92, 1.)') + ', zS); roughnessFactor = mix(roughnessFactor, .9, zS);' : ''}
 normal = normalize(normal + zM * zD * zK.y * (1. - zS * .6));`).replace('#include <opaque_fragment>', `${per ? 'outgoingLight += diffuseColor.rgb * vec3(.35, .75, 1.) * zR * pow(saturate(1. - abs(dot(normal, normalize(vViewPosition)))), 1.5);' : ''}${sv ? `outgoingLight += vColor.rgb * smoothstep(.3, .75, vColor.r - vColor.b * 1.5) * ${sv.toFixed(2)};` : ''}\n#include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per + !!sam + sv; return m;
+  m.customProgramCacheKey = () => 'tikra' + !!sn + !!dyd + !!per + !!sam + sv + (plokscia ? 'z' : ''); return m;
 }
 
 // ----- Kailis: daug plonų sluoksnių su plaukeliais -----

@@ -6,8 +6,8 @@ const POVANDENINIS = { virsus: 0xc4fbff, vidurys: 0x3cb4d2, apacia: 0x2189ad, sa
 const SAULES_KRYPTIS = new THREE.Vector3(.62, .5, -.53).normalize();
 
 // Dangus: spalvos lieja viena į kitą, šviečia saulė, plaukia debesys
-function kurkDangu(o) {
-  const C = c => ({ value: new THREE.Color(c) }), m = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: C(o.virsus), b: C(o.vidurys), c: C(o.apacia), s: C(o.saule), d: C(o.debesis), L: { value: o.kryptis || SAULES_KRYPTIS }, t: { value: 0 }, w: { value: o.be ? .12 : .9 } },
+function kurkDangu(o, pilnas) { // telefone debesis paruošiame iš anksto (js/taupyk.js), nebent prašoma pilno dangaus
+  const C = c => ({ value: new THREE.Color(c) }), lengvas = telefonas && !pilnas && lengviDebesys(o), m = lengvas ||  new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: C(o.virsus), b: C(o.vidurys), c: C(o.apacia), s: C(o.saule), d: C(o.debesis), L: { value: o.kryptis || SAULES_KRYPTIS }, t: { value: 0 }, w: { value: o.be ? .12 : .9 } },
     vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 p; uniform vec3 a,b,c,s,d,L; uniform float t, w;
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1,311.7)))*43758.5453); }
@@ -18,7 +18,7 @@ void main(){ vec3 e=normalize(p); float y=max(e.y,0.); vec3 o=mix(c,b,smoothstep
  float l=max(dot(e,L),0.); o+=s*(pow(l,6.)*.16+pow(l,60.)*.3)+s*smoothstep(.9975,.9985,l); gl_FragColor=vec4(o,1.);
  #include <colorspace_fragment>
 }` });
-  const g = new THREE.Mesh(new THREE.SphereGeometry(230, 32, 20), m); g.frustumCulled = false; g.renderOrder = 9; /* dangų piešiame paskutinį – tik ten, kur jis matosi */ g.onBeforeRender = (r, s, k) => { g.position.copy(k.position); g.updateMatrixWorld(); g.modelViewMatrix.multiplyMatrices(k.matrixWorldInverse, g.matrixWorld); m.uniforms.t.value = BANGOS.value = performance.now() / 1000 % 3600; }; return g;
+  const g = new THREE.Mesh(new THREE.SphereGeometry(230, 32, 20), m); g.frustumCulled = false; g.renderOrder = 9; /* dangų piešiame paskutinį – tik ten, kur jis matosi */ g.onBeforeRender = (r, s, k) => { g.position.copy(k.position); g.updateMatrixWorld(); g.modelViewMatrix.multiplyMatrices(k.matrixWorldInverse, g.matrixWorld); m.uniforms.t.value = BANGOS.value = performance.now() / 1000 % 3600; }; if (lengvas) g.userData.taupyk = lengvas.userData.taupyk; return g;
 }
 
 const suliek = sar => { // kelias formas sudeda į vieną: [forma, vieta, dydis, posūkis]
@@ -54,17 +54,17 @@ function kurkSniegoZeme(g, sm) { // sm – smėlis su vandens šviesos raibuliai
   const R = SKAICIAI.pasaulioDydis, N = 130, f = new THREE.PlaneGeometry(R * 2 + 24, R * 2 + 24, N, N); f.rotateX(-Math.PI / 2); const p = f.attributes.position, s = new Float32Array(p.count * 3), a = new THREE.Color(sm ? 0xcdb88a : 0xf4f8fd), b = new THREE.Color(sm ? 0x6f8a78 : 0xb4d3ef), c = new THREE.Color(sm ? 0xe9d9ae : 0xfff4ea);
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), h = zemesAukstis(x, z); p.setY(i, h + (kalvos(x * .3, z * .3, 3) - .45) * .22); const d = (zemesAukstis(x + 2, z) + zemesAukstis(x - 2, z) + zemesAukstis(x, z + 2) + zemesAukstis(x, z - 2)) / 4 - h; SP.copy(a).lerp(b, riboj(.12 + d * 1.6 + (kalvos(x * .07, z * .07) - .45) * 1.1, 0, .85)).lerp(c, riboj(-d * 2, 0, .8)); SP.toArray(s, i * 3); }
   f.setAttribute('color', new THREE.BufferAttribute(s, 3)); f.computeVertexNormals();
-  let m; if (sm) { m = tikra('smelis', { vertexColors: true, t: .16, n: .8, a: .7, roughness: .9, envMapIntensity: .4, kr: 0xbff4ff, ks: .1 }); const senas = m.onBeforeCompile;
+  let m; if (sm) { m = tikra('smelis', { zeme: 1, vertexColors: true, t: .16, n: .8, a: .7, roughness: .9, envMapIntensity: .4, kr: 0xbff4ff, ks: .1 }); const senas = m.onBeforeCompile;
   m.onBeforeCompile = s => { senas(s); s.uniforms.zt = BANGOS; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float zt; float zk(vec2 p){ float v = 0.; mat2 r = mat2(.8, .6, -.6, .8); for (int i = 0; i < 3; i++) { p = r * p * 1.35 + vec2(zt * .35, -zt * .2); v += 1. - abs(sin(p.x + sin(p.y * 1.3 + zt * .6))); } return pow(v / 3., 5.); }').replace('#include <opaque_fragment>', 'outgoingLight += vec3(.8, 1., .85) * zk(zP.xz * .55) * .5;\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'smelis';
-  } else { m = tikra('sniegas', { vertexColors: true, spalva: 0xe9f0f8, t: .16, n: .8, a: .22, roughness: .82, envMapIntensity: .55, kr: 0x9cc4f0, ks: .1 }); const senas = m.onBeforeCompile;
+  } else { m = tikra('sniegas', { zeme: 1, vertexColors: true, spalva: 0xe9f0f8, t: .16, n: .8, a: .22, roughness: .82, envMapIntensity: .55, kr: 0x9cc4f0, ks: .1 }); const senas = m.onBeforeCompile;
     m.onBeforeCompile = h => { senas(h); h.fragmentShader = h.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nvec4 zg1 = texture2D(zT, zP.xz * .9 + .37); normal = normalize(normal + zM * vec3(zg1.x * 2. - 1., 0., zg1.y * 2. - 1.) * .3 * smoothstep(30., 4., length(vViewPosition)));').replace('#include <opaque_fragment>', 'vec2 zq2 = zP.xz * 16.; vec2 zi = floor(zq2); float zr = fract(sin(dot(zi, vec2(12.9898, 78.233))) * 43758.5453); float zs2 = step(.975, zr) * smoothstep(.3, .0, length(fract(zq2) - .5)) * pow(max(0., sin(zr * 900. + dot(normalize(vViewPosition), vec3(57., 39., 61.)))), 10.) * smoothstep(16., 3., length(vViewPosition)); outgoingLight += vec3(zs2 * 2.2);\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'sniegas2'; }
   const o = new THREE.Mesh(f, m); o.receiveShadow = true; o.renderOrder = 7; g.add(o);
 }
 const ketera = (x, z, n) => { let s = 0, a = .5, w = 1; for (let i = 0; i < n; i++) { const q = (1 - Math.abs(triuksmas(x, z) * 2 - 1)) ** 2 * w; s += q * a; w = Math.min(1, q * 1.9); const t = x * .8 - z * .6; z = (x * .6 + z * .8) * 2.07 + 1.7; x = t * 2.07 + 3.1; a *= .52; } return s; };
 function kurkKalnus(g) { // tolimi kalnai: aštrios keteros, uolos ir sniegas ten, kur ne per statu
-  const f = nulipdyk('kalnai', () => { const W = 460, H = 34, v = [], s = [], id = []; for (let i = 0; i <= H; i++) for (let j = 0; j <= W; j++) { const u = i / H, k = (j % W) / W * 6.2832, r = 88 + u * 62, x = Math.cos(k) * r, z = Math.sin(k) * r, q = ketera(x * .0165 + 11, z * .0165 + 7, 6), A = .45 + .75 * triuksmas(Math.cos(k) * 2.2 + 5, Math.sin(k) * 2.2 + 5); v.push(x, -4 + sklandu(u * 1.25) * (8 + q * 62 * A), z); s.push(1, 1, 1); if (i < H && j < W) { const c = i * (W + 1) + j; id.push(c, c + W + 1, c + 1, c + 1, c + W + 1, c + W + 2); } }
-    const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); f.setAttribute('color', new THREE.Float32BufferAttribute(s, 3)); f.setIndex(id); f.computeVertexNormals(); return f; });
-  const o = new THREE.Mesh(f, kalnuMedziaga()); o.renderOrder = 8; g.add(o);
+  const f = nulipdyk('kalnai', () => { const W = 460, H = 34, v = [], s = [], id = [], uv = []; for (let i = 0; i <= H; i++) for (let j = 0; j <= W; j++) { uv.push(j / W, i / H); const u = i / H, k = (j % W) / W * 6.2832, r = 88 + u * 62, x = Math.cos(k) * r, z = Math.sin(k) * r, q = ketera(x * .0165 + 11, z * .0165 + 7, 6), A = .45 + .75 * triuksmas(Math.cos(k) * 2.2 + 5, Math.sin(k) * 2.2 + 5); v.push(x, -4 + sklandu(u * 1.25) * (8 + q * 62 * A), z); s.push(1, 1, 1); if (i < H && j < W) { const c = i * (W + 1) + j; id.push(c, c + W + 1, c + 1, c + 1, c + W + 1, c + W + 2); } }
+    const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); f.setAttribute('color', new THREE.Float32BufferAttribute(s, 3)); f.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); f.setIndex(id); f.computeVertexNormals(); return f; });
+  const o = new THREE.Mesh(f, kalnuMedziaga()); o.renderOrder = 8; g.add(o); if (telefonas) kalnuNuotrauka(o);
 }
 function kalnuMedziaga() { // sniegą, uolas ir plyšius piešiame kiekvienam taškeliui, kad kalnai būtų ryškūs
   const m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
