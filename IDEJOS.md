@@ -568,3 +568,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > kai milzinas groja drakonas sukasi padaryk kad drakonas soktu
 
 (Padaryta: ✅ kai groja milžinas ar milžiniukai, drakonas šoka, o ne sukasi ratu. 💡 Keturis judesius – siūbuoja, šokinėja, trepsi, šoka piestu – parinko Claude.)
+
+### Keturiasdešimt antras įrašas: karalienių veidai
+
+> pakeisk karalienes veida
+
+(Padaryta: ✅ nauji karalienių veidai. 💡 Claude suprato, kad kalbama apie ledo, ugnies ir augalų karalienes, ir parinko bruožus: ledo – švelni, su snaigėmis ant kaktos, ugnies – drąsi, su liepsnelėmis, augalų – apvalainė, strazdanota, su lapeliais. 🔎 Ar keisti ir vandens karalienę, dar neatsakyta.)
