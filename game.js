@@ -49,7 +49,7 @@ function uzduotis() {
   const s = KARALYSTES[kar], i = issaugota;
   if (geris && !pramoga) return gerioUzduotis();
   if (blogis && !pramoga) return blogioUzduotis();
-  if (kova && kova.tipas === 'm') return milzinas.faze === 'muzika' ? `${MZ().mano.liepk} į ritmą! ${MZ().mano.zenklas}` : 'Prieik ir smūgiuok milžiną! 👊';
+  if (kova && kova.tipas === 'm') return milzinas.faze === 'muzika' ? `${MZ().mano.liepk} ir bėk nuo raudonų ženklų! ${MZ().mano.zenklas}` : 'Prieik ir smūgiuok milžiną! 👊';
   if (kova && kova.tipas === 'k') return 'Apgink karalienę! 👑';
   if (kova) return kova.tipas === 'd' ? 'Nugalėk tamsos drakonus!' : 'Nugalėk tamsos karius!';
   if (pramoga) return pramoga.tekstas();
@@ -268,7 +268,7 @@ function rodykVeikejus(dt) {
     v.o.visible = !(v === zaidejas.kas && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
   rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykKoncerta(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
-  rodykVeiklas(); rodykSoki(); rodykSuirzima(); rodykSmugius(); rodykSokam(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
+  rodykVeiklas(); rodykSoki(); rodykSuirzima(); rodykSmugius(); rodykPavojus(); rodykSokam(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
 function rodykKelia() { // geltona rodyklė veda ten, kur reikia
@@ -296,7 +296,7 @@ function rodykKelia() { // geltona rodyklė veda ten, kur reikia
 }
 function kameros(dt, is) {
   const v = zaidejas.kas, siauras = innerWidth < innerHeight; let x = v.x, z = v.z, y = aukstis(x, z) + 1.5 + (v === drakonas ? drakonas.aukstai * .6 : zaidejas.joja === 'p' ? drakonas.aukstai : zaidejas.joja === 'a' && arklys ? arklys.aukstai : 0), k = kameraKampas, p = kameraPolinkis, t = kameraToli * (siauras ? 1.45 : 1) * (kova ? 1.2 : 1);
-  if (kova && kova.tipas === 'm') { x = (x + MILZINO_VIETA.x) / 2; z = (z + MILZINO_VIETA.z) / 2; y += 1; p = Math.min(p, .55); t *= siauras ? 1.15 : 1; if (innerHeight < 480) { y -= 2; t *= 1.22; } } // matome ir save, ir milžiną
+  if (kova && kova.tipas === 'm') { x = (x + milzinas.x) / 2; z = (z + milzinas.z) / 2; y += 1; p = Math.min(p, .55); t *= siauras ? 1.15 : 1; if (innerHeight < 480) { y -= 2; t *= 1.22; } } // matome ir save, ir milžiną
   if (koncertas) { x = x * .35 + SCENA.x * .65; z = z * .35 + SCENA.z * .65; y += .9; p = Math.min(p, .34); t *= siauras ? 1.5 : 1.15; } // koncerte matome visą sceną
   if (tamsosKaralius && tamsosKaralius.svente > 0 && !kova) { p = Math.min(p, .36); t *= 1.25; } // šventėje matome visus svečius
   if (!vyksta) { x = 1.3; z = 0; y = siauras ? 1.6 : 1.9; y += .3; k = Math.PI + Math.sin(laikas * .3) * .22; p = .14; t = (siauras ? 11.5 : 8.5) * (.75 + drakonoDydis() * .4); }

@@ -39,6 +39,7 @@ function pradekKova(tipas) {
 }
 
 function baikKova(laimeta) {
+  pavojai.length = 0;
   for (const p of kova.priesai) if (!p.krenta) scena.remove(p.o);
   for (const s of suviai.splice(0)) scena.remove(s.o);
   const tipas = kova.tipas; kova = null; slepkMuzika();
@@ -51,8 +52,8 @@ function baikKova(laimeta) {
 }
 
 function zeiskPriesa(p, zala) {
-  if (p.gyv <= 0) return;
-  p.gyv -= zala; p.zalojamas = .25; suduzgina(p); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, KARALYSTES[kar].suvis, 8); garsas('smugis');
+  if (p.gyv <= 0 || p.karalius && karaliusSaugus(p)) return;
+  p.gyv -= zala; if (p.karalius) p.gyv = Math.max(p.gyv, karaliausRiba(p)); p.zalojamas = .25; suduzgina(p); pabirk(p.x, aukstis(p.x, p.z) + 1.4, p.z, KARALYSTES[kar].suvis, 8); garsas('smugis');
   if (p.gyv <= 0) { pabirk(p.x, aukstis(p.x, p.z) + 1, p.z, 0x8a4bd0, 14, 5); p.karalius ? scena.remove(p.o) : krisk(p); }
 }
 function zeiskMus() {
@@ -113,7 +114,7 @@ function atnaujinkKova(dt, laikas) {
     else if (kova && atstumas(zaidejas.kas, s) < 1.1 && zaidejas.ore <= 0) { zeiskMus(); if (s.burtas && zaidejas.skydas <= 0) paverskVarle(); baigta = true; }
     if (baigta) { scena.remove(s.o); suviai.splice(i, 1); }
   }
-  atnaujinkDulkes(dt);
+  atnaujinkDulkes(dt); atnaujinkPavojus(dt);
   atnaujinkVelesnius(); if (!kova) return;
   const mes = zaidejas.kas, gydo = KARALYSTES[kar].gydo; kova.t += dt;
   if (gydo && Math.floor(kova.t / gydo) > Math.floor((kova.t - dt) / gydo) && mes.gyv > 0 && mes.gyv < mes.maks()) { mes.gyv++; pabirk(mes.x, aukstis(mes.x, mes.z) + 2, mes.z, 0x8fe6ff, 14); } // vanduo gydo
