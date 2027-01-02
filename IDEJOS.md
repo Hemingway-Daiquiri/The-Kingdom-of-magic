@@ -642,3 +642,17 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > pakeisk vandens lyderio ruba
 
 (Padaryta: ✅ naujas vandens lyderio rūbas. 💡 Parinko Claude: tamsiai mėlynas žvynų kostiumas, kriauklės ant pečių ir krūtinės, perlų vėrinys, koralų spalvos sijonas ir plevenanti pelekų skraistė.)
+
+### Penkiasdešimt ketvirtas įrašas: šokis per koncertą
+
+> b
+
+(Klausimas buvo, ką veikti per koncertą. Padaryta: ✅ per koncertą šokame spausdami mygtukus į ritmą. 💡 Parinko Claude: keturios rodyklės (kairėn, šok, tūpk, dešinėn), lyderis ir drakonas šoka kartu; už klaidas nebaudžiama, už pataikymus – nuo vienos iki trijų žvaigždučių ir rekordas.)
+
+### Penkiasdešimt penktas įrašas: tikroji versija ir per visą ekraną
+
+> klausimas: ar bus galima per telefoną kažkaip padaryti, kad žaisti fullscreen?
+
+> taip perkelkime į tikrąją versiją
+
+(Padaryta: ✅ žaidimas perkeltas į tikrąją versiją; telefone yra mygtukas „Per visą ekraną“, o „iPhone“ telefone jis parodo, kaip žaidimą įsidėti į pradžios ekraną. 💡 Ikona – ugnies drakonas, ją parinko Claude.)
