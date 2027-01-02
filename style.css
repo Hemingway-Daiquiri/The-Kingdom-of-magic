@@ -47,6 +47,14 @@ h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
 #natos i{position:absolute;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;color:var(--tamsi);font:bold 26px/40px sans-serif;text-align:center}
 #natos .gerai{opacity:0}#natos .blogai{opacity:.3}
 #jegos{display:flex;align-items:center;gap:8px;font-size:22px}#jegos .juosta{flex:1;height:16px;border-radius:8px;background:#e2482d}#jegos .juosta i{transition:width .15s}
+/* Šokis per koncertą: keturi takeliai, rodyklės leidžiasi ant mygtukų */
+#sokam{position:fixed;right:14px;bottom:14px;width:316px;background:rgba(18,38,58,.72);border-radius:20px;padding:8px 10px 10px;touch-action:none}
+#sokioVirsus{display:flex;justify-content:space-between;align-items:center;color:#ffd93b;font-size:20px;min-height:36px}#sokioBaigti{padding:4px 12px;font-size:14px;min-height:34px;background:#e8edf1;color:var(--tamsi);box-shadow:none}
+#sokioTakai{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:270px}
+.st{--s:#ff6f96;position:relative;border-radius:14px;background:rgba(255,255,255,.1);overflow:hidden}.s1{--s:#ffd93b}.s2{--s:#5fd36a}.s3{--s:#5ab4ff}
+.st button{position:absolute;left:2px;right:2px;bottom:2px;height:66px;padding:0;border-radius:14px;background:rgba(18,38,58,.55);border:4px solid var(--s);box-shadow:none}.st button.gerai{background:var(--s)}.st button.spaudzia{background:rgba(255,255,255,.35)}
+.st svg{width:42px;height:42px;fill:var(--s);stroke:#12263a;stroke-width:2.5;stroke-linejoin:round;display:block;margin:auto}.s0 svg{transform:rotate(-90deg)}.s2 svg{transform:rotate(180deg)}.s3 svg{transform:rotate(90deg)}.st button.gerai svg{fill:#fff}
+.st i{position:absolute;left:0;right:0;top:calc((100% - 35px)*var(--p) - 21px);pointer-events:none}.st i svg{fill:#fff;stroke:var(--s);stroke-width:4}.st i.gerai{opacity:0}.st i.pro{opacity:.25}
 #vairas{position:fixed;left:26px;bottom:26px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.3);border:3px solid rgba(255,255,255,.7);display:none;pointer-events:none}
 #vairas i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff}
 .lietimas #vairas{display:block;opacity:.55}.lietimas #vairas.laiko{opacity:1}
@@ -120,3 +128,5 @@ em{font-style:normal}
 @media(max-width:900px){#zemelapis,.lietimas #zemelapis{top:calc(134px + var(--sv,0px));width:116px;height:116px}}
 @media(max-height:460px){#zemelapis,.lietimas #zemelapis{top:calc(68px + var(--sv,0px));width:112px;height:112px;border-width:2px}}
 #zemelapis.didelis2,.lietimas #zemelapis.didelis2{--z:min(92vw,calc(100vh - 40px),620px);width:var(--z);height:var(--z);left:calc(50% - var(--z)/2);top:calc(50% - var(--z)/2);border-width:5px;z-index:5}
+@media(max-width:600px){#sokam{left:10px;right:10px;width:auto;bottom:calc(10px + var(--sa,0px))}#sokioTakai{height:200px}body.sokis #vairas,body.sokis #zemelapis,body.sokis #uzduotis{display:none!important}}
+@media(max-height:460px){#sokam{width:284px;bottom:8px;right:calc(8px + var(--sd,0px))}#sokioTakai{height:200px}}

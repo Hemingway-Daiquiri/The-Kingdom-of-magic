@@ -64,7 +64,7 @@ function gaukDovana(d) {
 }
 function gerioUzduotis() {
   const g = issaugota.geris; if (!g) return 'Pasikalbėk su Gėrio karaliumi! ☀️'; if (g < 2) return 'Eik prie vartų pas gerąsias burtininkes! 🌟';
-  if (koncertas) return 'Didysis milžiniukų koncertas! 🎶'; if (koncertasLaukia()) return 'Milžiniukai laukia scenoje! Eik į koncertą. 🎶';
+  if (koncertas) return 'Šok į ritmą! 🎶'; if (koncertasLaukia()) return 'Milžiniukai laukia scenoje! Eik į koncertą. 🎶';
   return `Keliauk pro vartus į savo karalystę ${KARALYSTES[kar].zenklas}`;
 }
 const gerioTikslas = () => !issaugota.geris ? GERIO_KARALIUS : issaugota.geris < 2 ? BURTININKIU_VIETA : koncertas ? null : koncertasLaukia() ? (zaidejas.kas.z < GERIO_SIENA + 3 ? { x: 0, z: GERIO_SIENA + 6 } : SCENA) : zaidejas.kas.z > GERIO_SIENA ? { x: 0, z: GERIO_SIENA - 3 } : vartai.find(v => v.k === kar);
