@@ -115,7 +115,7 @@ Keturi ženklai galėtų praversti sujungiant karalystes.
 - ✅ Ledo karalystė: joti ant didelės mėlynos lapės. Uodegos galiukas, pėdutės ir snukutis balti.
 - ✅ Ugnies karalystė: joti ant degančios ugnies alpakos.
 - ✅ Vandens karalystė: joti ant ryklio, jis plaukia. Visa karalystė yra po vandeniu.
-- ✅ Vandens karalystėje visi plaukia, o ne eina dugnu.
+- ✅ Vandens karalystėje visi plaukia, o ne eina dugnu. Aukštyn ir žemyn pakyla patys, mygtukų tam nereikia.
 - ✅ Augalų karalystė: skristi ant didelio kolibrio.
 - ✅ Vėjo karalystė: mėlynas arklys.
 
@@ -773,3 +773,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padaryk kad vandens kralystei visi galetu plauti
 
 („plauti“ supratome kaip „plaukti“. Padaryta: ✅ vandens karalystėje plaukia lyderis, drakonas, vėžliukas, milžiniukas, sargai, milžinas ir priešai, taip pat svečiai iš kitų karalysčių. 💡 Kaip plaukia, parinko Claude: lyderis atsigula, iriasi rankomis ir plaka kojomis, sustojęs mina vandenį, kyla burbuliukai; milžinas prieš smūgį nusileidžia ant dugno. 💡 Kol kas aukštyn ir žemyn pakyla pats, mygtuko nėra.)
+
+### Septyniasdešimt penktas įrašas: kaip plaukti aukštyn
+
+> a
+
+(Tai atsakymas į klausimą, kaip plaukti aukštyn ir žemyn: ✅ A) kaip dabar, pakyla patys. Mygtukų „Aukštyn“ ir „Nerti“ nedarome.)
