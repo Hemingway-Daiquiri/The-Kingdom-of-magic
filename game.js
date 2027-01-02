@@ -16,11 +16,11 @@ const zaidejas = { joja: '', kas: lyderis, varle: 0, uzburtas: 0, ore: 0, skydas
 const skydoO = new THREE.Mesh(FORMOS.rut, new THREE.MeshLambertMaterial({ color: 0xbfe9ff, transparent: true, opacity: .35 })); skydoO.scale.setScalar(2.3); skydoO.visible = false; scena.add(skydoO);
 const rodykle = new THREE.Group(); dalis(rodykle, 'kug', new THREE.MeshBasicMaterial({ color: 0xffd93b }), 0, 0, 0, .35, 1.1, .12, 1.57).castShadow = false; rodykle.visible = false; scena.add(rodykle);
 
-function paruosk(k) {
+function paruosk(k, tikZeme) { // tikZeme – kol kas be gyventojų, kad pradžios ekranas pasirodytų greičiau
   zaidejas.joja = ''; kar = k; issaugota = gauk(k); document.documentElement.style.setProperty('--spalva', KARALYSTES[k].spalva);
   if (lyderis.o) scena.remove(lyderis.o, drakonas.o);
   for (const d of dulkes.splice(0)) scena.remove(d.o); // kad iš kitos karalystės neliktų žiežirbų
-  pastatykKaralyste(k);
+  if (tikZeme) { pas = gauk(k); kurkPasauli(k); sviesk(k); } else pastatykKaralyste(k);
   Object.assign(lyderis, { o: kurkLyderi(k), x: 0, z: 0, r: 0, gyv: 0, smugis: 0, zalojamas: 0, eina: 0 });
   Object.assign(drakonas, { o: kurkDrakona(k), x: k === 'vanduo' ? 3.3 : 2.6, z: .3, r: k === 'vanduo' ? -1 : -.2, gyv: 0, smugis: 0, zalojamas: 0, eina: 0, laukia: JUDESIAI.map(() => 0), suolis: 0, sukasi: 0 });
   lyderioBugnai(); lyderis.gyv = lyderis.maks(); drakonas.gyv = drakonas.maks(); scena.add(lyderis.o, drakonas.o);
@@ -310,7 +310,7 @@ function kameros(dt, is) {
 
 let pries = 0;
 function kadras(t) {
-  requestAnimationFrame(kadras); const tikras = (t - pries) / 1000 || 0, dt0 = Math.min(.05, tikras); pries = t; let dt = dt0; if (sustojo > 0) { sustojo -= dt0; dt *= .12; }
+  const tikras = (t - pries) / 1000 || 0, dt0 = Math.min(.05, tikras); pries = t; let dt = dt0; if (sustojo > 0) { sustojo -= dt0; dt *= .12; }
   if (vyksta) { laikykSmugi(); zingsnis(dt); piesMygtukus(); piesBusena(); if (treniruote) $('tZyma').style.left = zyma() * 100 + '%'; } else { laikas += dt; atnaujinkDulkes(dt); }
   rodykVeikejus(dt); rodykKelia(); kameros(dt); rodykPilaite(); rodykZemelapi(dt); rodykGyvybes(); rodykKailius(); piesk(); saugokGreiti(tikras);
 }
@@ -349,34 +349,43 @@ ekr.addEventListener('wheel', e => { e.preventDefault(); artink(e.deltaY > 0 ? 1
 addEventListener('contextmenu', e => e.preventDefault());
 
 // ----- Pradžia -----
-function rinkis(k) {
-  paruosk(k); const S = KARALYSTES[k]; $('aprasymas').innerHTML = `<span class="ilgas">${S.budas} </span><span class="zodis">Sunkumas: </span>${'⭐'.repeat(S.sunkumas)} <span class="zodis">Nauda: </span>${S.nauda}<span class="zodis">.</span>`; $('aprasymas').classList.remove('atviras'); $('zaisti').textContent = issaugota.maitinta || issaugota.maistas ? 'Tęsti' : 'Pradėti'; $('isNaujo').hidden = !arYraZaidimas();
+function rinkis(k, tikZeme) {
+  paruosk(k, tikZeme); const S = KARALYSTES[k]; $('aprasymas').innerHTML = `<span class="ilgas">${S.budas} </span><span class="zodis">Sunkumas: </span>${'⭐'.repeat(S.sunkumas)} <span class="zodis">Nauda: </span>${S.nauda}<span class="zodis">.</span>`; $('aprasymas').classList.remove('atviras'); $('zaisti').textContent = issaugota.maitinta || issaugota.maistas ? 'Tęsti' : 'Pradėti'; $('isNaujo').hidden = !arYraZaidimas();
   for (const b of $('korteles').children) b.lastChild.lastChild.textContent = gauk(b.dataset.k).karNr > 2 ? ' 👑' : '';
   for (const b of $('korteles').children) b.setAttribute('aria-pressed', b.dataset.k === k);
 }
 async function iGeri() { // pirmoji kelionė į Gėrio karalystę – už uždangos, kol viskas pasiruošia
   const u = $('uzdanga'); keliauja = true; u.style.background = KARALYSTES[kar].spalva; u.firstElementChild.textContent = '☀️'; u.classList.add('rodo');
-  await Promise.all([gaukPaketa('geris'), new Promise(r => setTimeout(r, 450))]); try { if (vyksta) { pradekGeryje(); kameros(0, true); await paruoskVaizda(); } } finally { u.classList.remove('rodo'); keliauja = false; }
+  await Promise.all([gaukPaketa('geris'), gaukPaketa('pradzia'), new Promise(r => setTimeout(r, 450))]); try { if (vyksta) { pradekGeryje(); kameros(0, true); await paruoskVaizda(); } } finally { u.classList.remove('rodo'); keliauja = false; }
+}
+async function palaukGyventoju() { // paspausta labai greitai: uždanga, kol baigs krautis
+  const u = $('uzdanga'); keliauja = true; u.style.background = KARALYSTES[kar].spalva; u.firstElementChild.textContent = KARALYSTES[kar].zenklas; u.classList.add('rodo'); await baigiaKrauti; u.classList.remove('rodo'); keliauja = false;
 }
 let norima = 'ledas'; // paskutinė paspausta karalystė
 async function rinkisKrauk(k) { // pirma parsisiunčia paruoštas figūras, tada parodo karalystę
   norima = k; for (const b of $('korteles').children) b.setAttribute('aria-pressed', b.dataset.k === k); $('zaisti').disabled = true; $('zaisti').textContent = 'Kraunama…';
   await Promise.all([gaukPaketa('pradzia'), gaukPaketa(k)]); if (norima !== k) return; rinkis(k); await paruoskVaizda(); if (norima === k) $('zaisti').disabled = false;
 }
-async function pradekKrauti() {
-  await gaukPaketa('pradzia'); if (norima === 'ledas') { rinkis('ledas'); kameros(0, true); await paruoskVaizda(); $('zaisti').disabled = norima !== 'ledas'; } else while (!issaugota) await new Promise(r => setTimeout(r, 50));
-  kameros(0, true); requestAnimationFrame(kadras); window.ZAIDIMAS_PARUOSTAS = true;
+const praleiskGyventojus = () => vyksta && issaugota.geris < 2; // tuoj keliausime kitur, todėl čia jų nebereikia
+let baigiaKrauti = null; // kol antra krovimo dalis nebaigta – pažadas, kad ji baigsis
+async function pradekKrauti() { // pirma parodome lyderį, drakoną ir žemę – jau galima spausti „Pradėti“, o pilys ir gyventojai atsiranda tuoj po to
+  await Promise.all([gaukPaketa('meniu'), new Promise(r => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', r) : r())]); if (norima === 'ledas') {
+    gaukPaketa('pradzia'); if (gauk('ledas').geris < 2) gaukPaketa('geris'); rinkis('ledas', true); $('isNaujo').disabled = true; $('zaisti').disabled = true; kameros(0, true); let baigta; baigiaKrauti = new Promise(r => { baigta = r; }); const zeme = pasaulis.grupe; await paruoskVaizda(true); if (norima === 'ledas') { piesk(); $('zaisti').disabled = false; }
+    await new Promise(r => setTimeout(r, 60)); await gaukPaketa('pradzia'); if (pasaulis.grupe === zeme && !praleiskGyventojus()) { apgyvendink('ledas'); await paruoskVaizda(); }
+    baigiaKrauti = null; baigta(); $('isNaujo').disabled = false; while (keliauja) await new Promise(r => setTimeout(r, 30)); // jei jau keliaujame į Gėrio karalystę, palaukiame jos
+  } else while (!issaugota) await new Promise(r => setTimeout(r, 50));
+  kameros(0, true); requestAnimationFrame(ciklas); window.ZAIDIMAS_PARUOSTAS = true;
   for (const k of ['geris', 'ugnis', 'vanduo', 'augalai', 'vejas', 'priesai', 'blogis']) { await new Promise(r => setTimeout(r, 300)); await gaukPaketa(k); } // kitas karalystes parsisiunčia, kol žaidžiame
 }
 for (const [k, s] of Object.entries(KARALYSTES)) { const b = document.createElement('button'); b.dataset.k = k; b.innerHTML = `<span>${s.zenklas}</span><em>${s.vardas}<small></small></em>`; b.addEventListener('click', () => { if (k !== kar) { garsas('paima'); rinkisKrauk(k); } }); $('korteles').append(b); }
-$('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) iGeri(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
+$('zaisti').addEventListener('click', () => { vyksta = true; kameraKampas = 0; $('pradzia').hidden = true; $('zaidimas').hidden = false; $('zaisti').blur(); if (issaugota.geris < 2) iGeri(); else if (baigiaKrauti) palaukGyventoju(); perpiesk(); garsas('gerai'); if (arPabaiga()) kasToliau(); });
 $('isNaujo').addEventListener('click', () => { $('isNaujo').blur(); klauskIsNaujo(); });
 $('namo').addEventListener('click', () => { if (treniruote) baikTreniruote(); if (klausiame) baikKaraliausPokalbi(); if (pokalbis) baikPokalbi(); if (pramoga) baikPramoga(false); if (kova) baikKova(); saugok(); iPradzia(); });
 $('zemelapis').addEventListener('pointerdown', e => { e.preventDefault(); didinkZemelapi(); });
 $('garsas').addEventListener('click', () => { garsasOn = !garsasOn; $('garsas').textContent = garsasOn ? '🔊' : '🔇'; $('garsas').blur(); });
 $('tSpausti').addEventListener('pointerdown', e => { e.preventDefault(); spauskTreniruote(); }); $('tBaigti').addEventListener('click', baikTreniruote);
 $('kGerai').addEventListener('click', baikPokalbi); $('kGinti').addEventListener('click', ginkKaraliene);
-function dydis() { piesejas.setPixelRatio(ryskumas()); piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); }
+function dydis() { piesejas.setPixelRatio(ryskumas()); piesejas.setSize(innerWidth, innerHeight, false); kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); if (baigiaKrauti) piesk(); }
 
 if (piesejas) { if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('lietimas'); addEventListener('resize', dydis); dydis(); pradekKrauti(); }
 else $('aprasymas').textContent = 'Ši naršyklė nemoka rodyti 3D vaizdo. Pabandyk kitą naršyklę arba kitą įrenginį.';

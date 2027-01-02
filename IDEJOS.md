@@ -736,3 +736,27 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Dabar milzinai nekovoja pries mane. Reikia daugiau veiksmo. Plius paskutini karaliu nugaleti yra daug lengviau nei raganas, jam reikia suteikti daugiau judesiu ir gal faziu, kad elgtusi kitaip kai mazeja gyvybes jam
 
 (Padaryta: ✅ visi milžinai dvikovoje vaikšto ir puola, pataikę atima širdeles; ✅ tamsos karalius turi šešis judesius ir tris fazes. 💡 Parinko Claude: ugnies milžinas mėto ugnies kamuolius, ledo – varveklius, vandens – lašus ten, kur stovime, augalų – ridena akmenis, vėjo – paleidžia sūkurį, kuris vejasi; visi dar bėga tiesiai ir trepsi; kai lieka pusė gyvybių, puola greičiau. Nugalimi kaip ir anksčiau – savo instrumentu ir smūgiais. Karalius: 1 fazė – burtai, šuolis, kirtis kardu; 2 – du šešėliai, šuoliai po du, burtų žiedas; 3 – dingsta ir atsiranda už nugaros, šuoliai po tris, krentanti tamsa. Keisdamas fazę karalius nesužeidžiamas, o mums grįžta 3 širdelės. Draugystės pabaiga nepakeista.)
+
+### Šešiasdešimt devintas įrašas: kad telefonas nekaistų
+
+> Zaidimas degina telefona. Reikia dar labiau viska optimizuoti ir spartinti. Mano baterija iskarto issikrauna ir teefonas tampa labai karstas. Skirk tiek kiek reikia laiko, kad viska sutavrkyti pagal veriausas praktikas
+
+(Padaryta: ✅ telefone vaizdas piešiamas 30 kartų per sekundę, o pradžioje, pokalbiuose ir kai niekas nespaudžia – 20; debesys, kalnai, žemė, šešėliai ir atspindžiai telefone piešiami lengviau; kai tylu arba žaidimas paslėptas, garsas užmiega. 💡 Skaičius parinko Claude. 🔎 Ar telefonas tikrai mažiau kaista, turi patikrinti šeima savo telefone.)
+
+### Septyniasdešimtas įrašas: telefonas vis dar kaista
+
+> C
+
+(Tai atsakymas į klausimą, koks telefonas pažaidus: A) vėsus, B) šiltas, C) vis dar karštas. Padaryta: ✅ telefone smulkios veikėjų dalys sujungtos, todėl vaizdui nupiešti reikia maždaug dvigubai mažiau nurodymų; vaizdas truputį mažiau ryškus; šešėliai piešiami tik arčiau mūsų; ramusis režimas įsijungia po 8 sekundžių, o ne po 20. 💡 Skaičius parinko Claude. 🔎 Ar dabar telefonas vėsesnis, turi patikrinti šeima, pradėdama nuo atvėsusio telefono.)
+
+### Septyniasdešimt pirmas įrašas: pirmas užsikrovimas
+
+> Vis dar letai pirma kart uzsikrauna
+
+(Padaryta: ✅ pirma parsiunčiama ir parodoma tik tai, ko reikia pradžios ekranui – lyderis, drakonas ir žemė, todėl „Pradėti“ galima spausti anksčiau; pilys ir gyventojai atsiranda tuoj po to. 🔎 Ar telefone pirmas užsikrovimas tikrai greitesnis, turi patikrinti šeima.)
+
+### Septyniasdešimt antras įrašas: užsikrauna greitai
+
+> a
+
+(Tai atsakymas į klausimą, per kiek laiko atsiranda „Pradėti“: ✅ A) iki 3 sekundžių. 🔎 Ar telefonas dabar vėsesnis, šeima dar neatsakė.)

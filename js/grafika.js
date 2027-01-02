@@ -54,7 +54,7 @@ const nulipdyk = (vardas, f) => LIPDINIAI[vardas] = LIPDINIAI[vardas] || f();
 function svelni(spalva = 0xffffff, { kr = 0x9fd4ff, ks = .35, ...kita } = {}) {
   const m = new THREE.MeshStandardMaterial({ color: spalva, roughness: .62, metalness: 0, envMapIntensity: .55, ...kita });
   m.onBeforeCompile = s => { s.uniforms.krS = { value: new THREE.Color(kr).multiplyScalar(ks) }; s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 krS;\nvoid main() {').replace('#include <opaque_fragment>', 'outgoingLight += krS * pow(1. - saturate(dot(normalize(vViewPosition), normal)), 2.6) * (.55 + .45 * normal.y);\n#include <opaque_fragment>'); };
-  m.customProgramCacheKey = () => 'svelni'; return m;
+  m.customProgramCacheKey = () => 'svelni'; m.userData.zenklas = `svelni${kr},${ks}`; m.userData.zenkloF = m.onBeforeCompile; return m;
 }
 function paveikslas(w, h, f, kart) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (kart) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(kart, kart); } else t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const rutulys = new THREE.SphereGeometry(1, 28, 20);

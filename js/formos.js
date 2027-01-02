@@ -13,12 +13,13 @@ function formosRaktas(formos, kaulu, lastele, dazai, juostos) {
 function formuPaketas(vardas, tekstas) { const P = PAKETAI[vardas]; if (P) P.gauta(tekstas); }
 function gaukPaketa(vardas) { // grąžina pažadą; jei nepavyksta – figūros bus lipdomos vietoje
   if (vardas === 'ledas') vardas = 'pradzia'; if (PAKETAI[vardas]) return PAKETAI[vardas].laukia; const P = PAKETAI[vardas] = {};
-  return P.laukia = new Promise(baigta => {
+  const meniu = vardas === 'pradzia' && gaukPaketa('meniu'), sis = new Promise(baigta => {
     if (typeof DecompressionStream === 'undefined') return baigta(false);
     const s = document.createElement('script'); s.src = `assets/formos/${vardas}.js`; s.async = true; s.onerror = () => { delete PAKETAI[vardas]; s.remove(); baigta(false); };
     P.gauta = async tekstas => { try { const d = atob(tekstas), b = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) b[i] = d.charCodeAt(i); isskaityk(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); baigta(true); } catch (e) { baigta(false); } s.remove(); };
     document.head.append(s);
   });
+  return P.laukia = meniu ? Promise.all([meniu, sis]) : sis; // „pradzia“ papildo „meniu“, todėl reikia abiejų
 }
 function isskaityk(buf) { const v = new DataView(buf), N = v.getUint32(0, true), sar = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, N))); let o = 4 + N; for (const [raktas, ...d] of sar) { PARUOSTOS.set(raktas, { buf, o, d }); o += d[2]; } }
 
