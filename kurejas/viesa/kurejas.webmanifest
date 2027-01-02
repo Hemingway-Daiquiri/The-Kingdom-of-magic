@@ -1,0 +1,10 @@
+{
+  "name": "Karalystės kūrėjas",
+  "short_name": "Kūrėjas",
+  "lang": "lt",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#12263a",
+  "theme_color": "#12263a",
+  "icons": [{ "src": "ikona-192.png", "sizes": "192x192", "type": "image/png" }]
+}

@@ -1,0 +1,12 @@
+{
+  // Kūrėjo programėlė: atskira nuo žaidimo, su prisijungimu.
+  "name": "karalystes-kurejas",
+  "main": "src/serveris.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./viesa", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    // database_id nėra slaptas. Jį įrašome, kai „Cloudflare“ sukurta duomenų bazė „idejos“ (ES).
+    { "binding": "DB", "database_name": "idejos", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+  // Slapti raktai SLAPTAZODIS ir GEMINI_RAKTAS įvedami tik „Cloudflare“ nustatymuose, čia jų nerašome.
+}
