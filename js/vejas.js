@@ -129,3 +129,36 @@ function rodykVeja() {
 // Vėjo karalystėje drakoną atstoja paukštis, o karalienę – karalius, todėl pritaikome žodžius
 const ZODZIAI = [[() => kar === 'vejas', { drakonas: 'paukštis', drakoną: 'paukštį', drakono: 'paukščio', drakonu: 'paukščiu', drakonui: 'paukščiui', lyderiu: 'lydere' }], [() => pasaulis.kar === 'vejas', { karalienė: 'karalius', karalienę: 'karalių', karalienės: 'karaliaus', karalienei: 'karaliui', ji: 'jis', ją: 'jį', saugi: 'saugus' }]];
 const kn = t => ZODZIAI.reduce((t, [ar, z]) => ar() ? t.replace(/\p{L}+/gu, w => { const n = z[w.toLowerCase()]; return !n ? w : w[0] === w[0].toLowerCase() ? n : n[0].toUpperCase() + n.slice(1); }) : t, String(t));
+
+// ----- Debesų šarvai: krūtinšarvis, antpečiai, rankų ir kojų apsaugos bei sijonas iš purių debesėlių -----
+const DSAR = { balta: 0xffffff, seselis: 0xb9cdf4, plokste: 0x9db6ee }; // debesėlių, jų šešėlių ir blizgančių plokščių spalvos
+function debesuPlokstes(K, lastele) { // blizgančios plokštės po debesėliais
+  const P = DSAR.plokste;
+  return lipdyk([elips(0, 0, 1.655, .022, .2, .2, .172, P, .04), kaps(0, [0, 1.58, .008], [0, 1.45, .002], .166, .148, P, .06), ...DPI.flatMap((p, i) => [elips(4 + i, .29 * p, 1.79, 0, .115, .105, .112, P, .03),
+    kaps(8 + i, [.366 * p, 1.45, .004], [.408 * p, 1.25, .074], .074, .062, P, .03), elips(8 + i, .345 * p, 1.5, -.02, .07, .06, .075, P, .04), kaps(8 + i, [.408 * p, 1.25, .074], [.424 * p, 1.14, .11], .045, .036, P, .03),
+    kaps(6 + i, [.116 * p, .46, .012], [.118 * p, .2, .002], .094, .078, P, .03), elips(6 + i, .116 * p, .54, .045, .078, .075, .07, P, .03),
+    elips(2 + i, .1 * p, .93, .168, .075, .15, .03, P, .02), elips(2 + i, .205 * p, .93, .02, .028, .15, .1, P, .02)])], K, lastele);
+}
+function debesuSarvai(K, lastele) {
+  const { balta: B, seselis: S } = DSAR, E = (b, x, y, z, r, c = B, k = .018) => elips(b, x, y, z, r, r * .86, r, c, k);
+  const ratas = (y, r, rz, n, d, kaulas, z0 = 0) => Array.from({ length: n }, (_, i) => { const a = (i + .5) / n * 6.2832, x = Math.sin(a) * r, z = Math.cos(a) * rz + z0; return E(kaulas(x), x, y + Math.sin(i * 2.4) * .012, z, d * (1 + Math.sin(i * 3.7) * .14)); });
+  return lipdyk([
+    // krūtinšarvio kraštai
+    ...ratas(1.43, .158, .155, 13, .046, () => 0), ...ratas(1.9, .1, .1, 9, .05, () => 0, .008),
+    ...DPI.flatMap(p => [E(0, .085 * p, 1.835, .125, .046), E(0, .155 * p, 1.79, .12, .044)]),
+    // antpečiai: po didelį debesį ant kiekvieno peties
+    ...DPI.flatMap((p, i) => [E(4 + i, .255 * p, 1.84, 0, .098), E(4 + i, .315 * p, 1.815, .045, .074), E(4 + i, .315 * p, 1.815, -.05, .074), E(4 + i, .35 * p, 1.765, 0, .07), E(4 + i, .24 * p, 1.835, .085, .062), E(4 + i, .24 * p, 1.835, -.085, .062), E(4 + i, .315 * p, 1.745, .058, .05), E(4 + i, .315 * p, 1.745, -.06, .05), E(4 + i, .285 * p, 1.905, .01, .058),
+      // rankų apsaugos
+      ...[0, 1, 2, 3, 4, 5].flatMap(q => { const a = q * 1.047; return [E(8 + i, .41 * p + Math.cos(a) * .066, 1.235 + Math.sin(a) * .016, .078 + Math.sin(a) * .066, .042), E(8 + i, .362 * p + Math.cos(a) * .072, 1.455, Math.sin(a) * .072, .038)]; }),
+      // kojų apsaugos
+      ...[0, 1, 2, 3, 4, 5, 6].flatMap(q => { const a = q * .898; return [E(6 + i, .116 * p + Math.cos(a) * .08, .47, .004 + Math.sin(a) * .08, .044), E(6 + i, .118 * p + Math.cos(a) * .068, .185, -.008 + Math.sin(a) * .068, .034)]; }), E(6 + i, .116 * p, .53, .115, .036)]),
+    // sijonas: viršutinė eilė ir didesnė apatinė
+    ...ratas(1.085, .182, .178, 15, .052, x => Math.abs(x) < .06 ? 0 : x < 0 ? 2 : 3),
+    ...DPI.flatMap((p, i) => [-.1, .5, 1.1, 1.7, 2.3, 2.9].flatMap((a, q) => [E(2 + i, .1 * p + Math.sin(a) * .195 * p, .675, .01 + Math.cos(a) * .205, .068 + (q % 2) * .008), E(2 + i, .1 * p + Math.sin(a + .3) * .2 * p, .735, .01 + Math.cos(a + .3) * .195, .048)]))
+  ], K, lastele, [[0, .6, 0, .24, S, .75], [0, 1.02, 0, .1, S, .3], ...DPI.map(p => [.33 * p, 1.7, 0, .1, S, .8]), [0, 1.4, .1, .09, S, .6], ...DPI.map(p => [.117 * p, .15, 0, .09, S, .6])]);
+}
+// Vėjo sūkurys ant krūtinės
+function vejoSukurys(k, m) {
+  const g = nulipdyk('vSukurys', () => { const T = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * 11, r = .006 + .056 * i / 40; T.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, -r * r * 4)); } return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T), 70, .0075, 7); });
+  const o = new THREE.Mesh(g, m); o.position.set(0, 1.665, .206); o.rotation.x = -.06; k.add(o);
+}

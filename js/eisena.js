@@ -19,7 +19,6 @@ const kreive = (T, x) => { let i = 1; while (i < T.length - 1 && x > T[i][0]) i+
 
 // Žmogus: bėgdamas lenkia kelius ir alkūnes, kulnai kyla atgal, kūnas palinksta pirmyn
 function zmogausEisena(u, f, e, smugis) {
-  if (u.skraiste) { const t = ritmas(u, 'skraiste', performance.now() / 1000, 2 + e * 5); u.skraiste.rotation.x = .07 + e * .6 + Math.sin(t) * (.03 + e * .07); u.skraiste.rotation.z = Math.sin(t * .6) * .035; } // skraistė plevena
   const lenkia = !!u.keliai;
   u.kojos.forEach((j, i) => { const F = f + i * Math.PI, zengia = Math.max(0, -Math.cos(F + .45)); j.rotation.x = (Math.sin(F) * (lenkia ? .68 : .75) - (lenkia ? .2 : 0)) * e; if (lenkia) u.keliai[i].rotation.x = (.16 + zengia * 1.55) * e; });
   const s = Math.sin(f); u.rankos[0].rotation.x = smugis > 0 ? -2.5 * Math.sin(smugis * Math.PI) : -s * .75 * e - .12 + .1 * e; u.rankos[1].rotation.x = s * .6 * e - .2 + .1 * e;

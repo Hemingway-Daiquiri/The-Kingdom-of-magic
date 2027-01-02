@@ -15,7 +15,7 @@ function sulipdyk(g, vardas, { rastas = 'oda', lastele = .05, minksta = .3, kail
 // ----- Kuo kiekvienos karalystės žmonės skiriasi -----
 Object.assign(VEIDAI, {
   lydUgnis: { ...VEIDAI.lyderis, oda: '#d79a70', lupos: '#b4604e', antakiai: '#1d100b', akys: ['#9a4a14', '#ffc46a'], zandas: 1.06, smakras: 1.14, nosis: 1.02, storis: 1.7, akis: 1.14, sypsena: 1, kampas: 1.2, pieva: .84 }, // drąsus
-  lydVanduo: { ...VEIDAI.lyderis, oda: '#b4e2dc', lupos: '#4f9aa4', antakiai: '#0f4a58', akys: ['#0f8f9f', '#c8fff4'], zandas: .9, smakras: .92, nosis: .84, storis: 1.2, akis: 1.3, raudonis: .3, kampas: 1.5, pieva: .9 }, // vandens gyventojas
+  lydVanduo: { ...VEIDAI.lyderis, graz: 0, oda: '#3a62c4', lupos: '#6a8fe0', antakiai: '#0a1230', akys: ['#0fa8c8', '#c8fff8'], zandas: 1.14, smakras: 1.28, nosis: 1.02, ilgisN: 1.14, kaktos: .45, antakis: -.12, storis: 1.8, akis: 1.08, lupa: .8, sypsena: .9, raudonis: 0, blakstienos: .7 }, // stiprus vandens karys tamsiai mėlynu veidu
   lydAugalai: { ...VEIDAI.lyderis, oda: '#c48e64', lupos: '#ac6250', antakiai: '#4a2a14', akys: ['#3f8a26', '#c4ee88'], zandas: 1.04, smakras: 1, nosis: 1, akis: 1.24, sypsena: 1.7, strazdanos: 1, pieva: 1.08 }, // linksmas
   lydVejas: { ...VEIDAI.karaliene, oda: '#f9d8c2', lupos: '#d9707a', antakiai: '#8a4420', akys: ['#3a80d8', '#cdebff'], zandas: .88, smakras: .84, nosis: .82, storis: 1.05, akis: 1.32, lupa: 1, sypsena: 1.6, raudonis: .6, blakstienos: 1.6, seseliai: '#c9b6ea', strazdanos: 1, kampas: .7, pieva: 1, rastas: null }, // svajinga dailininkė
   ragana: { oda: '#8fae5c', lupos: '#5f6a34', antakiai: '#3a3a2a', akys: ['#a87a08', '#ffe25a'], zandas: .78, smakras: 1.35, nosis: 1.75, ilgisN: 1.9, kaktos: .9, antakis: -.5, storis: 1.4, akis: 1, lupa: .6, sypsena: .9, raudonis: .08, raukslesV: 1 },
@@ -29,7 +29,7 @@ for (const k of ['karUgnis', 'karAugalai']) VEIDAI[k + 'Bijo'] = issigandes(VEID
 const LYDERIU_ISVAIZDA = { // PA – paltas, PT – jo šešėliai, KA – apvadai, BA – batai, KE – kelnės, as – ašmenys
   ledas: { PA: 0x2c4a72, PT: 0x1c3150, KA: 0xe9e4dc, BA: 0x3b2a22, KE: 0x25324a, veidas: 'lyderis', as: [0x7fc4f0, 0xf2fcff], skydas: ['#3f79b8', '#163a6e', '#0c2346', '#dfe9f2'] },
   ugnis: { PA: 0x6b221a, PT: 0x34110e, KA: 0x3a211a, BA: 0x1f1512, KE: 0x2c1c1a, veidas: 'lydUgnis', as: [0x5a140a, 0xffb040], skydas: ['#a8341c', '#4a100a', '#2a0805', '#f2b04a'] },
-  vanduo: { PA: 0x1d3f86, PT: 0x101f4e, KA: 0xe6cfae, KO: 0xd8401c, BA: 0x14294f, KE: 0x1a3570, veidas: 'lydVanduo', as: [0x2a9aa8, 0xd8fff4], skydas: ['#f0d9c2', '#c98f78', '#8a5a4c', '#fff4e6'] },
+  vanduo: { PA: 0x1d3f86, PT: 0x101f4e, KA: 0xe6cfae, BA: 0x14294f, KE: 0x1a3570, veidas: 'lydVanduo', as: [0x2a9aa8, 0xd8fff4], skydas: ['#f0d9c2', '#c98f78', '#8a5a4c', '#fff4e6'] },
   augalai: { PA: 0x4a6a2c, PT: 0x2a4018, KA: 0x6f8a3a, BA: 0x4a3220, KE: 0x54452c, veidas: 'lydAugalai' },
   vejas: { PA: 0x8fa8dc, PT: 0x6278b8, KA: 0xf6f6fb, BA: 0xe6e2ee, KE: 0xd9dcf0, veidas: 'lydVejas' }
 };
@@ -56,7 +56,7 @@ const skydoZenklas = (kar, t, c1, c2) => { t.lineCap = t.lineJoin = 'round'; for
 
 // Galvos apdangalas, ginklas ir kitos smulkmenos, kurių neturi ledo lyderis
 function lyderioKepure(kar, GY, K, L, PA, KA) {
-  if (kar === 'vanduo') return nulipdyk('pelekai' + L, () => lipdyk([elips(1, 0, GY + .26, -.03, .15, .1, .155, 0x1f7a88, .03)], K, .0185 * L));
+  if (kar === 'vanduo') return nulipdyk('pelekai' + L, () => lipdyk([elips(1, 0, GY + .26, -.03, .15, .1, .155, 0x1f3f9c, .03)], K, .0185 * L));
   if (kar === 'vejas') return nulipdyk('berete' + L, () => lipdyk([ziedas(1, 0, GY + .29, -.01, .142, .15, .024, 0xe3e3ee, .02), elips(1, .05, GY + .345, -.03, .235, .07, .225, PA, .04), kaps(1, [.05, GY + .4, -.03], [.06, GY + .46, -.03], .018, .012, PA, .02)], K, .02 * L));
   return nulipdyk('lapuKepure' + L, () => lipdyk([elips(1, 0, GY + .29, -.01, .3, .028, .3, 0x5c6a2c, .03), elips(1, 0, GY + .33, -.02, .16, .13, .165, 0x4f6a2c, .05)], K, .022 * L));
 }
