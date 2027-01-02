@@ -41,5 +41,5 @@ function rodykJausmus(k, u, dt) {
     nukreipkRanka(r, p, H, (i ? .04 : -.12) - R.x, G.y + (i ? .26 : .02) - R.y, G.z + .6 - R.z, deng); if (dz) nukreipkRanka(r, p, H, .5 * p, 1, .2 + Math.sin(laikas * 14 + i) * .25, dz * (1 - deng));
     if (!i && u.skeptras) { u.skeptras.quaternion.copy(r.quaternion).invert(); if (b > .01) u.skeptras.rotateZ(-.35 * b); } });
   if (dz && Math.random() < dt * 5) pabirk(k.x, aukstis(k.x, k.z) + 3.5, k.z, 0xff6fa5, 3);
-  if (k.zodziai) { k.zodziai.visible = k.sako > 0 && k.nera <= 0; k.zodziai.position.set(k.o.position.x, k.o.position.y + 5.1 - b * .5, k.o.position.z); }
+  if (k.zodziai) { k.zodziai.visible = k.sako > 0 && k.nera <= 0; k.zodziai.position.set(k.o.position.x, k.o.position.y + 5.1 + (u.ugis || 0) - b * .5, k.o.position.z); }
 }

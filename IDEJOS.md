@@ -580,3 +580,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padaryk kad karaliaus veidas butu panasus i karalieniu
 
 (Padaryta: ✅ karaliaus veidas panašus į karalienių. 💡 Claude suprato, kad kalbama apie debesų karalių: jis vis dar iš debesų, su debesų barzda ir ūsais, o ant kaktos turi debesėlių.)
+
+### Keturiasdešimt ketvirtas įrašas: aukštesnis karalius
+
+> padaryk karaliu aukstesni
+
+(Padaryta: ✅ debesų karalius aukštesnis. 💡 Kiek aukštesnis – maždaug trečdaliu – parinko Claude, skeptras ilgesnis kartu su juo.)
