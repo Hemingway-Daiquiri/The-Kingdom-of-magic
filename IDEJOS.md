@@ -586,3 +586,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > padaryk karaliu aukstesni
 
 (Padaryta: ✅ debesų karalius aukštesnis. 💡 Kiek aukštesnis – maždaug trečdaliu – parinko Claude, skeptras ilgesnis kartu su juo.)
+
+### Keturiasdešimt penktas įrašas: paukščio galva
+
+> padaryk kad pauksitis turetu galva
+
+(Padaryta: ✅ vėjo paukštis turi galvą. Dėl klaidos ji buvo pasislėpusi po kaklo plunksnomis, matėsi tik akys ir snapas. 💡 Galvos dydį ir plunksnų kuodą parinko Claude.)
