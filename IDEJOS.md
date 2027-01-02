@@ -754,3 +754,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > Vis dar letai pirma kart uzsikrauna
 
 (Padaryta: ✅ pirma parsiunčiama ir parodoma tik tai, ko reikia pradžios ekranui – lyderis, drakonas ir žemė, todėl „Pradėti“ galima spausti anksčiau; pilys ir gyventojai atsiranda tuoj po to. 🔎 Ar telefone pirmas užsikrovimas tikrai greitesnis, turi patikrinti šeima.)
+
+### Septyniasdešimt antras įrašas: užsikrauna greitai
+
+> a
+
+(Tai atsakymas į klausimą, per kiek laiko atsiranda „Pradėti“: ✅ A) iki 3 sekundžių. 🔎 Ar telefonas dabar vėsesnis, šeima dar neatsakė.)
