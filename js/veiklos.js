@@ -18,7 +18,7 @@ const tarpo = (a, b) => a + Math.random() * (b - a);
 
 function galiVeikti(v, n) { // žuvis nesikasa, o paukštis nesisėda
   const u = v.o.userData, ketur = u.kojos && u.kojos.length === 4 && !u.plaukia && !(u.sparnai && u.rusis !== 'd');
-  if (n === 'sedi') return ketur && !!u.keliai; if (n === 'kasa') return ketur; if (n === 'mojuoja') return !!u.rankos; return true;
+  if (n === 'sparnai') return !!u.sparnai && u.sparnai.length > 0; if (n === 'sedi') return ketur && !!u.keliai; if (n === 'kasa') return ketur; if (n === 'mojuoja') return !!u.rankos; return true;
 }
 function baikVeikla(v) { v.veikla = null; v.pertrauka = tarpo(...VEIKLOS.pertrauka); }
 function pradekVeikla(v, kas) {

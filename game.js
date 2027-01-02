@@ -22,7 +22,7 @@ function paruosk(k) {
   for (const d of dulkes.splice(0)) scena.remove(d.o); // kad iš kitos karalystės neliktų žiežirbų
   pastatykKaralyste(k);
   Object.assign(lyderis, { o: kurkLyderi(k), x: 0, z: 0, r: 0, gyv: 0, smugis: 0, zalojamas: 0, eina: 0 });
-  Object.assign(drakonas, { o: kurkDrakona(k), x: 2.6, z: .3, r: -.2, gyv: 0, smugis: 0, zalojamas: 0, eina: 0, laukia: JUDESIAI.map(() => 0), suolis: 0, sukasi: 0 });
+  Object.assign(drakonas, { o: kurkDrakona(k), x: k === 'vanduo' ? 3.3 : 2.6, z: .3, r: k === 'vanduo' ? -1 : -.2, gyv: 0, smugis: 0, zalojamas: 0, eina: 0, laukia: JUDESIAI.map(() => 0), suolis: 0, sukasi: 0 });
   lyderioBugnai(); lyderis.gyv = lyderis.maks(); drakonas.gyv = drakonas.maks(); scena.add(lyderis.o, drakonas.o);
   Object.assign(zaidejas, { joja: '', kas: lyderis, varle: 0, uzburtas: 0, ore: 0, skydas: 0, slepiasi: 0 });
 }

@@ -630,3 +630,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > karalienes ir karalei turi nesisukt i mane
 
 (Padaryta: ✅ karalienės, debesų karalius ir tamsos karalius nebesisuka paskui mus, stovi ir žiūri tiesiai. 💡 Per puolimą karalienė vis tiek pasisuka į priešą, kurio bijo, o tamsos karalius kovoje sukasi, nes kovoja.)
+
+### Penkiasdešimt antras įrašas: naujas vandens drakonas
+
+> vandens drakonas turi buti ilgesnis ir be sparnu dar turi buti trmpesnes kojos dar gali buti ilgesne uodde
+
+(Padaryta: ✅ vandens drakonas ilgesnis, be sparnų, trumpesnėmis kojomis ir ilgesne uodega. 💡 Parinko Claude: kūnas juda banga kaip gyvatės, per visą nugarą eina pelekai, uodegos gale – žuvies pelekas; be sparnų jis plaukia vingiuodamas. Tamsus vandens drakonas ir pasiklydęs mažylis taip pat tokie.)
