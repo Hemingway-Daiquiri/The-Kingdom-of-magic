@@ -718,3 +718,21 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > ugnies veikejo batai nelabai panasus i batus ir per ryskios spalvos dar sutvarkyk kelnes
 
 (Į klausimą, kurį lyderį taisyti, pasirinkta: „Su paltu ir kailiu, kuris yra dabar“. Padaryta: ✅ tikri odiniai batai ir tvarkingos kelnės, ramesnės spalvos. 💡 Parinko Claude: paltas trumpesnis, kad kelnės matytųsi; kailio apvadas nuo batų nuimtas; batai tamsiai rudi, su atlenktu viršumi, diržu, padu ir kulnu; kelnės pilkai rudos; taip pat apsirengę ir ugnies sargai bei priešai.)
+
+### Šešiasdešimt šeštas įrašas: laisvesnis ekranas telefone
+
+> Reikia sutvarkyti mobile versija. Dabar dialogai ir tekstai užima labai daug ekrano vietos. Net pagrindiniame menu uzima tekstas daug vietos ir nesimato veikeju. Pereik per ekranus ir panaudok geriausias praktikas kaip mobilus zaidimai tai sprendzia
+
+(Padaryta: ✅ pradžioje matyti visi veikėjai, o pasirinkimai telpa apačioje; ✅ pokalbiai ir treniruotė – žemoje lentelėje apačioje, kalbėtojas lieka matomas; ✅ žinutės mažesnės ir aukščiau, veikėjų neuždengia. 💡 Parinko Claude: užduotis po 6 sekundžių susitraukia į ❓, paspaudus vėl atsiveria; garsas, namai ir visas ekranas telefone yra po ☰; visas drakono aprašymas pradžioje atsiveria paspaudus; žemėlapis telefone truputį mažesnis. Kompiuteryje niekas nepasikeitė.)
+
+### Šešiasdešimt septintas įrašas: visi telefono ekranai
+
+> Paziurek dar kaip pagerinti. Ir cia matau kad ne visi tekstai ir ekranai. Skirk daugiau laiko optimizavimui, kad nebereiketu perdarineti
+
+(Padaryta: ✅ peržiūrėti visi telefono ekranai: visos penkios pradžios, Gėrio ir Blogio karalystės, pokalbiai, kovos, milžinas, koncertas, lentos, žemėlapis, treniruotė. 💡 Parinko Claude: ilgi pokalbiai rodomi po vieną mintį su „Toliau“; pokalbio metu kamera priartėja ir rodo kalbėtoją; gulsčiame telefone pokalbis yra dešinėje; užduotis ir žinutės rodomos toje pačioje vietoje, po vieną; užrašai trumpesni; mygtukų pavadinimai po 6 sekundžių pasislepia, ❓ juos vėl parodo; kovoje slepiasi žemėlapis ir maisto juostelės.)
+
+### Šešiasdešimt aštuntas įrašas: telefonas nebekaista
+
+> Zaidimas degina telefona. Reikia dar labiau viska optimizuoti ir spartinti. Mano baterija iskarto issikrauna ir teefonas tampa labai karstas. Skirk tiek kiek reikia laiko, kad viska sutavrkyti pagal veriausas praktikas
+
+(Padaryta: ✅ telefone vaizdas piešiamas 30 kartų per sekundę, o pradžioje, pokalbiuose ir kai niekas nespaudžia – 20; debesys, kalnai, žemė, šešėliai ir atspindžiai telefone piešiami lengviau; kai tylu arba žaidimas paslėptas, garsas užmiega. 💡 Skaičius parinko Claude. 🔎 Ar telefonas tikrai mažiau kaista, turi patikrinti šeima savo telefone.)
