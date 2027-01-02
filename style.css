@@ -9,7 +9,7 @@ button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
 button:focus-visible{outline:4px solid #ffd93b;outline-offset:2px}
 .didelis{background:#ffd93b;font-size:22px;min-height:56px;padding:10px 40px}
 
-#pradzia{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:16px;pointer-events:none}
+#pradzia{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:16px;pointer-events:none;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #pradzia button{pointer-events:auto}
 #pradzia header{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 h1{font-size:clamp(28px,6vw,52px);line-height:1.05}
@@ -130,3 +130,9 @@ em{font-style:normal}
 #zemelapis.didelis2,.lietimas #zemelapis.didelis2{--z:min(92vw,calc(100vh - 40px),620px);width:var(--z);height:var(--z);left:calc(50% - var(--z)/2);top:calc(50% - var(--z)/2);border-width:5px;z-index:5}
 @media(max-width:600px){#sokam{left:10px;right:10px;width:auto;bottom:calc(10px + var(--sa,0px))}#sokioTakai{height:200px}body.sokis #vairas,body.sokis #zemelapis,body.sokis #uzduotis{display:none!important}}
 @media(max-height:460px){#sokam{width:284px;bottom:8px;right:calc(8px + var(--sd,0px))}#sokioTakai{height:200px}}
+
+/* ----- Per visą ekraną ----- */
+.visas{width:48px;height:44px;padding:0;display:grid;place-items:center;color:var(--tamsi)}.visas svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.visas .m,.visas.mazinti .d{display:none}.visas.mazinti .m{display:inline}
+#visas{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+#patarimas{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(18,38,58,.55);padding:14px}#patarimas p{font-size:18px}
+@media(max-width:600px){#visas{top:calc(74px + env(safe-area-inset-top,0px))}}

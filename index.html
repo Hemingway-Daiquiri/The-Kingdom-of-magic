@@ -5,12 +5,20 @@
 <title>The Kingdom of magic</title>
 <meta name="claude:search" content="A 3D browser game in Lithuanian for children. The player picks the leader of an ice, fire, water or plant kingdom, walks around seen from a drone-like camera, and feeds, plays with and trains a dragon that can learn twelve moves, then fights shadow dragons and shadow warriors. Works with keyboard, mouse and touch.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#12263a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kingdom">
+<link rel="apple-touch-icon" href="assets/ikona-180.png">
+<link rel="icon" href="assets/ikona-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="ekranas"></canvas>
 
 <section id="pradzia">
+  <button id="visas" class="visas" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="m" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   <header><h1>The Kingdom of magic</h1><p>Pasirink savo karalystę</p></header>
   <div id="apacia">
     <p id="aprasymas"></p>
@@ -20,6 +28,8 @@
   </div>
 </section>
 
+<div id="patarimas" hidden><div class="langas"><h2>Žaisk per visą ekraną</h2><p>1. Naršyklėje „Safari“ paspausk <b>Bendrinti</b>.</p><p>2. Pasirink <b>Pridėti prie pradžios ekrano</b>.</p><p>3. Atidaryk žaidimą iš pradžios ekrano.</p><button id="patarimoGerai" class="didelis" type="button">Supratau</button></div></div>
+
 <div id="zaidimas" hidden>
   <div id="virsus">
     <div id="busena">
@@ -28,7 +38,7 @@
       <div class="gyv" id="gDrakonas" title="Drakono gyvybės"><span>🐲</span><i class="juosta"><i></i><b></b></i></div>
       <div class="eil"><span id="eSotumas" title="Ar drakonas sotus">🍖<i class="juosta"><i id="jSotumas"></i></i></span><span id="eDziaugsmas" title="Ar drakonas linksmas">😊<i class="juosta"><i id="jDziaugsmas"></i></i></span><span id="maistas"></span><span id="moka"></span></div>
     </div>
-    <div id="meniu"><button id="garsas" aria-label="Garsas">🔊</button><button id="namo" aria-label="Grįžti į pradžią">🏠</button></div>
+    <div id="meniu"><button id="visas2" class="visas" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="d" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="m" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="garsas" aria-label="Garsas">🔊</button><button id="namo" aria-label="Grįžti į pradžią">🏠</button></div>
   </div>
   <canvas id="zemelapis" role="img" aria-label="Žemėlapis"></canvas>
   <div id="uzduotis"></div>
@@ -114,5 +124,6 @@
 <script src="js/valdymas.js"></script>
 <script src="js/zemelapis.js"></script>
 <script src="game.js"></script>
+<script src="js/ekranas.js"></script>
 </body>
 </html>
