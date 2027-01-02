@@ -85,6 +85,8 @@ const SKAICIAI = {
   karaliausPoilsis: 2,        // kiek sekundžių karalius ilsisi tarp burtų
   karaliausTrenksmas: 4.2,    // kokio dydžio raudonas ratas, kai karalius nušoka
   karaliusPavargsta: 3,       // kiek sekundžių karalius būna pavargęs po šuolio
+  koncertoLaikas: 52,         // kiek sekundžių trunka milžiniukų koncertas
+  koncertoMaistas: 10,        // kiek maisto gauname po pirmo koncerto
   sventesLaikas: 20,          // kiek sekundžių trunka fejerverkai
   pasaulioDydis: 62,          // karalystės spindulys
   arenosDydis: 13             // kovos rato spindulys

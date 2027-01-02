@@ -59,7 +59,7 @@ function padekMaista(m, toli = SKAICIAI.pasaulioDydis - 6) {
 
 function kurkPasauli(kar) {
   if (pasaulis.grupe) { scena.remove(pasaulis.grupe); pasaulis.grupe.traverse(o => { if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
-  pasaulis.aikstes = kar === 'blogis' ? [{ ...RAGANU_VIETA, r: 14 }, { x: 0, z: 42, r: 12 }, BLOGIO_ISEJIMAS] : kar === 'geris' ? [{ x: 0, z: 26, r: 14 }, { x: 0, z: 45, r: 10 }, { x: 0, z: -10, r: 9 }, ...GERIO_VARTAI] : [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, MILZINO_VIETA];
+  pasaulis.aikstes = kar === 'blogis' ? [{ ...RAGANU_VIETA, r: 14 }, { x: 0, z: 42, r: 12 }, BLOGIO_ISEJIMAS] : kar === 'geris' ? [{ x: 0, z: 26, r: 14 }, { x: 0, z: 45, r: 10 }, { x: 0, z: -10, r: 9 }, { ...SCENA, r: 12 }, ...GERIO_VARTAI] : [...Object.values(ARENOS), KARALIENES_VIETA, ...VARTU_VIETOS, MILZINO_VIETA];
   const s = KARALYSTES[kar], g = pasaulis.grupe = new THREE.Group(), R = SKAICIAI.pasaulioDydis;
   scena.add(g); pasaulis.kar = kar; pasaulis.kliutys = []; pasaulis.augmenija = []; pasaulis.maistas = []; pasaulis.ratai = {};
   scena.background = new THREE.Color(s.dangus); scena.fog = new THREE.Fog(s.dangus, 55, 135);

@@ -21,7 +21,7 @@ function kurkBurtininke(i) {
 }
 
 function kurkGeri(kar) {
-  geris = null; if (kar !== 'geris') return; if (arPoPabaigos()) issaugota.geris = 2; /* pasaka jau žinoma, vartai visada atviri */ const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xf4ead4, { rastas: 'plyta' }), sien2 = medziaga(0xe0c9a0, { rastas: 'plyta' }), st = medziaga(0x3f74c0, { rastas: 'zvynai', t: .45, n: .9, a: .9 }), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xb98348, { rastas: 'zieve' }), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
+  geris = null; kurkScena(kar); if (kar !== 'geris') return; if (arPoPabaigos()) issaugota.geris = 2; /* pasaka jau žinoma, vartai visada atviri */ const g = pasaulis.grupe, W = GERIO_SIENA, sien = medziaga(0xf4ead4, { rastas: 'plyta' }), sien2 = medziaga(0xe0c9a0, { rastas: 'plyta' }), st = medziaga(0x3f74c0, { rastas: 'zvynai', t: .45, n: .9, a: .9 }), auk = medziaga(0xffc933, { emissive: 0x5a3a00 }), med = medziaga(0xb98348, { rastas: 'zieve' }), lang = medziaga(0xfff2a0, { emissive: 0x9a7a20 });
   for (let x = -58; x <= 58; x += 4) { if (Math.abs(x) < 6) continue; const y = aukstis(x, W); dalis(g, 'kub', Math.abs(x) % 8 ? sien : sien2, x, y + 1.4, W, 4.05, 5.6, 2); for (const d of [-1, 1]) dalis(g, 'kub', sien2, x + d, y + 4.6, W, 1, .9, 2); }
   for (let x = -58; x <= 58; x += 2) if (Math.abs(x) > 4) pasaulis.kliutys.push({ x, z: W, r: 1.4 });
   const siena = [0, -2.6, 2.6].map(x => ({ x, z: W, r: 1.8 })), y = aukstis(0, W); pasaulis.kliutys.push(...siena);
@@ -40,12 +40,12 @@ function kurkGeri(kar) {
   const zn = zenklas('❗', 1.8); g.add(zn); geris = { durys, siena, saul, fontanas, fy, lasai, gyviai, karalius, burtininkes, zn, atdara: issaugota.geris > 1 ? 1 : 0 }; if (geris.atdara) for (const k of siena) k.r = .01;
 }
 
-const arPrieGerio = () => !geris ? '' : atstumas(zaidejas.kas, GERIO_KARALIUS) < 8 ? 'k' : issaugota.geris < 2 && atstumas(zaidejas.kas, BURTININKIU_VIETA) < 8 ? 'b' : '';
+const arPrieGerio = () => !geris ? '' : atstumas(zaidejas.kas, GERIO_KARALIUS) < 8 ? 'k' : issaugota.geris < 2 && atstumas(zaidejas.kas, BURTININKIU_VIETA) < 8 ? 'b' : arPrieScenos() ? 'c' : '';
 function pradekGeryje() { // kiekvieno lyderio žaidimas pirmą kartą prasideda čia
   pastatykKaralyste('geris'); lyderioBugnai(); Object.assign(lyderis, { x: 0, z: 17, r: 0, eina: 0 }); Object.assign(drakonas, { x: -3, z: 16.5, r: 0, eina: 0 }); kameraKampas = 0; kameraPolinkis = .5; zinute('Sveiki atvykę į Gėrio karalystę! ☀️', 3.5); perpiesk();
 }
 function kalbekGeryje() {
-  const kur = arPrieGerio(), K = '☀️ Gėrio karalius', B = '🌟 Gerosios burtininkės', toliau = (t, f) => [[t, f, 1]], sakyk = (v, t, at) => rodykPokalbi(v, kn(t), at); if (!kur) return; garsas('gerai');
+  const kur = arPrieGerio(), K = '☀️ Gėrio karalius', B = '🌟 Gerosios burtininkės', toliau = (t, f) => [[t, f, 1]], sakyk = (v, t, at) => rodykPokalbi(v, kn(t), at); if (!kur) return; if (kur === 'c') return kvieskKoncerta(); garsas('gerai');
   if (kur === 'b') {
     if (!issaugota.geris) return sakyk(B, 'Labas! Mes saugome Gėrio vartus. Pirma pasikalbėkite su karaliumi, jis laukia prie pilies!', toliau('Gerai!', baikKaraliausPokalbi));
     return sakyk(B, 'Karalius mums viską pasakė! Prieš kelionę pasirinkite vieną stebuklingą dovaną:', [['❤️ Drąsos širdelė', () => gaukDovana('s')], ['🎒 Maisto krepšys', () => gaukDovana('m')], ['✨ Juoko dulkės', () => gaukDovana('j')]]);
@@ -64,9 +64,10 @@ function gaukDovana(d) {
 }
 function gerioUzduotis() {
   const g = issaugota.geris; if (!g) return 'Pasikalbėk su Gėrio karaliumi! ☀️'; if (g < 2) return 'Eik prie vartų pas gerąsias burtininkes! 🌟';
+  if (koncertas) return 'Didysis milžiniukų koncertas! 🎶'; if (koncertasLaukia()) return 'Milžiniukai laukia scenoje! Eik į koncertą. 🎶';
   return `Keliauk pro vartus į savo karalystę ${KARALYSTES[kar].zenklas}`;
 }
-const gerioTikslas = () => !issaugota.geris ? GERIO_KARALIUS : issaugota.geris < 2 ? BURTININKIU_VIETA : zaidejas.kas.z > GERIO_SIENA ? { x: 0, z: GERIO_SIENA - 3 } : vartai.find(v => v.k === kar);
+const gerioTikslas = () => !issaugota.geris ? GERIO_KARALIUS : issaugota.geris < 2 ? BURTININKIU_VIETA : koncertas ? null : koncertasLaukia() ? (zaidejas.kas.z < GERIO_SIENA + 3 ? { x: 0, z: GERIO_SIENA + 6 } : SCENA) : zaidejas.kas.z > GERIO_SIENA ? { x: 0, z: GERIO_SIENA - 3 } : vartai.find(v => v.k === kar);
 // Žaidžiant daiktai ir drakonas lieka toje pačioje sienos pusėje kaip mes
 function laikykPuseje(v) {
   if (geris) { if (lyderis.z > GERIO_SIENA) v.z = Math.max(v.z, GERIO_SIENA + 3); else v.z = Math.min(v.z, GERIO_SIENA - 3); }

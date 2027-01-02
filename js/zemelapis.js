@@ -31,7 +31,7 @@ function piesDaiktus(t, P, e, matosi) { // medžiai, akmenys, pilaitė ir kovų 
 function zemelapioVietos() { // [vieta, ženklas, pavadinimas]
   const v = [], K = pasaulis.kar; for (const g of vartai) v.push([g, arAtrakinta(g.k) ? KARALYSTES[g.k].zenklas : '🔒', KARALYSTES[g.k].vardas]);
   if (arKaralyste(K)) { v.push([KARALIENES_VIETA, '👑', kn('Karalienė')], [ARENOS.d, '🐉', 'Drakonų kova'], [ARENOS.l, '⚔️', 'Lyderių kova']); v.push([MILZINO_VIETA, MILZINAI[K].zenklas, 'Milžinas']); if (gauk('blogis').taika) v.push([LENTA, '📜', 'Užduotėlės']); }
-  if (K === 'geris') { v.push([GERIO_KARALIUS, '👑', 'Karalius']); if (issaugota.geris < 2) v.push([BURTININKIU_VIETA, '🌟', 'Burtininkės']); }
+  if (K === 'geris') { v.push([GERIO_KARALIUS, '👑', 'Karalius'], [SCENA, '🎶', 'Koncertas']); if (issaugota.geris < 2) v.push([BURTININKIU_VIETA, '🌟', 'Burtininkės']); }
   if (K === 'blogis') v.push(pas.atverti ? [KARALIAUS_VIETA, '👑', 'Karalius'] : [RAGANU_VIETA, '🧙‍♀️', 'Raganos']); return v;
 }
 function piesZemelapi() {

@@ -310,6 +310,7 @@ Ką parinkome patys 💡
 | **V6. Sunkumas, nauda ir jojimas** (padaryta) | Skridimas ant drakonų, lapė, alpaka, ryklys, kolibris, povandeninė karalystė | išbandyti |
 | **V7. Tikroviška grafika** (padaryta) | ✅ Visos karalystės perpieštos tikroviškai: ledo, ugnies, vandens, augalų, vėjo, Gėrio ir Blogio – gamta, pilys, lyderiai, drakonai, karalienės, sargai ir gyvūnai. |
 | **V8. Milžinai visose karalystėse** (padaryta) | Ugnies, ledo, vandens ir vėjo milžinai pagal piešinius, kiekvienam – kitas instrumentas | išbandyti |
+| **V8.1. Milžiniukų koncertas** (padaryta) | Surinkus visus penkis milžiniukus, Gėrio karalystėje vyksta didelis koncertas | išbandyti |
 
 ---
 
@@ -553,3 +554,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > A (iš jų išauga maži milžiniukai draugai, kaip augalų karalystėje)
 
 (Padaryta: ✅ ugnies, ledo, vandens ir vėjo milžiniukai. 💡 Visi penki milžiniukai dabar žengia kojomis.)
+
+### Keturiasdešimtas įrašas: milžiniukų koncertas
+
+Į pasiūlymą, kad visi penki milžiniukai Gėrio karalystėje surengtų didelį koncertą:
+
+> taip noriu
+
+(Padaryta: ✅ koncertas Gėrio karalystėje, kai surinkti visi penki milžiniukai. 💡 Scena su vaivorykšte, daina, šokantys svečiai, fejerverkai ir 10 maisto po pirmo koncerto. Koncertą galima kartoti.)
