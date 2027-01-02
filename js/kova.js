@@ -99,7 +99,7 @@ function darykJudesi(i, pats) { // pats – drakonas kovoja savarankiškai ir pa
 
 function atnaujinkDulkes(dt) {
   for (let i = dulkes.length - 1; i >= 0; i--) {
-    const d = dulkes[i]; d.t -= dt; d.vy -= 12 * dt; d.o.position.x += d.vx * dt; d.o.position.y += d.vy * dt; d.o.position.z += d.vz * dt;
+    const d = dulkes[i]; d.t -= dt; if (!d.kyla) d.vy -= 12 * dt; d.o.position.x += d.vx * dt; d.o.position.y += d.vy * dt; d.o.position.z += d.vz * dt;
     if (d.t <= 0) { scena.remove(d.o); dulkes.splice(i, 1); }
   }
 }
@@ -140,7 +140,7 @@ function atnaujinkKova(dt, laikas) {
     laikykRate(p);
     p.o.position.set(p.x, aukstis(p.x, p.z), p.z); const soka = p.soka && p.sustinges > 0; p.o.rotation.y = p.r + (soka ? Math.sin(laikas * 6) * 1.4 : 0); p.luitas.visible = p.sustinges > 0 && !soka;
     const dyd = (kova.tipas === 'd' ? 1.05 : 1.1) * (1 + (p.ruosiasi > 0 ? Math.sin(laikas * 30) * .03 + .03 : 0) + p.zalojamas * .12); p.o.scale.setScalar(dyd);
-    if (p.sustinges <= 0 || soka) judink(p.o, laikas + p.maks, soka ? .8 : eina, p.smugis, false);
+    if (p.sustinges <= 0 || soka) judink(p.o, laikas + p.maks, soka ? .8 : eina, p.smugis, false); p.ejo = eina;
   }
   const ginam = kova.tipas === 'k', karalius = kova.tipas === 't'; if (mes.gyv <= 0 || ginam && karaliene.gyv <= 0) baikKova(false); else if (!gyviPriesai().length) { baikKova(true); if (ginam) karalieneApginta(); if (karalius) karaliusNugaletas(); }
 }

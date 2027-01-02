@@ -261,14 +261,14 @@ function zingsnis(dt) {
 const drakonoDydis = () => kar === 'vejas' ? .95 + .45 * issaugota.moka / JUDESIAI.length : .6 + .8 * issaugota.moka / JUDESIAI.length; // drakonas auga mokydamasis
 function rodykVeikejus(dt) {
   const dyd = drakonoDydis(); nuimkPozas();
-  drakonas.aukstai = (drakonas.aukstai || 0) + ((zaidejas.joja === 'p' ? SKAICIAI.skridimoAukstis : zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 ? 3.4 : 0) - (drakonas.aukstai || 0)) * Math.min(1, dt * 4);
+  drakonas.aukstai = (drakonas.aukstai || 0) + ((zaidejas.joja === 'p' ? SKAICIAI.skridimoAukstis : zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 ? 3.4 : drakonoPlaukimas()) - (drakonas.aukstai || 0)) * Math.min(1, dt * 4);
   for (const v of [lyderis, drakonas]) {
     const d = v === drakonas, ore = d && (zaidejas.ore > 0 && zaidejas.kas === drakonas || kova && drakonas.pakiles > 0 || zaidejas.joja === 'p'); v.o.position.set(v.x, aukstis(v.x, v.z) + (d ? drakonas.aukstai : 0), v.z); v.o.rotation.y = v.r + (d ? drakonas.sukasi * 6.283 : 0);
     v.o.scale.setScalar((d ? dyd : 1) * (1 + v.zalojamas * .12)); judink(v.o, laikas, v.eina, v.smugis, ore);
     v.o.visible = !(v === zaidejas.kas && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
-  rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykKoncerta(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
-  rodykVeiklas(); rodykSoki(); rodykSuirzima(); rodykSmugius(); rodykPavojus(); rodykSokam(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
+  rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykKoncerta(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4 + plaukimoAukstis(zaidejas.kas), zaidejas.kas.z);
+  rodykVeiklas(); rodykSoki(); rodykSuirzima(); rodykPlaukima(dt); rodykSmugius(); rodykPavojus(); rodykSokam(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
 function rodykKelia() { // geltona rodyklė veda ten, kur reikia
@@ -304,7 +304,7 @@ function sekSaule(x, z, dx, dy, dz) { // šešėliai juda tik sveikais savo taš
   saule.target.position.set(x, 0, z).addScaledVector(X, Math.round(a / w) * w - a).addScaledVector(Y, Math.round(b / w) * w - b); saule.position.copy(saule.target.position).add(K.set(dx, dy, dz));
 }
 function kameros(dt, is) {
-  const v = zaidejas.kas, siauras = innerWidth < innerHeight; let x = v.x, z = v.z, y = aukstis(x, z) + 1.5 + (v === drakonas ? drakonas.aukstai * .6 : zaidejas.joja === 'p' ? drakonas.aukstai : zaidejas.joja === 'a' && arklys ? arklys.aukstai : 0), k = kameraKampas, p = kameraPolinkis, t = kameraToli * (siauras ? 1.45 : 1) * (kova ? 1.2 : 1);
+  const v = zaidejas.kas, siauras = innerWidth < innerHeight; let x = v.x, z = v.z, y = aukstis(x, z) + 1.5 + (v === drakonas ? drakonas.aukstai * .6 : zaidejas.joja === 'p' ? drakonas.aukstai : zaidejas.joja === 'a' && arklys ? arklys.aukstai : plaukimoAukstis(v) * .7), k = kameraKampas, p = kameraPolinkis, t = kameraToli * (siauras ? 1.45 : 1) * (kova ? 1.2 : 1);
   if (kova && kova.tipas === 'm') { x = (x + milzinas.x) / 2; z = (z + milzinas.z) / 2; y += 1; p = Math.min(p, .55); t *= siauras ? 1.15 : 1; if (innerHeight < 480) { y -= 2; t *= 1.22; } } // matome ir save, ir milžiną
   if (koncertas) { x = x * .35 + SCENA.x * .65; z = z * .35 + SCENA.z * .65; y += .9; p = Math.min(p, .34); t *= siauras ? 1.5 : 1.15; } // koncerte matome visą sceną
   if (tamsosKaralius && tamsosKaralius.svente > 0 && !kova) { p = Math.min(p, .36); t *= 1.25; } // šventėje matome visus svečius
