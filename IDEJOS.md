@@ -636,3 +636,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > vandens drakonas turi buti ilgesnis ir be sparnu dar turi buti trmpesnes kojos dar gali buti ilgesne uodde
 
 (Padaryta: ✅ vandens drakonas ilgesnis, be sparnų, trumpesnėmis kojomis ir ilgesne uodega. 💡 Parinko Claude: kūnas juda banga kaip gyvatės, per visą nugarą eina pelekai, uodegos gale – žuvies pelekas; be sparnų jis plaukia vingiuodamas. Tamsus vandens drakonas ir pasiklydęs mažylis taip pat tokie.)
+
+### Penkiasdešimt trečias įrašas: naujas vandens lyderio rūbas
+
+> pakeisk vandens lyderio ruba
+
+(Padaryta: ✅ naujas vandens lyderio rūbas. 💡 Parinko Claude: tamsiai mėlynas žvynų kostiumas, kriauklės ant pečių ir krūtinės, perlų vėrinys, koralų spalvos sijonas ir plevenanti pelekų skraistė.)
