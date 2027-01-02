@@ -535,3 +535,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > elektriniu pianinu
 
 (Padaryta: ✅ keturi milžinai pagal piešinius, jų instrumentai ir instrumentai jiems nugalėti. Kas pažymėta 💡 skyrelyje „Kiti milžinai“, parinko Claude.)
+
+### Trisdešimt septintas įrašas: boružėlė ir kiaušinis
+
+> boružėlė išsirita iš kiaušinio, dabar boružėlė bėgioja su kiaušiniu nuolatos. ne taip turi būti
+
+(Pataisyta: ✅ išsiritusi boružėlė kiaušinio nebesinešioja. 💡 Kiaušinis juda, skyla, boružėlė išlenda, o lizde lieka tuščias lukštas.)

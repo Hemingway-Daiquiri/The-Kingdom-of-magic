@@ -56,8 +56,15 @@ function kurkBoruzele() {
   dalis(k, 'rut', per, 0, .5, -.05, .46, .38, .55); for (const [x, y, z] of [[-.24, .78, .1], [.24, .78, .1], [-.3, .68, -.28], [.3, .68, -.28], [0, .88, -.12]]) dalis(k, 'rut', tas, x, y, z, .1, .06, .1);
   const galva = sanaris(k, 0, .5, .5); dalis(galva, 'rut', gal, 0, 0, 0, .29); for (const p of [-1, 1]) { dalis(galva, 'rut', b, .13 * p, .08, .2, .12); dalis(galva, 'rut', ak, .14 * p, .08, .29, .065); dalis(galva, 'cil', gal, .1 * p, .35, .02, .02, .3, .02, .2, 0, -.35 * p); dalis(galva, 'rut', gal, .16 * p, .5, .05, .05); }
   const sparnai = [-1, 1].map(p => { const s = sanaris(k, .2 * p, .8, 0); dalis(s, 'rut', spar, .35 * p, 0, -.12, .42, .03, .25); return s; }), kojos = [];
-  const lizdas = sanaris(g, 0, 0, 0), sia = medziaga(0xc9a05a); for (let i = 0; i < 10; i++) { const a = i * .628; dalis(lizdas, 'cil', sia, Math.sin(a) * .62, .14, Math.cos(a) * .62, .09, .6, .09, 1.5, a + 1.3); } const kiausinis = sanaris(lizdas, 0, .15, 0); dalis(kiausinis, 'rut', medziaga(0xf3f0ff), 0, .55, 0, .48, .64, .48); for (let i = 0; i < 7; i++) dalis(kiausinis, 'rut', medziaga(0xff9fb0), Math.sin(i * 2.1) * .42, .35 + i * .09, Math.cos(i * 2.1) * .42, .09);
-  g.userData = { k, galva, kojos, sparnai, lizdas, kiausinis }; return sulipdyk(g, 'boruzele', { lastele: .035 });
+  g.userData = { k, galva, kojos, sparnai }; return sulipdyk(g, 'boruzele', { lastele: .035 });
+}
+// Lizdas su kiaušiniu: lieka savo vietoje. Kai boružėlė išsirita, jame guli tik tuščias skilęs lukštas
+const luksto = virsus => nulipdyk('lukstas' + virsus, () => { const N = 28, f = new THREE.SphereGeometry(1, N, 12, 0, 6.2832, virsus ? 0 : 1.35, virsus ? 1.35 : 1.79), q = f.attributes.position, e = virsus ? 12 : 0; for (let i = 0; i <= N; i++) { const v = e * (N + 1) + i; q.setY(v, q.getY(v) + (i % 2 ? .12 : -.1) + Math.sin(i % N * 2.3) * .05); } f.computeVertexNormals(); return f; });
+function kurkLizda() {
+  const g = new THREE.Group(), sia = tikra('zieve', { spalva: 0xc9a05a, t: 2, n: .6, a: .6 }), a = atsitiktinis(19); for (let i = 0; i < 46; i++) { const k = a() * 6.283, r = .52 + a() * .16; dalis(g, 'cil', sia, Math.sin(k) * r, .06 + a() * .24, Math.cos(k) * r, .022, .5 + a() * .35, .022, 1.57 + (a() - .5) * .5, 0, 0).rotation.set(1.57 + (a() - .5) * .5, 0, -k - 1.57 + (a() - .5) * .5, 'YXZ'); }
+  const luk = tikra('oda', { spalva: 0xf3f0ff, t: 2, n: .1, a: .15, roughness: .4, side: THREE.DoubleSide }), tas = medziaga(0xff9fb0), kiausinis = sanaris(g, 0, .12, 0), deme = (t, y, k) => { const r = Math.sqrt(1 - y * y); dalis(t, 'rut', tas, Math.sin(k) * r * .47, y * .63, Math.cos(k) * r * .47, .075, .085, .075); };
+  const puse = (t, v) => { const o = new THREE.Mesh(luksto(v), luk); o.scale.set(.48, .64, .48); o.castShadow = true; t.add(o); for (let i = 0; i < 7; i++) deme(t, v ? .42 + i * .07 : -.1 - i * .1, i * 2.1); };
+  const apacia = sanaris(kiausinis, 0, .55, 0), virsus = sanaris(kiausinis, 0, .55, 0); puse(apacia, 0); puse(virsus, 1); return Object.assign(g, { userData: { kiausinis, virsus } });
 }
 
 // Mėlynas arklys žydrais plaukais

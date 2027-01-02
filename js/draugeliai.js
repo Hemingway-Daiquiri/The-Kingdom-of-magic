@@ -33,7 +33,8 @@ function kurkDraugeli(kar) {
   let V = { x: 0, z: 17 }; for (let i = 0; i < 40; i++) { const a = .5 + i * .7, r = 16 + i % 4 * 2, x = Math.sin(a) * r, z = Math.cos(a) * r; if (arLaisva(x, z) && !pasaulis.kliutys.some(q => Math.hypot(q.x - x, q.z - z) < q.r + 2.5)) { V = { x, z }; break; } }
   const o = D.kurk(), zn = zenklas('❔', 1.6), rastas = pas.draugelis; pasaulis.grupe.add(o, zn);
   const ratas = new THREE.Group(); for (let i = 0; i < 14; i++) { const a = i * .449; dalis(ratas, 'kug', medziaga(i % 2 ? 0xff5a14 : 0xffc22e, { emissive: i % 2 ? 0xc23000 : 0xa86a00 }), Math.cos(a) * 1.35, 1.75 + Math.sin(a) * 1.35, 0, .2, .6, .2, 0, 0, a - 1.57); } ratas.visible = false; pasaulis.grupe.add(ratas);
-  draugelis = { D, o, zn, ratas, kar, x: rastas ? -2.4 : V.x, z: rastas ? -1.5 : V.z, r: 0, eina: 0, ilsisi: 0, triukas: 0, aukstai: 0, taikiniai: [], islindo: rastas ? 1 : 0 };
+  let lizdas; if (kar === 'vejas') { lizdas = kurkLizda(); lizdas.position.set(V.x, aukstis(V.x, V.z), V.z); pasaulis.grupe.add(lizdas); }
+  draugelis = { D, o, zn, ratas, kar, lizdas, x: rastas ? -2.4 : V.x, z: rastas ? -1.5 : V.z, r: 0, eina: 0, ilsisi: 0, triukas: 0, aukstai: 0, taikiniai: [], islindo: rastas ? 1 : 0 };
 }
 const draugelisLaukia = () => !!draugelis && !pas.draugelis;
 function pastatykDraugeli(a) { if (draugelis && pas.draugelis) { baikTriuka(); Object.assign(draugelis, { x: a.x - 4, z: a.z - SKAICIAI.arenosDydis - 2.5, r: 0 }); } }
@@ -104,8 +105,9 @@ function rodykDraugeli() {
   d.zn.visible = !pas.draugelis && !kova && vyksta; d.zn.position.set(d.x, y + 2.8 + Math.sin(laikas * 3) * .2, d.z); d.o.position.set(d.x, y + d.aukstai, d.z); d.o.rotation.y = d.r;
   u.galva.rotation.z = Math.sin(laikas * 2) * .08; if (d.kar === 'ugnis') eisena(u, laikas, d.eina, .5); else u.kojos.forEach((j, i) => j.rotation.y = Math.sin(f + (i % 3 ? 3.14 : 0)) * d.eina * .5);
   if (d.kar === 'vejas') { // kiaušinis juda, skyla, ir išskrenda boružėlė
-    const isrito = d.islindo >= .6; if (isrito && !d.skilo) { d.skilo = true; if (d.islindo < 1) { d.lx = d.x; d.lz = d.z; pabirk(d.x, y + .8, d.z, 0xf3f0ff, 26, 5); garsas('gerai'); } }
-    u.lizdas.visible = !isrito; u.k.visible = isrito; u.kiausinis.rotation.z = Math.sin(laikas * (pas.draugelis ? 32 : 3)) * (pas.draugelis ? .2 : .06); u.k.scale.setScalar(Math.min(1, .3 + (d.islindo - .6) * 1.75)); u.k.position.y = 1.1 + Math.sin(laikas * 3) * .15; u.sparnai.forEach((q, i) => q.rotation.z = (i ? 1 : -1) * (.3 + Math.sin(laikas * 40) * .6));
+    const isrito = d.islindo >= .6, kyla = sklandu((d.islindo - .6) / .4), L = d.lizdas.userData; if (isrito && !d.skilo) { d.skilo = true; if (d.islindo < 1) { pabirk(d.x, y + .8, d.z, 0xf3f0ff, 26, 5); garsas('gerai'); } }
+    L.kiausinis.rotation.z = isrito ? 0 : Math.sin(laikas * (pas.draugelis ? 32 : 3)) * (pas.draugelis ? .2 : .06); L.virsus.position.set(.85 * kyla, .55 + Math.sin(kyla * Math.PI) * .9 - kyla * .42, .35 * kyla); L.virsus.rotation.set(0, 0, -2.5 * kyla); // lukšto viršus nukrenta šalia, o pats lizdas lieka vietoje
+    d.o.visible = isrito; u.k.scale.setScalar(Math.max(.3, .3 + kyla * .7)); u.k.position.y = .35 + kyla * .75 + Math.sin(laikas * 3) * .15 * kyla; u.sparnai.forEach((q, i) => q.rotation.z = (i ? 1 : -1) * (.3 + Math.sin(laikas * 40) * .6));
   } else if (d.kar === 'ugnis') { // pasislėpęs – tik lauželis, iš kurio kyšo ausys
     u.k.position.y -= (1 - s) * .85; u.slepykla.scale.setScalar(Math.max(.01, 1 - s)); u.slepykla.visible = s < 1;
     u.uodega.rotation.y = Math.sin(laikas * 5) * .35; u.uodega.rotation.x = -d.eina * .5; u.ausys.forEach((a, i) => a.rotation.z = (i ? -1 : 1) * (.12 + Math.sin(laikas * 4 + i) * .08)); u.liepsnos.forEach((l, i) => l.scale.y = (l.userData.h0 = l.userData.h0 || l.scale.y) * (1 + Math.sin(laikas * 12 + i * 2) * .18));
