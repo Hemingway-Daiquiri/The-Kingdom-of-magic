@@ -22,7 +22,7 @@ function galiVeikti(v, n) { // žuvis nesikasa, o paukštis nesisėda
 }
 function baikVeikla(v) { v.veikla = null; v.pertrauka = tarpo(...VEIKLOS.pertrauka); }
 function pradekVeikla(v, kas) {
-  const dabar = [...palyda].map(q => q !== v && q.veikla && q.veikla.kas), vd = zaidejas.kas, geri = VEIKLOS[kas].filter(n => n !== v.ankstesne && !dabar.includes(n) && galiVeikti(v, n)), n = geri[Math.random() * geri.length | 0]; if (!n) return baikVeikla(v);
+  const dabar = [...palyda].map(q => q !== v && q.veikla && q.veikla.kas), vd = zaidejas.kas, geri = (v === drakonas && arSuirzes() ? SUIRZES.veiklos : VEIKLOS[kas]).filter(n => n !== v.ankstesne && !dabar.includes(n) && galiVeikti(v, n)), n = geri[Math.random() * geri.length | 0]; if (!n) return baikVeikla(v);
   const w = v.veikla = { kas: n, t: 0, iki: VEIKLU_LAIKAS[n] * tarpo(.85, 1.25), a: Math.atan2(v.x - vd.x, v.z - vd.z), p: Math.random() < .5 ? -1 : 1 }; v.ankstesne = n;
   if (n === 'eina') { const a = w.a + w.p * tarpo(.5, 1.8), R = tarpo(3.5, VEIKLOS.toli - 1); w.tikslas = { x: vd.x + Math.sin(a) * R, z: vd.z + Math.cos(a) * R }; }
   if (n === 'prie') { const d = [...palyda].filter(q => q !== v && atstumas(q, vd) < 9); if (!d.length) return baikVeikla(v); w.draugas = d[Math.random() * d.length | 0]; }
@@ -39,6 +39,7 @@ function uzsiima(v, kas, dt) {
   else {
     juda(v, v, 0, dt, B);
     if (w.kas === 'sukasi') { v.r += w.p * dt * 5.5; v.eina = .45; }
+    if (w.kas === 'nusisuka') nusisuk(v, dt); if (w.kas === 'urzgia' && !w.buvo) { w.buvo = 1; suurzk(); suirzimas.kitas = laikas + SUIRZES.urzgia[0]; }
     if (w.kas === 'kasa' && Math.random() < dt * 9) pabirk(v.x - Math.sin(v.r) * .4, aukstis(v.x, v.z) + .25, v.z - Math.cos(v.r) * .4, ZEMES_SPALVA[pasaulis.kar] || 0xd8c8a0, 2, 2.5);
     if (w.kas === 'valgo' && Math.random() < dt * 4) pabirk(v.x + Math.sin(v.r) * .9, aukstis(v.x, v.z) + 1, v.z + Math.cos(v.r) * .9, 0xffffff, 2, 1.5);
     if (w.kas === 'kvepia' && w.t > .5 && w.t < 1.3) { ziokis(v.o, .3); if (Math.random() < dt * 14) { v.o.updateMatrixWorld(true); const b = burnosVieta(v.o); pabirk(b.x, b.y, b.z, KARALYSTES[kar].suvis || 0xffffff, 2, 1.6); } }

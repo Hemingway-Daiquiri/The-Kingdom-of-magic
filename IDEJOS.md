@@ -612,3 +612,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > B
 
 (Padaryta: ✅ raganos piktai kikena. 💡 Kiekviena turi savo balsą, kikena po vieną, kuo arčiau, tuo garsiau, o pavertusi mus varle ragana kikena dar garsiau – parinko Claude.)
+
+### Keturiasdešimt devintas įrašas: suirzęs drakonas
+
+> kai drakonas buna alkanas turi buti suirzes
+
+(Padaryta: ✅ alkanas drakonas suirzta. 💡 Kaip pyksta, parinko Claude: urzgia, gurgia pilvas, trepsi, purto galvą, plaka uodega, pučia dūmus iš šnervių ir atsuka mums nugarą, o virš galvos matosi jo maistas. Pamaitintas nurimsta. Per kovą, žaidimą ir šokį nepyksta.)

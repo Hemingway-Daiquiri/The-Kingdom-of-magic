@@ -253,7 +253,7 @@ function zingsnis(dt) {
       m.o.userData.v.rotation.y = laikas * 1.6; m.o.userData.v.position.y = .8 + Math.sin(laikas * 2.5 + m.x) * .15;
       if (atstumas(m, v) < 1.8 && !kova) { m.o.visible = false; m.laukia = 12; pas.maistas += uoguUzKrumeli(); garsas('paima'); pabirk(m.x, aukstis(m.x, m.z) + 1, m.z, KARALYSTES[pasaulis.kar].suvis, 8); saugok(); perpiesk(); }
     }
-    atnaujinkDraugus(dt); atnaujinkMilzina(dt); atnaujinkMilziniuka(dt); atnaujinkDraugeli(dt); atnaujinkVeja(dt); atnaujinkGeri(dt); atnaujinkKoncerta(dt); atnaujinkSoki(dt); atnaujinkKaraliene(dt); atnaujinkBlogi(dt); atnaujinkKaraliu(dt); atnaujinkUzduoteles(dt); atnaujinkKova(dt, laikas);
+    atnaujinkDraugus(dt); atnaujinkMilzina(dt); atnaujinkMilziniuka(dt); atnaujinkDraugeli(dt); atnaujinkVeja(dt); atnaujinkGeri(dt); atnaujinkKoncerta(dt); atnaujinkSoki(dt); atnaujinkSuirzima(dt); atnaujinkKaraliene(dt); atnaujinkBlogi(dt); atnaujinkKaraliu(dt); atnaujinkUzduoteles(dt); atnaujinkKova(dt, laikas);
   } else if (treniruote) treniruote.t += dt;
 }
 
@@ -267,7 +267,7 @@ function rodykVeikejus(dt) {
     v.o.visible = !(v === zaidejas.kas && zaidejas.slepiasi > 0 && Math.sin(laikas * 14) > -.3);
   }
   rodykDraugus(); rodykMilzina(); rodykMilziniuka(); rodykDraugeli(); rodykGeri(); rodykKoncerta(); rodykVeja(); rodykKaraliene(dt); rodykVartus(); rodykBlogi(); rodykKaraliu(dt); rodykUzduoteles(); skydoO.visible = zaidejas.skydas > 0; skydoO.position.set(zaidejas.kas.x, aukstis(zaidejas.kas.x, zaidejas.kas.z) + 1.4, zaidejas.kas.z);
-  rodykVeiklas(); rodykSoki(); rodykSmugius(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
+  rodykVeiklas(); rodykSoki(); rodykSuirzima(); rodykSmugius(); for (const r of Object.values(pasaulis.ratai)) r.zn.position.y = 6.5 + Math.sin(laikas * 2) * .4;
   pasaulis.jura.position.y += Math.sin(laikas) * .0006;
 }
 function rodykKelia() { // geltona rodyklė veda ten, kur reikia
