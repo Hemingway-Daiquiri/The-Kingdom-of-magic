@@ -668,3 +668,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > reikia padaryti, kad veidas būtų tamsiai mėlynas, kad pritaptų prie rūbų. Ir padaryk, kad figūra būtų labiau vyryška. Kaip aquaman
 
 (Padaryta: ✅ tamsiai mėlynas veidas ir rankos, platūs pečiai, raumenys, stipresnės rankos ir kojos; rūbas lieka pagal vaikų piešinį. 💡 Parinko Claude: tvirtesnis žandikaulis ir kaklas, šviesios žydros akys, galvos pelekai rausvi su mėlynu, kad tiktų prie rūbo.)
+
+### Penkiasdešimt aštuntas įrašas: liekni lyderiai
+
+> per daug raumeningas vandens lyderis. padaryk labiau lean. Ir visus lyderius irgi pakeisk. Mergaitė turi likti mergaite
+
+(Padaryta: ✅ vandens lyderis lieknas ir atletiškas, ne per daug raumeningas; ugnies, ledo ir augalų lyderiai irgi liekni ir atletiški; vėjo lyderė lieka mergaite. 💡 Parinko Claude: lieknesni paltai su diržu, o sargų ir priešų figūros pasikeitė kartu su lyderiais.)
