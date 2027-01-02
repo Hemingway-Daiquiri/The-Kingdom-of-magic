@@ -792,3 +792,9 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > c
 
 (Atsakymas į klausimą „A) tinka, perkelk, B) norime kitokių šarvų, C) norime kitokio trišakio, pavyzdžiui, auksinio?“. Padaryta: ✅ auksinis trišakis lenktais smaigaliais su žydru akmeniu – jį šeima išsirinko iš trijų: auksinis, krištolinis, koralinis su perlais.)
+
+### Septyniasdešimt aštuntas įrašas: visi drakono judesiai telefone
+
+> Mobilioj versijoj drakonas neturi visu skillsu. Reikia ten protingai sugalvoti kaip juos isdestyti. Paziurek kaip tai daro tokio tipo zaidimuose
+
+(Padaryta: ✅ telefone visi 12 drakono judesių matomi iš karto ir kovoje, ir ramiai, nebereikia versti puslapių. 💡 Parinko Claude: letena – didelė viduryje, aplink ją du lankai: arčiau nykščio dažniausi judesiai (šuolis, šūvis, trigubas, uodega), toliau – skydas, gydymas, slėpimasis, skrydis, stabdymas, riaumojimas ir audra; puolimas apvestas oranžine, saugojimasis – mėlyna spalva; neišmokti judesiai blankesni ir su spynele; „Rūpintis“ matoma tik ne kovoje.)
