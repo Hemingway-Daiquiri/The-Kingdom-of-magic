@@ -27,10 +27,18 @@ Naršyklinis šeimos žaidimas. Vaikai yra dizaineriai, suaugęs rašo žinutes.
 - Rekordai – tik `localStorage`.
 - Be serverio galima žaisti tik prie vieno įrenginio, ne per internetą.
 
+## Testai
+
+- Prieš keldamas pakeitimą paleisk `testai/paleisk.js` (kaip – parašyta jo viršuje). „GitHub“ tą patį padaro kiekvienam pull request, ir kol „Visi testai“ nežali, į `main` nekeliame.
+- Testo nesilpnink, neišjunk ir ribų (`testai/ribos.js`) nekelk tam, kad praeitų. Jei testas paseno, pasakyk tai atskirai.
+- Naujai galimybei pridėk patikrinimą. Naujam išsaugomam laukui – naują pavyzdį `testai/pazangos.js`, o senų pavyzdžių netrink: seni žaidimai turi tęstis.
+
 ## Versijos
 
 - `main` – tikroji versija, `bandymas` – bandomoji.
 - Jei į `bandymas` kelti negalima, atskira šaka ir pull request į `main`.
+- Kiekviena patikrinta `main` versija pati gauna numerį (v1.1, v1.2, ...).
+- Grąžinimas: pirma suaugęs „Netlify“ paspaudžia „Publish deploy“ ant ankstesnės versijos, tada pakeitimas atšaukiamas ir `main` šakoje (`git revert -m 1 <sujungimas>` per pull request), kitaip kitas paleidimas klaidą sugrąžins.
 - Vienas pakeitimas = vienas commit.
 - Keisk tik tai, ko paprašyta. Veikiančių dalykų neištrink nepaklausęs.
 - Repozitorija vieša: vaikų vardų ir kitų asmeninių duomenų nerašyk.

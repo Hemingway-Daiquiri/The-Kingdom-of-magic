@@ -119,6 +119,7 @@ em{font-style:normal}
 @media(max-width:374px){.lietimas{--d:.92}}
 @media(max-height:460px){.lietimas{--d:.95}.lietimas #mygtukai .veiksmai{right:calc(258px + var(--sd));bottom:calc(16px + var(--sa))}
   .lietimas #mygtukai .iseiti{top:calc(10px + var(--sv));right:calc(122px + var(--sd));min-height:48px}.lietimas #mygtukai .iseiti em{display:none}.lietimas #uzduotis{left:calc(216px + var(--sk));right:calc(190px + var(--sd))}}
+@media(max-height:460px){.lietimas:has(#visas2:not([hidden])) #mygtukai .iseiti{right:calc(178px + var(--sd))}.lietimas:has(#visas2:not([hidden])):has(.iseiti) #uzduotis{right:calc(238px + var(--sd))}} /* „Baigti“ neuždengia viso ekrano mygtuko */
 @media(max-height:350px){.lietimas{--d:.86}.lietimas #mygtukai .veiksmai{right:calc(234px + var(--sd))}}
 
 /* ----- Žemėlapis: mažas po būsenos lentele, paspaustas – didelis viduryje ----- */
