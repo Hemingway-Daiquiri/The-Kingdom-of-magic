@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>The Kingdom of magic</title>
+<meta name="claude:search" content="A 3D browser game in Lithuanian for children. The player picks the leader of an ice, fire, water or plant kingdom, walks around seen from a drone-like camera, and feeds, plays with and trains a dragon that can learn twelve moves, then fights shadow dragons and shadow warriors. Works with keyboard, mouse and touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="ekranas"></canvas>
+
+<section id="pradzia">
+  <header><h1>The Kingdom of magic</h1><p>Pasirink savo karalystę</p></header>
+  <div id="apacia">
+    <p id="aprasymas"></p>
+    <div id="korteles"></div>
+    <button id="zaisti" class="didelis">Pradėti</button>
+    <button id="isNaujo" hidden>🔄 Žaisti iš naujo</button>
+  </div>
+</section>
+
+<div id="zaidimas" hidden>
+  <div id="virsus">
+    <div id="busena">
+      <b id="kas"></b>
+      <div class="gyv" id="gLyderis" title="Lyderio gyvybės"><span>🧍</span><i class="juosta"><i></i><b></b></i></div>
+      <div class="gyv" id="gDrakonas" title="Drakono gyvybės"><span>🐲</span><i class="juosta"><i></i><b></b></i></div>
+      <div class="eil"><span id="eSotumas" title="Ar drakonas sotus">🍖<i class="juosta"><i id="jSotumas"></i></i></span><span id="eDziaugsmas" title="Ar drakonas linksmas">😊<i class="juosta"><i id="jDziaugsmas"></i></i></span><span id="maistas"></span><span id="moka"></span></div>
+    </div>
+    <div id="meniu"><button id="garsas" aria-label="Garsas">🔊</button><button id="namo" aria-label="Grįžti į pradžią">🏠</button></div>
+  </div>
+  <canvas id="zemelapis" role="img" aria-label="Žemėlapis"></canvas>
+  <div id="uzduotis"></div>
+  <div id="priesai"></div>
+  <div id="zinute" role="status"></div>
+  <div id="muzika" hidden>
+    <div id="takelis"><b id="taikinys"></b><div id="natos"></div></div>
+    <div id="jegos"><span id="zMano">🥁</span><i class="juosta"><i id="jMuzika"></i></i><span id="zMilzino">🎸</span></div>
+  </div>
+  <div id="vairas"><i></i></div>
+  <div id="judesiai"></div>
+  <div id="mygtukai"></div>
+</div>
+
+<div id="treniruote" hidden>
+  <div class="langas">
+    <h2 id="tPavadinimas"></h2><p id="tAprasymas"></p>
+    <div id="tJuosta"><i id="tZalia"></i><i id="tZyma"></i></div>
+    <div id="tTaskai"></div>
+    <button id="tSpausti" class="didelis">Dabar!</button>
+    <button id="tBaigti">Baigti</button>
+  </div>
+</div>
+
+<div id="uzdanga"><span></span></div>
+
+<div id="karaliene" hidden>
+  <div class="langas">
+    <h2 id="kVardas"></h2><p id="kTekstas"></p><p id="kDovana"></p>
+    <button id="kGinti" class="didelis">Ginti karalienę!</button>
+    <button id="kGerai" class="didelis">Gerai!</button>
+  </div>
+</div>
+
+<div id="karalius" hidden>
+  <div class="langas">
+    <h2 id="tkVardas"></h2><p id="tkSirdys"></p><p id="tkTekstas"></p>
+    <div id="tkAtsakymai"></div>
+  </div>
+</div>
+
+<script src="js/ikonos.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="js/duomenys.js"></script>
+<script src="js/modeliai.js"></script>
+<script src="js/eisena.js"></script>
+<script src="js/grafika.js"></script>
+<script src="js/tikra.js"></script>
+<script src="js/veidai.js"></script>
+<script src="js/ledas.js"></script>
+<script src="js/vejas.js"></script>
+<script src="js/jojimas.js"></script>
+<script src="js/pasaulis.js"></script>
+<script src="js/aplinka.js"></script>
+<script src="js/zemes.js"></script>
+<script src="js/tikri.js"></script>
+<script src="js/jurosrubas.js"></script>
+<script src="js/vandensdrakonas.js"></script>
+<script src="js/kova.js"></script>
+<script src="js/draugai.js"></script>
+<script src="js/milzinai.js"></script>
+<script src="js/milzinas.js"></script>
+<script src="js/milziniukas.js"></script>
+<script src="js/pilaite.js"></script>
+<script src="js/jausmai.js"></script>
+<script src="js/karalienes.js"></script>
+<script src="js/blogis.js"></script>
+<script src="js/karalius.js"></script>
+<script src="js/draugeliai.js"></script>
+<script src="js/geris.js"></script>
+<script src="js/koncertas.js"></script>
+<script src="js/keliones.js"></script>
+<script src="js/isnaujo.js"></script>
+<script src="js/uzduoteles.js"></script>
+<script src="js/palyda.js"></script>
+<script src="js/veiklos.js"></script>
+<script src="js/sokis.js"></script>
+<script src="js/suirzes.js"></script>
+<script src="js/smugiai.js"></script>
+<script src="js/pagalba.js"></script>
+<script src="js/valdymas.js"></script>
+<script src="js/zemelapis.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
