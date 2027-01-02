@@ -604,3 +604,11 @@ Vaikų žodžiai taip, kaip juos užrašė programa. Šios dalies netaisome.
 > kai raganos skraido padaryk kad jos judetu
 
 (Padaryta: ✅ skrendančios raganos juda. 💡 Kaip juda, parinko Claude: mataruoja kojomis, sukioja lazdelę, dairosi į mus, kikena, pasvyra posūkiuose, plevėsuoja plaukai, apsiaustas ir kepurė, iš šluotos byra kibirkštys, o prieš kovą kartais apsiverčia ore.)
+
+### Keturiasdešimt aštuntas įrašas: raganų kikenimas
+
+Į klausimą, kokį garsą raganos turi skleisti skrisdamos (A – jokio, B – piktai kikenti, C – šluota švilpia vėjyje):
+
+> B
+
+(Padaryta: ✅ raganos piktai kikena. 💡 Kiekviena turi savo balsą, kikena po vieną, kuo arčiau, tuo garsiau, o pavertusi mus varle ragana kikena dar garsiau – parinko Claude.)
